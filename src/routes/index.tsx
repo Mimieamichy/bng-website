@@ -219,7 +219,7 @@ function Hero() {
     <section className="relative isolate overflow-hidden bg-ink text-ink-foreground">
       <motion.img
         src={img("heroHome")}
-        alt="Modern family home with black aluminium windows and a crimson front door"
+        alt="A UK brick semi-detached home with upgraded windows and a modern front door"
         width={1920}
         height={1088}
         initial={{ scale: 1.08 }}
