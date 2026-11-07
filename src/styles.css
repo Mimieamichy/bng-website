@@ -1,0 +1,260 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Beri Nyuy Group design system.
+ * Brand colours are sampled from the BNG logo: lion black, crimson (#9D2741), white.
+ * All colours use oklch. Register new tokens in @theme inline.
+ */
+
+@theme inline {
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 6px);
+  --radius-2xl: calc(var(--radius) + 10px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-deep: var(--primary-deep);
+  --color-primary-bright: var(--primary-bright);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-border: var(--ink-border);
+  --color-success: var(--success);
+  --color-rating: var(--rating);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --shadow-card: var(--shadow-card);
+  --shadow-lift: var(--shadow-lift);
+}
+
+:root {
+  --radius: 0.25rem;
+
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.18 0.006 20);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.006 20);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.006 20);
+
+  /* BNG crimson */
+  --primary: oklch(0.468 0.153 13);
+  --primary-foreground: oklch(0.99 0 0);
+  --primary-deep: oklch(0.39 0.13 13);
+  --primary-bright: oklch(0.56 0.17 12);
+
+  /* soft warm grey */
+  --secondary: oklch(0.965 0.003 20);
+  --secondary-foreground: oklch(0.18 0.006 20);
+  --muted: oklch(0.965 0.003 20);
+  --muted-foreground: oklch(0.47 0.01 20);
+  --accent: oklch(0.955 0.022 12);
+  --accent-foreground: oklch(0.39 0.13 13);
+
+  /* lion black for dark bands */
+  --ink: oklch(0.155 0.004 20);
+  --ink-soft: oklch(0.22 0.006 20);
+  --ink-foreground: oklch(0.98 0 0);
+  --ink-muted: oklch(0.74 0.008 20);
+  --ink-border: oklch(1 0 0 / 12%);
+
+  --success: oklch(0.55 0.12 155);
+  --rating: oklch(0.468 0.153 13);
+  --destructive: oklch(0.55 0.2 27);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.91 0.004 20);
+  --input: oklch(0.88 0.005 20);
+  --ring: oklch(0.468 0.153 13);
+
+  --chart-1: oklch(0.468 0.153 13);
+  --chart-2: oklch(0.155 0.004 20);
+  --chart-3: oklch(0.6 0.01 20);
+  --chart-4: oklch(0.56 0.17 12);
+  --chart-5: oklch(0.8 0.01 20);
+
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: oklch(0.18 0.006 20);
+  --sidebar-primary: oklch(0.468 0.153 13);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.965 0.003 20);
+  --sidebar-accent-foreground: oklch(0.18 0.006 20);
+  --sidebar-border: oklch(0.91 0.004 20);
+  --sidebar-ring: oklch(0.468 0.153 13);
+
+  --shadow-card: 0 1px 2px oklch(0.155 0.004 20 / 6%), 0 8px 24px -12px oklch(0.155 0.004 20 / 14%);
+  --shadow-lift: 0 2px 4px oklch(0.155 0.004 20 / 6%), 0 22px 44px -20px oklch(0.155 0.004 20 / 30%);
+
+  --gradient-hero: linear-gradient(
+    90deg,
+    oklch(0.12 0.004 20 / 88%) 0%,
+    oklch(0.12 0.004 20 / 62%) 45%,
+    oklch(0.12 0.004 20 / 10%) 100%
+  );
+  --gradient-fade-up: linear-gradient(0deg, oklch(0.12 0.004 20 / 85%) 0%, transparent 70%);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Small uppercase label with the logo's crimson speed-line mark */
+@utility eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--primary);
+  &::before {
+    content: "";
+    width: 1.6rem;
+    height: 0.5rem;
+    background:
+      linear-gradient(var(--primary), var(--primary)) 0 0 / 100% 2px no-repeat,
+      linear-gradient(var(--primary), var(--primary)) 0.3rem 50% / calc(100% - 0.3rem) 2px no-repeat,
+      linear-gradient(var(--primary), var(--primary)) 0.6rem 100% / calc(100% - 0.6rem) 2px no-repeat;
+  }
+}
+
+@utility eyebrow-light {
+  color: var(--ink-foreground);
+  &::before {
+    background:
+      linear-gradient(var(--primary-bright), var(--primary-bright)) 0 0 / 100% 2px no-repeat,
+      linear-gradient(var(--primary-bright), var(--primary-bright)) 0.3rem 50% / calc(100% - 0.3rem) 2px no-repeat,
+      linear-gradient(var(--primary-bright), var(--primary-bright)) 0.6rem 100% / calc(100% - 0.6rem) 2px no-repeat;
+  }
+}
+
+@utility container-site {
+  width: 100%;
+  max-width: 82rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (min-width: 768px) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility section-y {
+  padding-block: 4.5rem;
+  @media (min-width: 1024px) {
+    padding-block: 6.5rem;
+  }
+}
+
+@utility bg-hero-overlay {
+  background-image: var(--gradient-hero);
+}
+
+@utility bg-fade-up {
+  background-image: var(--gradient-fade-up);
+}
+
+@utility shadow-card {
+  box-shadow: var(--shadow-card);
+}
+
+@utility shadow-lift {
+  box-shadow: var(--shadow-lift);
+}
+
+@utility prose-article {
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  color: var(--foreground);
+  & h2 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin-top: 2.5rem;
+    margin-bottom: 0.75rem;
+  }
+  & p {
+    margin-bottom: 1.15rem;
+    color: oklch(0.3 0.006 20);
+  }
+  & ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+    margin-bottom: 1.15rem;
+  }
+  & li {
+    margin-bottom: 0.35rem;
+  }
+}

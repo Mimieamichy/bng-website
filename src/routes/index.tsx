@@ -1,0 +1,271 @@
+import { useState } from "react";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { motion } from "framer-motion";
+import { ArrowRight, Palette, Search } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { BeforeAfter } from "@/components/sections/BeforeAfter";
+import { CtaBand } from "@/components/sections/CtaBand";
+import { AccreditationsStrip, ProcessSteps, TestimonialsStrip, TrustBar, WhyChooseUs } from "@/components/sections/HomeSections";
+import { NewsletterForm } from "@/components/sections/NewsletterForm";
+import { CategoryTile, ProductCard } from "@/components/sections/ProductCard";
+import { Reveal, SectionHeading } from "@/components/sections/primitives";
+import { ProductPreview } from "@/components/visualiser/ProductPreview";
+import { ARTICLES } from "@/data/articles";
+import { HOME_CATEGORY_TILES, PRODUCTS } from "@/data/products";
+import { img } from "@/lib/images";
+import { seo } from "@/lib/seo";
+import { DEFAULT_CONFIG } from "@/stores/visualiser-store";
+
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: seo({
+      title: "Beri Nyuy Group — Premium Windows, Doors & Conservatories",
+      description:
+        "Made-to-measure windows, doors, conservatories, garage doors and roofline, designed and installed by Beri Nyuy Group. Get a free, no-obligation quote.",
+    }),
+  }),
+  component: HomePage,
+});
+
+const FEATURED = ["bifold-doors", "composite-doors", "aluminium-windows", "orangeries"]
+  .map((s) => PRODUCTS.find((p) => p.slug === s)!)
+  .filter(Boolean);
+
+function HomePage() {
+  return (
+    <>
+      <Hero />
+      <TrustBar />
+
+      {/* Product categories */}
+      <section className="section-y">
+        <div className="container-site">
+          <SectionHeading
+            eyebrow="Our products"
+            title="Everything your home needs, under one roof"
+            description="Explore our complete range — each product made to measure and installed by our own team."
+            action={
+              <Button asChild variant="outline">
+                <Link to="/products">
+                  All products <ArrowRight />
+                </Link>
+              </Button>
+            }
+          />
+          <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+            {HOME_CATEGORY_TILES.map((t, i) => (
+              <Reveal key={t.label} delay={(i % 4) * 0.05}>
+                <CategoryTile
+                  label={t.label}
+                  image={img(t.image)}
+                  link={
+                    t.product
+                      ? { to: "/products/$category/$product", params: { category: t.category, product: t.product } }
+                      : { to: "/products/$category", params: { category: t.category } }
+                  }
+                />
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Featured */}
+      <section className="section-y bg-secondary">
+        <div className="container-site">
+          <SectionHeading eyebrow="Featured" title="Our most-loved products" />
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {FEATURED.map((p, i) => (
+              <Reveal key={p.slug} delay={i * 0.06}>
+                <ProductCard product={p} />
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <WhyChooseUs />
+
+      {/* Visualiser teaser */}
+      <section className="section-y">
+        <div className="container-site grid items-center gap-12 lg:grid-cols-2">
+          <Reveal>
+            <p className="eyebrow">Product visualiser</p>
+            <h2 className="mt-3 text-3xl font-extrabold leading-tight sm:text-4xl lg:text-[2.75rem]">Design your door, window or garage door in minutes</h2>
+            <p className="mt-4 text-lg text-muted-foreground">
+              Choose a style, try every colour, add glass and hardware — then save your design or send it straight to us for a quote.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button asChild size="lg">
+                <Link to="/visualiser">
+                  <Palette /> Start designing
+                </Link>
+              </Button>
+              <Button asChild size="lg" variant="outline">
+                <Link to="/brochure">Request a brochure</Link>
+              </Button>
+            </div>
+          </Reveal>
+          <Reveal delay={0.1} className="grid grid-cols-3 gap-3">
+            {[
+              { ...DEFAULT_CONFIG },
+              { ...DEFAULT_CONFIG, style: "Traditional", colour: "Midnight Navy", colourHex: "#1F2A44", hardware: "Polished Gold", hardwareHex: "#C9A24A" },
+              { ...DEFAULT_CONFIG, style: "Georgian", colour: "Chartwell Green", colourHex: "#9DAF9A", glass: "Georgian bar" },
+            ].map((c, i) => (
+              <Link key={i} to="/visualiser" className="aspect-[4/5] overflow-hidden rounded-md border bg-secondary transition-transform hover:-translate-y-1">
+                <ProductPreview config={c} />
+              </Link>
+            ))}
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Before and after */}
+      <section className="section-y bg-ink text-ink-foreground">
+        <div className="container-site grid items-center gap-12 lg:grid-cols-[1fr_1.3fr]">
+          <Reveal>
+            <p className="eyebrow eyebrow-light">Before & after</p>
+            <h2 className="mt-3 text-3xl font-extrabold leading-tight sm:text-4xl">A tired bungalow, transformed in five days</h2>
+            <p className="mt-4 text-ink-muted">
+              New anthracite windows, a composite front door and a complete roofline replacement. Drag the slider to compare.
+            </p>
+            <Button asChild variant="outlineLight" className="mt-8">
+              <Link to="/inspiration/$slug" params={{ slug: "bungalow-full-exterior-refresh" }}>
+                See the project <ArrowRight />
+              </Link>
+            </Button>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <BeforeAfter before={img("beforeHome")} after={img("afterHome")} alt="Bungalow exterior" />
+          </Reveal>
+        </div>
+      </section>
+
+      <TestimonialsStrip />
+      <ProcessSteps />
+
+      {/* Inspiration articles */}
+      <section className="section-y bg-secondary">
+        <div className="container-site">
+          <SectionHeading
+            eyebrow="Inspiration & guides"
+            title="Ideas for your next project"
+            action={
+              <Button asChild variant="outline">
+                <Link to="/blog">
+                  All guides <ArrowRight />
+                </Link>
+              </Button>
+            }
+          />
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {ARTICLES.slice(0, 3).map((a, i) => (
+              <Reveal key={a.slug} delay={i * 0.06}>
+                <Link to="/blog/$slug" params={{ slug: a.slug }} className="group block">
+                  <div className="aspect-[3/2] overflow-hidden rounded-md">
+                    <img src={img(a.image)} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                  </div>
+                  <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-primary">{a.category}</p>
+                  <h3 className="mt-2 text-xl font-bold leading-snug group-hover:text-primary">{a.title}</h3>
+                  <p className="mt-2 text-sm text-muted-foreground">{a.excerpt}</p>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <AccreditationsStrip />
+
+      {/* Promo banner */}
+      <section className="relative isolate overflow-hidden">
+        <img src={img("conservatory")} alt="" loading="lazy" className="absolute inset-0 -z-10 h-full w-full object-cover" />
+        <div className="absolute inset-0 -z-10 bg-hero-overlay" />
+        <div className="container-site py-20 text-ink-foreground lg:py-28">
+          <div className="max-w-xl">
+            <p className="eyebrow eyebrow-light">This season</p>
+            <h2 className="mt-3 text-4xl font-extrabold leading-tight">Free design consultation on every living space</h2>
+            <p className="mt-4 text-ink-foreground/85">Plan your conservatory, orangery or garden room with one of our designers — at home or by video call.</p>
+            <Button asChild size="lg" variant="light" className="mt-8">
+              <Link to="/quote" search={{ category: "living-spaces" }}>
+                Book my consultation
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Newsletter */}
+      <section className="section-y">
+        <div className="container-site grid gap-8 lg:grid-cols-2 lg:items-center">
+          <div>
+            <p className="eyebrow">Newsletter</p>
+            <h2 className="mt-3 text-3xl font-extrabold">Get ideas and offers first</h2>
+            <p className="mt-2 text-muted-foreground">Seasonal inspiration, buying guides and exclusive offers — once a month.</p>
+          </div>
+          <NewsletterForm />
+        </div>
+      </section>
+
+      <CtaBand />
+    </>
+  );
+}
+
+function Hero() {
+  const [q, setQ] = useState("");
+  const navigate = useNavigate();
+  return (
+    <section className="relative isolate overflow-hidden bg-ink text-ink-foreground">
+      <motion.img
+        src={img("heroHome")}
+        alt="Modern family home with black aluminium windows and a crimson front door"
+        width={1920}
+        height={1088}
+        initial={{ scale: 1.08 }}
+        animate={{ scale: 1 }}
+        transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
+        className="absolute inset-0 -z-10 h-full w-full object-cover"
+      />
+      <div className="absolute inset-0 -z-10 bg-hero-overlay" />
+      <div className="container-site flex min-h-[640px] flex-col justify-center py-20 lg:min-h-[80vh]">
+        <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.15 }} className="max-w-2xl">
+          <p className="eyebrow eyebrow-light">Windows · Doors · Living spaces</p>
+          <h1 className="mt-4 text-5xl font-black leading-[1.02] sm:text-6xl lg:text-7xl">Homes built to make you proud.</h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-foreground/85">
+            Premium windows, doors, conservatories and roofline — designed around your home, made to measure and installed by our own expert team.
+          </p>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <Button asChild size="xl">
+              <Link to="/quote">Get a Free Quote</Link>
+            </Button>
+            <Button asChild size="xl" variant="outlineLight">
+              <Link to="/products">Explore Our Products</Link>
+            </Button>
+          </div>
+          <form
+            role="search"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (q.trim()) navigate({ to: "/search", search: { q: q.trim() } });
+            }}
+            className="mt-10 flex max-w-lg items-center gap-2 rounded-md bg-background p-1.5 shadow-lift"
+          >
+            <Search className="ml-3 h-5 w-5 shrink-0 text-muted-foreground" />
+            <label htmlFor="hero-search" className="sr-only">
+              Search products
+            </label>
+            <input
+              id="hero-search"
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder="Search e.g. bifold doors, sash windows…"
+              className="h-11 flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground"
+            />
+            <Button type="submit">Search</Button>
+          </form>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
