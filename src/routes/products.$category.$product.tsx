@@ -8,7 +8,7 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { PageHero } from "@/components/sections/PageHero";
 import { ProductCard } from "@/components/sections/ProductCard";
 import { DemoBadge, Reveal, SectionHeading, Stars } from "@/components/sections/primitives";
-import { COLOURS, getCategory, getProduct, getRelatedProducts, type Colour } from "@/data/products";
+import { COLOURS, DUAL_COLOURS, getCategory, getProduct, getRelatedProducts, type Colour } from "@/data/products";
 import { REVIEWS } from "@/data/reviews";
 import { SITE } from "@/data/site";
 import { img } from "@/lib/images";
@@ -148,29 +148,64 @@ function ProductPage() {
             <SectionHeading eyebrow="Available colours" title="Colours & finishes" />
             <div className="mt-8 rounded-md bg-background p-6 shadow-card">
               <div className="flex items-center gap-4">
-                <span className="h-16 w-16 rounded-md border" style={{ backgroundColor: colour.hex }} />
+                <span
+                  className="h-16 w-16 shrink-0 rounded-md border shadow-sm"
+                  style={{
+                    background: colour.secondaryHex
+                      ? `linear-gradient(135deg, ${colour.hex} 50%, ${colour.secondaryHex} 50%)`
+                      : colour.hex,
+                  }}
+                />
                 <div>
-                  <p className="text-xs uppercase tracking-wider text-muted-foreground">Selected</p>
+                  <p className="text-xs uppercase tracking-wider text-muted-foreground">
+                    {colour.isDual ? "Selected dual-colour shade" : "Selected colour"}
+                  </p>
                   <p className="text-lg font-bold">{colour.name}</p>
                 </div>
               </div>
-              <div className="mt-6 flex flex-wrap gap-3">
-                {product.colours.map((c) => (
-                  <button
-                    key={c.name}
-                    type="button"
-                    title={c.name}
-                    aria-label={c.name}
-                    aria-pressed={colour.name === c.name}
-                    onClick={() => setColour(c)}
-                    className={`h-10 w-10 rounded-full border-2 transition-transform hover:scale-110 ${colour.name === c.name ? "border-primary ring-4 ring-primary/20" : "border-border"}`}
-                    style={{ backgroundColor: c.hex }}
-                  />
-                ))}
+
+              <div className="mt-6">
+                <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Two-colour / dual shades</p>
+                <div className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                  {DUAL_COLOURS.slice(0, 6).map((d) => (
+                    <button
+                      key={d.name}
+                      type="button"
+                      onClick={() => setColour(d)}
+                      aria-pressed={colour.name === d.name}
+                      className={`flex items-center gap-2 rounded-lg border p-2 text-left transition-all ${colour.name === d.name ? "border-primary bg-primary/5 ring-2 ring-primary/20" : "border-border hover:border-foreground/30"}`}
+                    >
+                      <span
+                        className="h-7 w-7 shrink-0 rounded-md border shadow-sm"
+                        style={{ background: `linear-gradient(135deg, ${d.hex} 50%, ${d.secondaryHex} 50%)` }}
+                      />
+                      <span className="truncate text-xs font-medium">{d.name}</span>
+                    </button>
+                  ))}
+                </div>
               </div>
+
+              <div className="mt-6">
+                <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Single colours</p>
+                <div className="mt-2.5 flex flex-wrap gap-2.5">
+                  {product.colours.map((c) => (
+                    <button
+                      key={c.name}
+                      type="button"
+                      title={c.name}
+                      aria-label={c.name}
+                      aria-pressed={colour.name === c.name}
+                      onClick={() => setColour(c)}
+                      className={`h-9 w-9 rounded-full border-2 transition-transform hover:scale-110 ${colour.name === c.name ? "border-primary ring-4 ring-primary/20" : "border-border"}`}
+                      style={{ backgroundColor: c.hex }}
+                    />
+                  ))}
+                </div>
+              </div>
+
               <Button asChild variant="outline" className="mt-6">
                 <Link to="/visualiser">
-                  <Palette /> Try it in the visualiser
+                  <Palette /> Try both colours in the visualiser
                 </Link>
               </Button>
             </div>

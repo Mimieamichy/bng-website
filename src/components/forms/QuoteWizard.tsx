@@ -4,9 +4,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Check, CheckCircle2, Loader2, Minus, Pencil, Plus } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, CheckCircle2, Loader2, Minus, Pencil, Plus, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { CATEGORIES, COLOURS, getProductsByCategory, PRODUCTS } from "@/data/products";
+import { CATEGORIES, COLOURS, DUAL_COLOURS, getProductsByCategory, PRODUCTS } from "@/data/products";
 import { SITE } from "@/data/site";
 import { img } from "@/lib/images";
 import { submitQuote } from "@/lib/leads.functions";
@@ -16,13 +16,9 @@ import { useVisualiser } from "@/stores/visualiser-store";
 import { ChoiceCard, ConsentCheckbox, Field, SelectInput, TextArea, TextInput } from "./fields";
 
 const STEPS: { title: string; short: string; fields: FieldPath<QuoteInput>[] }[] = [
-  { title: "Which product are you interested in?", short: "Product", fields: ["productCategory"] },
-  { title: "Product type and quantity", short: "Type & quantity", fields: ["productType", "quantity"] },
-  { title: "Style and preferences", short: "Preferences", fields: ["style", "colour", "material", "timeframe"] },
-  { title: "Your details", short: "Your details", fields: ["firstName", "lastName", "email", "phone"] },
-  { title: "About your property", short: "Property", fields: ["propertyType", "propertyAge", "ownership"] },
-  { title: "Where is the property?", short: "Location", fields: ["address", "city", "state", "postcode"] },
-  { title: "Review and submit", short: "Review", fields: ["additionalInfo", "privacyConsent"] },
+  { title: "Product & specifications", short: "Product", fields: ["productCategory", "productType", "quantity"] },
+  { title: "Your details & property", short: "Your details", fields: ["firstName", "lastName", "email", "phone", "propertyType"] },
+  { title: "Property location & submit", short: "Location & submit", fields: ["address", "city", "state", "privacyConsent"] },
 ];
 
 const PROPERTY_TYPES = ["Detached house", "Semi-detached house", "Terraced house", "Bungalow", "Flat / apartment", "Commercial property"];
@@ -32,6 +28,24 @@ const TIMEFRAMES = ["As soon as possible", "Within 3 months", "3–6 months", "J
 const COLOUR_OPTIONS = Object.values(COLOURS);
 
 const CATEGORY_LABEL = (slug: string) => CATEGORIES.find((c) => c.slug === slug)?.name ?? slug;
+
+function getVisualiserProduct(category: string, style: string): { category: string; productType: string } {
+  if (category === "doors") {
+    return { category: "doors", productType: "Front Doors" };
+  }
+  if (category === "windows") {
+    if (style === "Flush casement") return { category: "windows", productType: "Flush Casement Windows" };
+    if (style === "Sliding sash") return { category: "windows", productType: "Sliding Sash Windows" };
+    if (style === "Tilt & turn") return { category: "windows", productType: "Tilt & Turn Windows" };
+    return { category: "windows", productType: "Casement Windows" };
+  }
+  if (category === "garage-doors") {
+    if (style === "Roller") return { category: "garage-doors", productType: "Roller Garage Doors" };
+    if (style === "Panelled up-and-over") return { category: "garage-doors", productType: "Up-and-Over Garage Doors" };
+    return { category: "garage-doors", productType: "Sectional Garage Doors" };
+  }
+  return { category: "doors", productType: "Front Doors" };
+}
 
 export function QuoteWizard({ initialProduct, initialCategory }: { initialProduct?: string | undefined; initialCategory?: string | undefined }) {
   const send = useServerFn(submitQuote);
@@ -80,28 +94,39 @@ export function QuoteWizard({ initialProduct, initialCategory }: { initialProduc
   const values = watch();
   const current = STEPS[step] ?? { title: "", short: "", fields: [] as FieldPath<QuoteInput>[] };
 
-  // Prefill from a visualiser design.
+  // Auto-fill from Visualiser design and jump directly to contact details
   useEffect(() => {
     if (!pendingQuote) return;
-    const productName =
-      pendingQuote.category === "doors" ? "Front Doors" : pendingQuote.category === "windows" ? "Casement Windows" : "Sectional Garage Doors";
-    setValue("productCategory", pendingQuote.category);
-    setValue("productType", productName);
+    const { category, productType } = getVisualiserProduct(pendingQuote.category, pendingQuote.style);
+    setValue("productCategory", category, { shouldValidate: true });
+    setValue("productType", productType, { shouldValidate: true });
     setValue("style", pendingQuote.style);
-    setValue("colour", pendingQuote.colour);
+    const colourDesc = pendingQuote.isDualColour
+      ? `${pendingQuote.colour} & ${pendingQuote.secondaryColour ?? "Pure White"} (Dual)`
+      : pendingQuote.colour;
+    setValue("colour", colourDesc);
+    setValue("quantity", 1);
     setValue("configuration", {
+      category: pendingQuote.category,
       style: pendingQuote.style,
-      colour: pendingQuote.colour,
+      colour: colourDesc,
       glass: pendingQuote.glass,
       hardware: pendingQuote.hardware,
       source: "Visualiser",
     });
+    // Take user straight to contact details since their design is ready!
+    setStep(1);
   }, [pendingQuote, setValue]);
 
   useEffect(() => {
-    if (preset.category && preset.productType) setStep(2);
-    else if (preset.category) setStep(1);
-  }, [preset]);
+    if (preset.category && preset.productType) {
+      setValue("productCategory", preset.category, { shouldValidate: true });
+      setValue("productType", preset.productType, { shouldValidate: true });
+      setStep(1);
+    } else if (preset.category) {
+      setValue("productCategory", preset.category, { shouldValidate: true });
+    }
+  }, [preset, setValue]);
 
   const products = values.productCategory ? getProductsByCategory(values.productCategory) : [];
   const selectedProduct = PRODUCTS.find((p) => p.name === values.productType);
@@ -207,7 +232,7 @@ export function QuoteWizard({ initialProduct, initialCategory }: { initialProduc
 
       <form onSubmit={(e) => (step === STEPS.length - 1 ? onSubmit(e) : (e.preventDefault(), go(step + 1)))} noValidate className="min-w-0">
         <div className="overflow-hidden rounded-md border bg-background p-6 shadow-card sm:p-10">
-          <p className="eyebrow">Step {step + 1}</p>
+          <p className="eyebrow">Step {step + 1} of {STEPS.length}</p>
           <h2 className="mt-2 text-2xl font-extrabold sm:text-3xl">{current.title}</h2>
 
           <AnimatePresence mode="wait" custom={dir}>
@@ -220,166 +245,230 @@ export function QuoteWizard({ initialProduct, initialCategory }: { initialProduc
               transition={{ duration: 0.25 }}
               className="mt-8"
             >
+              {/* STEP 1: Product & Specifications */}
               {step === 0 && (
-                <div role="radiogroup" aria-label="Product category" className="grid gap-3 sm:grid-cols-2">
-                  {CATEGORIES.map((c) => (
-                    <ChoiceCard
-                      key={c.slug}
-                      selected={values.productCategory === c.slug}
-                      onSelect={() => {
-                        setValue("productCategory", c.slug, { shouldValidate: true });
-                        if (values.productCategory !== c.slug) setValue("productType", "");
-                      }}
-                    >
-                      <img src={img(c.image)} alt="" className="h-16 w-20 shrink-0 rounded-sm object-cover" />
-                      <span>
-                        <span className="block font-display font-bold">{c.name}</span>
-                        <span className="text-xs text-muted-foreground">{c.highlights.join(" · ")}</span>
-                      </span>
-                    </ChoiceCard>
-                  ))}
-                  {errors.productCategory && <p className="text-sm text-destructive sm:col-span-2">{errors.productCategory.message}</p>}
-                </div>
-              )}
-
-              {step === 1 && (
                 <div className="space-y-8">
-                  <div role="radiogroup" aria-label="Product type" className="grid gap-3 sm:grid-cols-2">
-                    {products.map((p) => (
-                      <ChoiceCard key={p.slug} selected={values.productType === p.name} onSelect={() => setValue("productType", p.name, { shouldValidate: true })}>
-                        <img src={img(p.image)} alt="" className="h-12 w-14 shrink-0 rounded-sm object-cover" />
-                        <span className="min-w-0">
-                          <span className="block text-sm font-bold">{p.name}</span>
-                          <span className="line-clamp-1 text-xs text-muted-foreground">{p.summary}</span>
-                        </span>
-                      </ChoiceCard>
-                    ))}
-                    <ChoiceCard selected={values.productType === "Not sure yet"} onSelect={() => setValue("productType", "Not sure yet", { shouldValidate: true })}>
-                      <span className="text-sm font-bold">Not sure yet — I’d like advice</span>
-                    </ChoiceCard>
-                    {errors.productType && <p className="text-sm text-destructive sm:col-span-2">{errors.productType.message}</p>}
-                  </div>
-                  <Field label="How many do you need?" htmlFor="q-quantity" error={errors.quantity?.message} required>
-                    <div className="flex items-center gap-2">
-                      <Button type="button" variant="outline" size="icon" aria-label="Decrease" onClick={() => setValue("quantity", Math.max(1, Number(values.quantity) - 1))}>
-                        <Minus />
-                      </Button>
-                      <TextInput id="q-quantity" type="number" min={1} max={100} className="w-24 text-center" {...register("quantity")} />
-                      <Button type="button" variant="outline" size="icon" aria-label="Increase" onClick={() => setValue("quantity", Math.min(100, Number(values.quantity) + 1))}>
-                        <Plus />
-                      </Button>
-                    </div>
-                  </Field>
-                </div>
-              )}
-
-              {step === 2 && (
-                <div className="space-y-8">
-                  {styleOptions.length > 0 && (
-                    <fieldset>
-                      <legend className="text-sm font-semibold">Preferred style</legend>
-                      <div className="mt-3 flex flex-wrap gap-2">
-                        {[...styleOptions, "Undecided"].map((s) => (
-                          <button
-                            type="button"
-                            key={s}
-                            onClick={() => setValue("style", s)}
-                            aria-pressed={values.style === s}
-                            className={cn("rounded-full border-2 px-4 py-2 text-sm font-medium transition-colors", values.style === s ? "border-primary bg-accent text-accent-foreground" : "hover:border-foreground/30")}
-                          >
-                            {s}
-                          </button>
-                        ))}
+                  {/* Visualiser banner if design is attached */}
+                  {values.configuration && (
+                    <div className="flex items-center justify-between rounded-lg border border-primary/20 bg-primary/5 p-4 text-sm">
+                      <div className="flex items-center gap-3">
+                        <Sparkles className="h-5 w-5 shrink-0 text-primary" />
+                        <div>
+                          <p className="font-bold text-foreground">Visualiser design attached</p>
+                          <p className="text-xs text-muted-foreground mt-0.5">
+                            {values.productType} · {values.style} · {values.colour}
+                            {values.configuration.glass && ` · ${values.configuration.glass} glass`}
+                            {values.configuration.hardware && ` · ${values.configuration.hardware} hardware`}
+                          </p>
+                        </div>
                       </div>
-                    </fieldset>
+                    </div>
                   )}
-                  <fieldset>
-                    <legend className="text-sm font-semibold">Preferred colour</legend>
-                    <div className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-6">
-                      {COLOUR_OPTIONS.map((c) => (
-                        <button
-                          type="button"
-                          key={c.name}
-                          onClick={() => setValue("colour", c.name)}
-                          aria-pressed={values.colour === c.name}
-                          className="group flex flex-col items-center gap-1.5 text-center"
+
+                  {/* 1. Category */}
+                  <div>
+                    <label className="text-sm font-semibold text-foreground">1. Choose a product category</label>
+                    <div role="radiogroup" aria-label="Product category" className="mt-3 grid gap-3 grid-cols-2 sm:grid-cols-3">
+                      {CATEGORIES.map((c) => (
+                        <ChoiceCard
+                          key={c.slug}
+                          selected={values.productCategory === c.slug}
+                          onSelect={() => {
+                            setValue("productCategory", c.slug, { shouldValidate: true });
+                            if (values.productCategory !== c.slug) setValue("productType", "");
+                          }}
+                          className="p-3"
                         >
-                          <span
-                            className={cn("h-12 w-12 rounded-full border-2 transition-all", values.colour === c.name ? "border-primary ring-4 ring-primary/20" : "border-border group-hover:scale-105")}
-                            style={{ backgroundColor: c.hex }}
-                          />
-                          <span className="text-[0.7rem] leading-tight text-muted-foreground">{c.name}</span>
-                        </button>
+                          <img src={img(c.image)} alt="" className="h-12 w-14 shrink-0 rounded-sm object-cover" />
+                          <span className="min-w-0">
+                            <span className="block text-sm font-bold truncate">{c.name}</span>
+                          </span>
+                        </ChoiceCard>
                       ))}
                     </div>
-                  </fieldset>
-                  <div className="grid gap-5 sm:grid-cols-2">
-                    {materialOptions.length > 0 && (
-                      <Field label="Preferred material" htmlFor="q-material">
-                        <SelectInput id="q-material" {...register("material")}>
-                          <option value="">No preference</option>
-                          {materialOptions.map((m) => (
-                            <option key={m}>{m}</option>
-                          ))}
-                        </SelectInput>
-                      </Field>
-                    )}
-                    <Field label="When would you like the work done?" htmlFor="q-timeframe">
+                    {errors.productCategory && <p className="mt-2 text-sm text-destructive">{errors.productCategory.message}</p>}
+                  </div>
+
+                  {/* 2. Product Type */}
+                  {values.productCategory && (
+                    <div>
+                      <label className="text-sm font-semibold text-foreground">2. Select the specific product</label>
+                      <div role="radiogroup" aria-label="Product type" className="mt-3 grid gap-2.5 sm:grid-cols-2">
+                        {products.map((p) => (
+                          <ChoiceCard key={p.slug} selected={values.productType === p.name} onSelect={() => setValue("productType", p.name, { shouldValidate: true })} className="p-3">
+                            <img src={img(p.image)} alt="" className="h-11 w-12 shrink-0 rounded-sm object-cover" />
+                            <span className="min-w-0">
+                              <span className="block text-sm font-bold truncate">{p.name}</span>
+                              <span className="line-clamp-1 text-xs text-muted-foreground">{p.summary}</span>
+                            </span>
+                          </ChoiceCard>
+                        ))}
+                        <ChoiceCard selected={values.productType === "Not sure yet"} onSelect={() => setValue("productType", "Not sure yet", { shouldValidate: true })} className="p-3">
+                          <span className="text-sm font-bold">Not sure yet — I’d like expert advice</span>
+                        </ChoiceCard>
+                      </div>
+                      {errors.productType && <p className="mt-2 text-sm text-destructive">{errors.productType.message}</p>}
+                    </div>
+                  )}
+
+                  {/* 3. Quantity & Preferences */}
+                  <div className="grid gap-6 sm:grid-cols-2 border-t pt-6">
+                    <Field label="How many units do you need?" htmlFor="q-quantity" error={errors.quantity?.message} required>
+                      <div className="flex items-center gap-2">
+                        <Button type="button" variant="outline" size="icon" aria-label="Decrease" onClick={() => setValue("quantity", Math.max(1, Number(values.quantity) - 1))}>
+                          <Minus />
+                        </Button>
+                        <TextInput id="q-quantity" type="number" min={1} max={100} className="w-24 text-center font-bold" {...register("quantity")} />
+                        <Button type="button" variant="outline" size="icon" aria-label="Increase" onClick={() => setValue("quantity", Math.min(100, Number(values.quantity) + 1))}>
+                          <Plus />
+                        </Button>
+                      </div>
+                    </Field>
+
+                    <Field label="Preferred timeframe" htmlFor="q-timeframe">
                       <SelectInput id="q-timeframe" {...register("timeframe")}>
-                        <option value="">Select…</option>
+                        <option value="">Select timeframe…</option>
                         {TIMEFRAMES.map((t) => (
                           <option key={t}>{t}</option>
                         ))}
                       </SelectInput>
                     </Field>
                   </div>
-                  {values.configuration && (
-                    <p className="rounded-md bg-accent p-4 text-sm text-accent-foreground">
-                      Your visualiser design is attached: {Object.entries(values.configuration).filter(([k]) => k !== "source").map(([, v]) => v).join(" · ")}
-                    </p>
+
+                  {/* Styles & Colours (if available) */}
+                  {styleOptions.length > 0 && (
+                    <div className="border-t pt-6">
+                      <label className="text-sm font-semibold">Preferred style (optional)</label>
+                      <div className="mt-2.5 flex flex-wrap gap-2">
+                        {[...styleOptions, "Undecided"].map((s) => (
+                          <button
+                            type="button"
+                            key={s}
+                            onClick={() => setValue("style", s)}
+                            aria-pressed={values.style === s}
+                            className={cn("rounded-full border-2 px-3.5 py-1.5 text-xs font-medium transition-colors", values.style === s ? "border-primary bg-accent text-accent-foreground" : "hover:border-foreground/30")}
+                          >
+                            {s}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
                   )}
-                </div>
-              )}
 
-              {step === 3 && (
-                <div className="grid gap-5 sm:grid-cols-2">
-                  <Field label="First name" htmlFor="q-first" error={errors.firstName?.message} required>
-                    <TextInput id="q-first" autoComplete="given-name" aria-invalid={!!errors.firstName} {...register("firstName")} />
-                  </Field>
-                  <Field label="Last name" htmlFor="q-last" error={errors.lastName?.message} required>
-                    <TextInput id="q-last" autoComplete="family-name" aria-invalid={!!errors.lastName} {...register("lastName")} />
-                  </Field>
-                  <Field label="Email address" htmlFor="q-email" error={errors.email?.message} required>
-                    <TextInput id="q-email" type="email" autoComplete="email" aria-invalid={!!errors.email} {...register("email")} />
-                  </Field>
-                  <Field label="Telephone number" htmlFor="q-phone" error={errors.phone?.message} required>
-                    <TextInput id="q-phone" type="tel" autoComplete="tel" aria-invalid={!!errors.phone} {...register("phone")} />
-                  </Field>
-                </div>
-              )}
+                  <div className="border-t pt-6">
+                    <div className="flex items-center justify-between">
+                      <label className="text-sm font-semibold">Preferred colour (optional)</label>
+                      {values.colour && <span className="text-xs font-semibold text-primary">{values.colour}</span>}
+                    </div>
 
-              {step === 4 && (
-                <div className="space-y-6">
-                  <div role="radiogroup" aria-label="Property type" className="grid gap-3 sm:grid-cols-3">
-                    {PROPERTY_TYPES.map((t) => (
-                      <ChoiceCard key={t} selected={values.propertyType === t} onSelect={() => setValue("propertyType", t, { shouldValidate: true })} className="justify-center py-5 text-center text-sm font-semibold">
-                        {t}
-                      </ChoiceCard>
-                    ))}
+                    <p className="mt-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">Two-colour / dual shades</p>
+                    <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                      {DUAL_COLOURS.slice(0, 8).map((d) => (
+                        <button
+                          type="button"
+                          key={d.name}
+                          onClick={() => setValue("colour", `${d.name} (Dual)`)}
+                          aria-pressed={values.colour === `${d.name} (Dual)`}
+                          className={cn(
+                            "flex items-center gap-2 rounded-lg border p-2 text-left transition-all",
+                            values.colour === `${d.name} (Dual)` ? "border-primary bg-primary/5 ring-2 ring-primary/20" : "border-border hover:border-foreground/30"
+                          )}
+                        >
+                          <span
+                            className="h-7 w-7 shrink-0 rounded-full border shadow-sm"
+                            style={{ background: `linear-gradient(135deg, ${d.hex} 50%, ${d.secondaryHex} 50%)` }}
+                          />
+                          <span className="truncate text-xs font-medium">{d.name}</span>
+                        </button>
+                      ))}
+                    </div>
+
+                    <p className="mt-4 text-xs font-bold uppercase tracking-wider text-muted-foreground">Single colours</p>
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      {COLOUR_OPTIONS.map((c) => (
+                        <button
+                          type="button"
+                          key={c.name}
+                          title={c.name}
+                          onClick={() => setValue("colour", c.name)}
+                          aria-pressed={values.colour === c.name}
+                          className={cn(
+                            "h-9 w-9 rounded-full border-2 transition-all",
+                            values.colour === c.name ? "border-primary ring-4 ring-primary/20" : "border-border hover:scale-105"
+                          )}
+                          style={{ backgroundColor: c.hex }}
+                        />
+                      ))}
+                    </div>
                   </div>
-                  {errors.propertyType && <p className="text-sm text-destructive">{errors.propertyType.message}</p>}
-                  <div className="grid gap-5 sm:grid-cols-2">
-                    <Field label="Approximate age of property" htmlFor="q-age">
+                </div>
+              )}
+
+              {/* STEP 2: Your Details & Property */}
+              {step === 1 && (
+                <div className="space-y-8">
+                  {/* Visualiser banner confirmation */}
+                  {values.configuration && (
+                    <div className="flex items-center justify-between rounded-lg border border-primary/20 bg-primary/5 p-3.5 text-sm">
+                      <div className="flex items-center gap-2.5">
+                        <Sparkles className="h-4 w-4 shrink-0 text-primary" />
+                        <div className="text-xs">
+                          <span className="font-bold text-foreground">Attached design: </span>
+                          <span className="text-muted-foreground">{values.productType} ({values.style || "Standard"} in {values.colour || "Standard"})</span>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => go(0)}
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline shrink-0"
+                      >
+                        <Pencil className="h-3 w-3" /> Change
+                      </button>
+                    </div>
+                  )}
+
+                  <div>
+                    <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Your contact details</h3>
+                    <div className="mt-3 grid gap-5 sm:grid-cols-2">
+                      <Field label="First name" htmlFor="q-first" error={errors.firstName?.message} required>
+                        <TextInput id="q-first" autoComplete="given-name" aria-invalid={!!errors.firstName} {...register("firstName")} />
+                      </Field>
+                      <Field label="Last name" htmlFor="q-last" error={errors.lastName?.message} required>
+                        <TextInput id="q-last" autoComplete="family-name" aria-invalid={!!errors.lastName} {...register("lastName")} />
+                      </Field>
+                      <Field label="Email address" htmlFor="q-email" error={errors.email?.message} required>
+                        <TextInput id="q-email" type="email" autoComplete="email" aria-invalid={!!errors.email} {...register("email")} />
+                      </Field>
+                      <Field label="Telephone number" htmlFor="q-phone" error={errors.phone?.message} required>
+                        <TextInput id="q-phone" type="tel" autoComplete="tel" aria-invalid={!!errors.phone} {...register("phone")} />
+                      </Field>
+                    </div>
+                  </div>
+
+                  <div className="border-t pt-6">
+                    <Field label="What type of property is this for?" htmlFor="q-propertyType" error={errors.propertyType?.message} required>
+                      <div role="radiogroup" aria-label="Property type" className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+                        {PROPERTY_TYPES.map((t) => (
+                          <ChoiceCard key={t} selected={values.propertyType === t} onSelect={() => setValue("propertyType", t, { shouldValidate: true })} className="justify-center py-3.5 text-center text-xs font-semibold">
+                            {t}
+                          </ChoiceCard>
+                        ))}
+                      </div>
+                    </Field>
+                  </div>
+
+                  <div className="grid gap-5 sm:grid-cols-2 border-t pt-6">
+                    <Field label="Approximate age of property (optional)" htmlFor="q-age">
                       <SelectInput id="q-age" {...register("propertyAge")}>
-                        <option value="">Select…</option>
+                        <option value="">Select age…</option>
                         {PROPERTY_AGES.map((a) => (
                           <option key={a}>{a}</option>
                         ))}
                       </SelectInput>
                     </Field>
-                    <Field label="Ownership" htmlFor="q-own">
+                    <Field label="Property ownership (optional)" htmlFor="q-own">
                       <SelectInput id="q-own" {...register("ownership")}>
-                        <option value="">Select…</option>
+                        <option value="">Select ownership…</option>
                         {OWNERSHIP.map((a) => (
                           <option key={a}>{a}</option>
                         ))}
@@ -389,46 +478,50 @@ export function QuoteWizard({ initialProduct, initialCategory }: { initialProduc
                 </div>
               )}
 
-              {step === 5 && (
-                <div className="grid gap-5 sm:grid-cols-2">
-                  <Field label="Address" htmlFor="q-address" error={errors.address?.message} required className="sm:col-span-2">
-                    <TextInput id="q-address" autoComplete="street-address" aria-invalid={!!errors.address} {...register("address")} />
-                  </Field>
-                  <Field label="City" htmlFor="q-city" error={errors.city?.message} required>
-                    <TextInput id="q-city" autoComplete="address-level2" aria-invalid={!!errors.city} {...register("city")} />
-                  </Field>
-                  <Field label="State" htmlFor="q-state" error={errors.state?.message} required>
-                    <TextInput id="q-state" autoComplete="address-level1" aria-invalid={!!errors.state} {...register("state")} />
-                  </Field>
-                  <Field label="Postcode (optional)" htmlFor="q-postcode">
-                    <TextInput id="q-postcode" autoComplete="postal-code" {...register("postcode")} />
-                  </Field>
-                </div>
-              )}
+              {/* STEP 3: Property Location & Submit */}
+              {step === 2 && (
+                <div className="space-y-8">
+                  {/* Summary recap */}
+                  <div className="rounded-lg border bg-muted/40 p-4">
+                    <div className="flex items-center justify-between pb-3 border-b">
+                      <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Quote Summary</span>
+                      <button type="button" onClick={() => go(0)} className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline">
+                        <Pencil className="h-3 w-3" /> Edit
+                      </button>
+                    </div>
+                    <div className="mt-3 grid gap-2 text-xs sm:grid-cols-2">
+                      <p><span className="text-muted-foreground">Product:</span> <strong className="text-foreground">{values.productType} × {values.quantity}</strong></p>
+                      <p><span className="text-muted-foreground">Preferences:</span> <strong className="text-foreground">{[values.style, values.colour, values.timeframe].filter(Boolean).join(" · ") || "Standard"}</strong></p>
+                      <p><span className="text-muted-foreground">Contact:</span> <strong className="text-foreground">{values.firstName} {values.lastName} ({values.phone})</strong></p>
+                      <p><span className="text-muted-foreground">Property:</span> <strong className="text-foreground">{values.propertyType}</strong></p>
+                    </div>
+                  </div>
 
-              {step === 6 && (
-                <div className="space-y-6">
-                  <dl className="divide-y rounded-md border">
-                    {[
-                      { label: "Product", value: `${CATEGORY_LABEL(values.productCategory)} — ${values.productType} × ${values.quantity}`, step: 1 },
-                      { label: "Preferences", value: [values.style, values.colour, values.material, values.timeframe].filter(Boolean).join(" · ") || "No preference", step: 2 },
-                      { label: "Your details", value: `${values.firstName} ${values.lastName} · ${values.email} · ${values.phone}`, step: 3 },
-                      { label: "Property", value: [values.propertyType, values.propertyAge, values.ownership].filter(Boolean).join(" · "), step: 4 },
-                      { label: "Location", value: [values.address, values.city, values.state, values.postcode].filter(Boolean).join(", "), step: 5 },
-                    ].map((row) => (
-                      <div key={row.label} className="flex items-start gap-4 p-4">
-                        <dt className="w-28 shrink-0 text-sm font-semibold">{row.label}</dt>
-                        <dd className="flex-1 text-sm text-muted-foreground">{row.value}</dd>
-                        <button type="button" onClick={() => go(row.step)} className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline">
-                          <Pencil className="h-3 w-3" /> Edit
-                        </button>
-                      </div>
-                    ))}
-                  </dl>
-                  <Field label="Anything else we should know?" htmlFor="q-info" error={errors.additionalInfo?.message} hint="Sizes, access, parking, preferred survey times…">
-                    <TextArea id="q-info" {...register("additionalInfo")} />
-                  </Field>
-                  <div className="space-y-3">
+                  <div>
+                    <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Where should we carry out the survey?</h3>
+                    <div className="mt-3 grid gap-5 sm:grid-cols-2">
+                      <Field label="Street address" htmlFor="q-address" error={errors.address?.message} required className="sm:col-span-2">
+                        <TextInput id="q-address" autoComplete="street-address" aria-invalid={!!errors.address} {...register("address")} />
+                      </Field>
+                      <Field label="City / Town" htmlFor="q-city" error={errors.city?.message} required>
+                        <TextInput id="q-city" autoComplete="address-level2" aria-invalid={!!errors.city} {...register("city")} />
+                      </Field>
+                      <Field label="County / State" htmlFor="q-state" error={errors.state?.message} required>
+                        <TextInput id="q-state" autoComplete="address-level1" aria-invalid={!!errors.state} {...register("state")} />
+                      </Field>
+                      <Field label="Postcode (optional)" htmlFor="q-postcode">
+                        <TextInput id="q-postcode" autoComplete="postal-code" {...register("postcode")} />
+                      </Field>
+                    </div>
+                  </div>
+
+                  <div className="border-t pt-6">
+                    <Field label="Anything else we should know? (optional)" htmlFor="q-info" error={errors.additionalInfo?.message} hint="Sizes, access, parking, preferred survey times…">
+                      <TextArea id="q-info" {...register("additionalInfo")} />
+                    </Field>
+                  </div>
+
+                  <div className="space-y-3 border-t pt-6">
                     <ConsentCheckbox id="q-consent" error={errors.privacyConsent?.message} {...register("privacyConsent")}>
                       I agree to Beri Nyuy Group contacting me about this quote and processing my details as described in the{" "}
                       <Link to="/privacy" className="font-semibold text-primary underline">
@@ -452,11 +545,11 @@ export function QuoteWizard({ initialProduct, initialCategory }: { initialProduc
             </Button>
             {step < STEPS.length - 1 ? (
               <Button type="submit" size="lg">
-                Next <ArrowRight />
+                Continue <ArrowRight />
               </Button>
             ) : (
               <Button type="submit" size="lg" disabled={formState.isSubmitting}>
-                {formState.isSubmitting && <Loader2 className="animate-spin" />} Submit quote request
+                {formState.isSubmitting && <Loader2 className="animate-spin" />} Submit Free Quote Request
               </Button>
             )}
           </div>

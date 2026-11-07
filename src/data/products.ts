@@ -1,6 +1,12 @@
 import type { ImageKey } from "@/lib/images";
 
-export type Colour = { name: string; hex: string };
+export type Colour = {
+  name: string;
+  hex: string;
+  secondaryHex?: string | undefined;
+  secondaryName?: string | undefined;
+  isDual?: boolean | undefined;
+};
 export type Spec = { label: string; value: string };
 export type Faq = { q: string; a: string };
 
@@ -49,6 +55,93 @@ export const COLOURS = {
   navy: { name: "Midnight Navy", hex: "#1F2A44" },
   sage: { name: "Sage", hex: "#8A9A7B" },
 } satisfies Record<string, Colour>;
+
+export const DUAL_COLOURS: Colour[] = [
+  {
+    name: "Anthracite & Pure White",
+    hex: COLOURS.anthracite.hex,
+    secondaryHex: COLOURS.white.hex,
+    secondaryName: COLOURS.white.name,
+    isDual: true,
+  },
+  {
+    name: "Heritage Crimson & Pure White",
+    hex: COLOURS.crimson.hex,
+    secondaryHex: COLOURS.white.hex,
+    secondaryName: COLOURS.white.name,
+    isDual: true,
+  },
+  {
+    name: "Chartwell Green & Pure White",
+    hex: COLOURS.green.hex,
+    secondaryHex: COLOURS.white.hex,
+    secondaryName: COLOURS.white.name,
+    isDual: true,
+  },
+  {
+    name: "Jet Black & Pure White",
+    hex: COLOURS.black.hex,
+    secondaryHex: COLOURS.white.hex,
+    secondaryName: COLOURS.white.name,
+    isDual: true,
+  },
+  {
+    name: "Agate Grey & Pure White",
+    hex: COLOURS.agate.hex,
+    secondaryHex: COLOURS.white.hex,
+    secondaryName: COLOURS.white.name,
+    isDual: true,
+  },
+  {
+    name: "Golden Oak & Cream",
+    hex: COLOURS.oak.hex,
+    secondaryHex: COLOURS.cream.hex,
+    secondaryName: COLOURS.cream.name,
+    isDual: true,
+  },
+  {
+    name: "Midnight Navy & Pure White",
+    hex: COLOURS.navy.hex,
+    secondaryHex: COLOURS.white.hex,
+    secondaryName: COLOURS.white.name,
+    isDual: true,
+  },
+  {
+    name: "Sage & Pure White",
+    hex: COLOURS.sage.hex,
+    secondaryHex: COLOURS.white.hex,
+    secondaryName: COLOURS.white.name,
+    isDual: true,
+  },
+  {
+    name: "Rosewood & Cream",
+    hex: COLOURS.rosewood.hex,
+    secondaryHex: COLOURS.cream.hex,
+    secondaryName: COLOURS.cream.name,
+    isDual: true,
+  },
+  {
+    name: "Anthracite & Agate Grey",
+    hex: COLOURS.anthracite.hex,
+    secondaryHex: COLOURS.agate.hex,
+    secondaryName: COLOURS.agate.name,
+    isDual: true,
+  },
+  {
+    name: "Pure White & Cream",
+    hex: COLOURS.white.hex,
+    secondaryHex: COLOURS.cream.hex,
+    secondaryName: COLOURS.cream.name,
+    isDual: true,
+  },
+  {
+    name: "Jet Black & Anthracite",
+    hex: COLOURS.black.hex,
+    secondaryHex: COLOURS.anthracite.hex,
+    secondaryName: COLOURS.anthracite.name,
+    isDual: true,
+  },
+];
 
 const c = (...keys: (keyof typeof COLOURS)[]): Colour[] => keys.map((k) => COLOURS[k] as Colour);
 

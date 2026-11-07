@@ -20,11 +20,12 @@ function shade(hex: string, amt: number) {
 }
 
 export function ProductPreview({ config, compact = false }: { config: VisualiserConfig; compact?: boolean }) {
-  const { category, style, colourHex: col, hardwareHex: hw, glass } = config;
+  const { category, style, colourHex: col, hardwareHex: hw, glass, isDualColour, secondaryColourHex } = config;
+  const frameCol = isDualColour && secondaryColourHex ? secondaryColourHex : col;
   const bars = glass === "Georgian bar";
 
   return (
-    <svg viewBox="0 0 400 500" className="h-full w-full" role="img" aria-label={`Preview: ${style} in ${config.colour}`}>
+    <svg viewBox="0 0 400 500" className="h-full w-full" role="img" aria-label={`Preview: ${style} in ${config.colour}${isDualColour && config.secondaryColour ? ` & ${config.secondaryColour}` : ""}`}>
       <defs>
         <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#DCE8EE" />
@@ -44,23 +45,23 @@ export function ProductPreview({ config, compact = false }: { config: Visualiser
       </defs>
       {!compact && <rect width="400" height="500" fill="url(#brick)" />}
 
-      {category === "doors" && <Door style={style} col={col} hw={hw} glass={glass} bars={bars} />}
-      {category === "windows" && <Window style={style} col={col} hw={hw} glass={glass} bars={bars} />}
-      {category === "garage-doors" && <Garage style={style} col={col} hw={hw} glass={glass} />}
+      {category === "doors" && <Door style={style} col={col} frameCol={frameCol} hw={hw} glass={glass} bars={bars} />}
+      {category === "windows" && <Window style={style} col={col} frameCol={frameCol} hw={hw} glass={glass} bars={bars} />}
+      {category === "garage-doors" && <Garage style={style} col={col} frameCol={frameCol} hw={hw} glass={glass} />}
 
       {!compact && <rect x="0" y="470" width="400" height="30" fill="#A79B8E" />}
     </svg>
   );
 }
 
-type P = { style: string; col: string; hw: string; glass: string; bars?: boolean };
+type P = { style: string; col: string; frameCol: string; hw: string; glass: string; bars?: boolean };
 
-function Door({ style, col, hw, glass, bars }: P) {
+function Door({ style, col, frameCol, hw, glass, bars }: P) {
   const g = glassFill(glass);
   return (
     <g>
       {/* frame */}
-      <rect x="110" y="60" width="180" height="410" fill={shade(col, -25)} />
+      <rect x="110" y="60" width="180" height="410" fill={shade(frameCol, -25)} />
       <rect x="122" y="72" width="156" height="398" fill={col} stroke={FRAME_SHADOW} />
       {style === "Contemporary" && (
         <>
@@ -102,7 +103,7 @@ function Door({ style, col, hw, glass, bars }: P) {
       )}
       {style === "Georgian" && (
         <>
-          <path d="M110 60 Q200 -10 290 60Z" fill={shade(col, -25)} />
+          <path d="M110 60 Q200 -10 290 60Z" fill={shade(frameCol, -25)} />
           <path d="M125 58 Q200 5 275 58Z" fill={g} />
           {[0, 1].map((r) =>
             [0, 1].map((c) => <rect key={`${r}${c}`} x={142 + c * 63} y={92 + r * 100} width="53" height="85" fill={shade(col, 10)} stroke={shade(col, -30)} strokeWidth="3" />),
@@ -118,7 +119,7 @@ function Door({ style, col, hw, glass, bars }: P) {
   );
 }
 
-function Window({ style, col, hw, glass, bars }: P) {
+function Window({ style, col, frameCol, hw, glass, bars }: P) {
   const g = glassFill(glass);
   const frame = (x: number, y: number, w: number, h: number) => (
     <>
@@ -131,7 +132,7 @@ function Window({ style, col, hw, glass, bars }: P) {
   );
   return (
     <g>
-      <rect x="60" y="80" width="280" height="330" fill={shade(col, -25)} />
+      <rect x="60" y="80" width="280" height="330" fill={shade(frameCol, -25)} />
       {style === "Casement" && (
         <>
           {frame(70, 90, 130, 310)}
@@ -153,7 +154,7 @@ function Window({ style, col, hw, glass, bars }: P) {
         <>
           {frame(70, 90, 260, 160)}
           {frame(70, 240, 260, 160)}
-          <rect x="70" y="236" width="260" height="10" fill={shade(col, -15)} />
+          <rect x="70" y="236" width="260" height="10" fill={shade(frameCol, -15)} />
           <rect x="190" y="248" width="20" height="6" rx="2" fill={hw} />
           {!bars && <path d="M200 104V236M200 254V386" stroke={col} strokeWidth="5" />}
         </>
@@ -164,16 +165,16 @@ function Window({ style, col, hw, glass, bars }: P) {
           <rect x="300" y="230" width="8" height="40" rx="3" fill={hw} />
         </>
       )}
-      <rect x="50" y="410" width="300" height="14" fill={shade(col, -10)} />
+      <rect x="50" y="410" width="300" height="14" fill={shade(frameCol, -10)} />
     </g>
   );
 }
 
-function Garage({ style, col, hw, glass }: P) {
+function Garage({ style, col, frameCol, hw, glass }: P) {
   const g = glassFill(glass);
   return (
     <g>
-      <rect x="30" y="140" width="340" height="330" fill={shade(col, -30)} />
+      <rect x="30" y="140" width="340" height="330" fill={shade(frameCol, -30)} />
       <rect x="44" y="154" width="312" height="316" fill={col} />
       {style === "Ribbed sectional" &&
         Array.from({ length: 13 }).map((_, i) => <line key={i} x1="44" x2="356" y1={170 + i * 24} y2={170 + i * 24} stroke={shade(col, -22)} strokeWidth="2" />)}

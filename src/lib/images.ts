@@ -12,6 +12,7 @@ import beforeHome from "@/assets/before-home.jpg";
 import afterHome from "@/assets/after-home.jpg";
 import gardenRoom from "@/assets/garden-room.jpg";
 import interiorWindows from "@/assets/interior-windows.jpg";
+import bngLogo from "@/assets/bng-logo.png";
 import logoAsset from "@/assets/bng-logo.png.asset.json";
 
 export const IMAGES = {
@@ -29,11 +30,12 @@ export const IMAGES = {
   afterHome,
   gardenRoom,
   interiorWindows,
+  bngLogo,
 } as const;
 
 export type ImageKey = keyof typeof IMAGES;
 
-export const LOGO_URL = logoAsset.url;
+export const LOGO_URL = bngLogo || logoAsset.url;
 
 export function img(key: ImageKey) {
   return IMAGES[key];

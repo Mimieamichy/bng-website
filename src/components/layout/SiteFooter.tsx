@@ -47,28 +47,13 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div className="container-site grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-12">
-        <div className="lg:col-span-4">
-          <Logo tile className="h-24" />
+      <div className="container-site grid grid-cols-2 gap-8 py-14 lg:grid-cols-12 lg:gap-10">
+        <div className="col-span-2 lg:col-span-3">
+          <Logo tile className="h-20 lg:h-24" />
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-ink-muted">{SITE.description}</p>
-          <ul className="mt-6 space-y-2.5 text-sm">
-            <li>
-              <a href={SITE.phoneHref} className="flex items-center gap-2.5 hover:text-primary-bright">
-                <Phone className="h-4 w-4 text-primary-bright" /> {SITE.phone}
-              </a>
-            </li>
-            <li>
-              <a href={`mailto:${SITE.email}`} className="flex items-center gap-2.5 hover:text-primary-bright">
-                <Mail className="h-4 w-4 text-primary-bright" /> {SITE.email}
-              </a>
-            </li>
-            <li className="flex items-center gap-2.5 text-ink-muted">
-              <MapPin className="h-4 w-4 text-primary-bright" /> {SITE.address}
-            </li>
-          </ul>
         </div>
 
-        <FooterColumn title="Products" className="lg:col-span-2">
+        <FooterColumn title="Products" className="col-span-1 lg:col-span-2">
           {CATEGORIES.map((c) => (
             <li key={c.slug}>
               <Link to="/products/$category" params={{ category: c.slug }} className="hover:text-ink-foreground">
@@ -83,7 +68,7 @@ export function SiteFooter() {
           </li>
         </FooterColumn>
 
-        <FooterColumn title="Customer support" className="lg:col-span-3">
+        <FooterColumn title="Customer support" className="col-span-1 lg:col-span-2">
           {SUPPORT_LINKS.map((l) => (
             <li key={l.to}>
               <Link to={l.to} className="hover:text-ink-foreground">
@@ -93,7 +78,7 @@ export function SiteFooter() {
           ))}
         </FooterColumn>
 
-        <FooterColumn title="Company" className="lg:col-span-3">
+        <FooterColumn title="Company" className="col-span-1 lg:col-span-2">
           {COMPANY_LINKS.map((l) => (
             <li key={l.to}>
               <Link to={l.to} className="hover:text-ink-foreground">
@@ -102,6 +87,22 @@ export function SiteFooter() {
             </li>
           ))}
         </FooterColumn>
+
+        <FooterColumn title="Contact" className="col-span-1 lg:col-span-3">
+          <li>
+            <a href={SITE.phoneHref} className="flex items-center gap-2 hover:text-primary-bright">
+              <Phone className="h-4 w-4 shrink-0 text-primary-bright" /> {SITE.phone}
+            </a>
+          </li>
+          <li>
+            <a href={`mailto:${SITE.email}`} className="flex items-center gap-2 break-all hover:text-primary-bright">
+              <Mail className="h-4 w-4 shrink-0 text-primary-bright" /> {SITE.email}
+            </a>
+          </li>
+          <li className="flex items-start gap-2 text-ink-muted">
+            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary-bright" /> {SITE.address}
+          </li>
+        </FooterColumn>
       </div>
 
       <div className="border-t border-ink-border">
@@ -109,7 +110,7 @@ export function SiteFooter() {
           <p>
             © {new Date().getFullYear()} {SITE.legalName}. All rights reserved.
           </p>
-          <ul className="flex flex-wrap gap-x-5 gap-y-2">
+          <ul className="grid grid-cols-2 gap-x-5 gap-y-2 sm:flex sm:flex-wrap">
             {LEGAL_LINKS.map((l) => (
               <li key={l.to}>
                 <Link to={l.to} className="hover:text-ink-foreground">

@@ -6,6 +6,9 @@ export type VisualiserConfig = {
   style: string;
   colour: string;
   colourHex: string;
+  isDualColour?: boolean;
+  secondaryColour?: string;
+  secondaryColourHex?: string;
   glass: string;
   hardware: string;
   hardwareHex: string;
@@ -34,6 +37,9 @@ export const DEFAULT_CONFIG: VisualiserConfig = {
   style: "Contemporary",
   colour: "Heritage Crimson",
   colourHex: "#9D2741",
+  isDualColour: false,
+  secondaryColour: "Pure White",
+  secondaryColourHex: "#F7F7F5",
   glass: "Clear",
   hardware: "Satin Chrome",
   hardwareHex: "#C9CDD2",
@@ -55,7 +61,9 @@ export const useVisualiser = create<State>()(
           ...cfg,
           id: `${Date.now()}`,
           savedAt: new Date().toISOString(),
-          label: `${cfg.style} · ${cfg.colour}`,
+          label: cfg.isDualColour
+            ? `${cfg.style} · ${cfg.colour} & ${cfg.secondaryColour}`
+            : `${cfg.style} · ${cfg.colour}`,
         };
         set({ saved: [entry, ...get().saved].slice(0, 8) });
         return entry;

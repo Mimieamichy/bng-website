@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Bookmark, Check, RotateCcw, Send, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { COLOURS } from "@/data/products";
+import { COLOURS, DUAL_COLOURS } from "@/data/products";
 import { cn } from "@/lib/utils";
 import { DEFAULT_CONFIG, useVisualiser, type VisualiserConfig } from "@/stores/visualiser-store";
 import { ProductPreview } from "./ProductPreview";
@@ -115,24 +115,187 @@ export function Visualiser() {
                 </StepBlock>
               )}
               {step === 2 && (
-                <StepBlock title="Pick your colour">
-                  <div className="grid grid-cols-3 gap-4 sm:grid-cols-4">
-                    {Object.values(COLOURS).map((c) => (
-                      <button key={c.name} type="button" onClick={() => update({ colour: c.name, colourHex: c.hex })} aria-pressed={cfg.colour === c.name} className="group flex flex-col items-center gap-2 text-center">
-                        <span
-                          className={cn("relative h-16 w-16 rounded-md border-2 transition-all", cfg.colour === c.name ? "border-primary ring-4 ring-primary/20" : "border-border group-hover:scale-105")}
-                          style={{ backgroundColor: c.hex }}
-                        >
-                          {cfg.colour === c.name && (
-                            <span className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-primary text-primary-foreground">
-                              <Check className="h-3.5 w-3.5" />
-                            </span>
-                          )}
-                        </span>
-                        <span className="text-xs font-medium">{c.name}</span>
-                      </button>
-                    ))}
+                <StepBlock title="Pick your colours">
+                  <div className="flex gap-2 rounded-lg bg-muted p-1 text-sm font-semibold">
+                    <button
+                      type="button"
+                      onClick={() => update({ isDualColour: true })}
+                      className={cn(
+                        "flex-1 rounded-md py-2 transition-all",
+                        cfg.isDualColour ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
+                      )}
+                    >
+                      Two Colours / Dual Shade
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => update({ isDualColour: false })}
+                      className={cn(
+                        "flex-1 rounded-md py-2 transition-all",
+                        !cfg.isDualColour ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
+                      )}
+                    >
+                      Single Colour
+                    </button>
                   </div>
+
+                  {cfg.isDualColour ? (
+                    <div className="mt-6 space-y-6">
+                      <div>
+                        <div className="flex items-center justify-between">
+                          <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Dual shades (two colours)</p>
+                          <span className="text-[11px] text-muted-foreground">Panel & Frame Duo</span>
+                        </div>
+                        <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                          {DUAL_COLOURS.map((d) => {
+                            const isSelected =
+                              cfg.isDualColour &&
+                              cfg.colourHex === d.hex &&
+                              cfg.secondaryColourHex === d.secondaryHex;
+                            return (
+                              <button
+                                key={d.name}
+                                type="button"
+                                onClick={() =>
+                                  update({
+                                    isDualColour: true,
+                                    colour: d.name.split(" & ")[0],
+                                    colourHex: d.hex,
+                                    secondaryColour: d.secondaryName ?? "Pure White",
+                                    secondaryColourHex: d.secondaryHex,
+                                  })
+                                }
+                                className={cn(
+                                  "group flex items-center gap-2.5 rounded-lg border-2 p-2.5 text-left transition-all",
+                                  isSelected
+                                    ? "border-primary bg-primary/5 ring-2 ring-primary/20"
+                                    : "border-border hover:border-primary/50"
+                                )}
+                              >
+                                <span
+                                  className="relative h-11 w-11 shrink-0 rounded-md border shadow-sm"
+                                  style={{
+                                    background: `linear-gradient(135deg, ${d.hex} 50%, ${d.secondaryHex} 50%)`,
+                                  }}
+                                >
+                                  {isSelected && (
+                                    <span className="absolute -right-1.5 -top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                                      <Check className="h-2.5 w-2.5" />
+                                    </span>
+                                  )}
+                                </span>
+                                <div className="min-w-0 flex-1">
+                                  <p className="truncate text-xs font-bold">{d.name}</p>
+                                  <p className="truncate text-[10px] text-muted-foreground">Two-tone shade</p>
+                                </div>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      <div className="rounded-lg border bg-card p-4">
+                        <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Or choose your two colours</p>
+                        <div className="mt-4 space-y-4">
+                          <div>
+                            <div className="flex justify-between text-xs font-semibold">
+                              <span>Colour 1 (Sash / Door Slab / Panel)</span>
+                              <span className="text-primary">{cfg.colour}</span>
+                            </div>
+                            <div className="mt-2 flex flex-wrap gap-2">
+                              {Object.values(COLOURS).map((c) => (
+                                <button
+                                  key={c.name}
+                                  type="button"
+                                  title={c.name}
+                                  onClick={() => update({ isDualColour: true, colour: c.name, colourHex: c.hex })}
+                                  className={cn(
+                                    "h-8 w-8 rounded-full border-2 transition-transform hover:scale-110",
+                                    cfg.colour === c.name ? "border-primary ring-2 ring-primary/30" : "border-border"
+                                  )}
+                                  style={{ backgroundColor: c.hex }}
+                                />
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="border-t pt-3">
+                            <div className="flex justify-between text-xs font-semibold">
+                              <span>Colour 2 (Outer Frame / Surround)</span>
+                              <span className="text-primary">{cfg.secondaryColour ?? "Pure White"}</span>
+                            </div>
+                            <div className="mt-2 flex flex-wrap gap-2">
+                              {Object.values(COLOURS).map((c) => (
+                                <button
+                                  key={c.name}
+                                  type="button"
+                                  title={c.name}
+                                  onClick={() =>
+                                    update({
+                                      isDualColour: true,
+                                      secondaryColour: c.name,
+                                      secondaryColourHex: c.hex,
+                                    })
+                                  }
+                                  className={cn(
+                                    "h-8 w-8 rounded-full border-2 transition-transform hover:scale-110",
+                                    (cfg.secondaryColour ?? "Pure White") === c.name
+                                      ? "border-primary ring-2 ring-primary/30"
+                                      : "border-border"
+                                  )}
+                                  style={{ backgroundColor: c.hex }}
+                                />
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="flex items-center gap-3 rounded-md bg-muted/60 p-2.5">
+                            <span
+                              className="h-10 w-10 shrink-0 rounded-md border shadow-sm"
+                              style={{
+                                background: `linear-gradient(135deg, ${cfg.colourHex} 50%, ${cfg.secondaryColourHex ?? "#F7F7F5"} 50%)`,
+                              }}
+                            />
+                            <div className="text-xs">
+                              <p className="font-bold">Active two-colour combination</p>
+                              <p className="text-muted-foreground">
+                                {cfg.colour} + {cfg.secondaryColour ?? "Pure White"}
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="mt-6 grid grid-cols-3 gap-4 sm:grid-cols-4">
+                      {Object.values(COLOURS).map((c) => (
+                        <button
+                          key={c.name}
+                          type="button"
+                          onClick={() => update({ isDualColour: false, colour: c.name, colourHex: c.hex })}
+                          aria-pressed={!cfg.isDualColour && cfg.colour === c.name}
+                          className="group flex flex-col items-center gap-2 text-center"
+                        >
+                          <span
+                            className={cn(
+                              "relative h-16 w-16 rounded-md border-2 transition-all",
+                              !cfg.isDualColour && cfg.colour === c.name
+                                ? "border-primary ring-4 ring-primary/20"
+                                : "border-border group-hover:scale-105"
+                            )}
+                            style={{ backgroundColor: c.hex }}
+                          >
+                            {!cfg.isDualColour && cfg.colour === c.name && (
+                              <span className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                                <Check className="h-3.5 w-3.5" />
+                              </span>
+                            )}
+                          </span>
+                          <span className="text-xs font-medium">{c.name}</span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </StepBlock>
               )}
               {step === 3 && (
@@ -165,7 +328,7 @@ export function Visualiser() {
                     {[
                       ["Product", cat.label],
                       ["Style", cfg.style],
-                      ["Colour", cfg.colour],
+                      ["Colour", cfg.isDualColour ? `${cfg.colour} & ${cfg.secondaryColour ?? "Pure White"} (Dual colour)` : cfg.colour],
                       ["Glass", cfg.glass],
                       ["Hardware", cfg.hardware],
                     ].map(([k, v]) => (

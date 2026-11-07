@@ -249,7 +249,7 @@ function Hero() {
               e.preventDefault();
               if (q.trim()) navigate({ to: "/search", search: { q: q.trim() } });
             }}
-            className="mt-10 flex max-w-lg items-center gap-2 rounded-md bg-background p-1.5 shadow-lift"
+            className="mt-10 hidden sm:flex max-w-lg items-center gap-2 rounded-md bg-background p-1.5 shadow-lift"
           >
             <Search className="ml-3 h-5 w-5 shrink-0 text-muted-foreground" />
             <label htmlFor="hero-search" className="sr-only">
