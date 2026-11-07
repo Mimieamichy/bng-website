@@ -1,14 +1,12 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, BookOpen, FileText, Palette } from "lucide-react";
+import { ArrowRight, FileText, Palette } from "lucide-react";
 import { CATEGORIES, getCategory, getProductsByCategory, type CategorySlug } from "@/data/products";
-import { getGuidesForCategory } from "@/data/articles";
 import { img } from "@/lib/images";
 
 export function CategoryMegaPanel({ slug, onNavigate }: { slug: CategorySlug; onNavigate: () => void }) {
   const category = getCategory(slug)!;
   const products = getProductsByCategory(slug);
   const popular = products.filter((p) => p.popular).slice(0, 3);
-  const guides = getGuidesForCategory(slug, 2);
 
   return (
     <div className="container-site grid grid-cols-12 gap-8 py-8">
@@ -76,25 +74,7 @@ export function CategoryMegaPanel({ slug, onNavigate }: { slug: CategorySlug; on
       </div>
 
       <div className="col-span-3 space-y-6">
-        <div>
-          <p className="eyebrow mb-4">Guides</p>
-          <ul className="space-y-2">
-            {guides.map((a) => (
-              <li key={a.slug}>
-                <Link
-                  to="/blog/$slug"
-                  params={{ slug: a.slug }}
-                  onClick={onNavigate}
-                  className="flex items-start gap-2 text-sm text-foreground/80 hover:text-primary"
-                >
-                  <BookOpen className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                  {a.title}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="space-y-2 border-t pt-5">
+        <div className="space-y-2">
           <Link to="/visualiser" onClick={onNavigate} className="flex items-center gap-2 text-sm font-semibold hover:text-primary">
             <Palette className="h-4 w-4 text-primary" /> Design yours in the visualiser
           </Link>
