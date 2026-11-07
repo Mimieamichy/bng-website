@@ -2,7 +2,7 @@ import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { PageHero } from "@/components/sections/PageHero";
-import { DemoBadge, Reveal, Stars } from "@/components/sections/primitives";
+import { Reveal, Stars } from "@/components/sections/primitives";
 import { averageRating, ratingBreakdown, REVIEW_CATEGORIES, REVIEWS } from "@/data/reviews";
 import { seo } from "@/lib/seo";
 import { cn } from "@/lib/utils";
@@ -39,7 +39,6 @@ function ReviewsPage() {
               <p className="mt-1 text-xs text-muted-foreground">Average of {REVIEWS.length} reviews</p>
             </div>
           </div>
-          <DemoBadge>Demo reviews — replace with verified feedback</DemoBadge>
         </div>
       </PageHero>
 
