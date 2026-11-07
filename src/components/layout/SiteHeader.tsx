@@ -100,7 +100,15 @@ export function SiteHeader() {
 
           <nav className="ml-4 hidden flex-1 items-stretch lg:flex" aria-label="Main">
             <ul className="flex items-stretch gap-0.5 xl:gap-1">
-              <NavTrigger label="Products" active={menu === "all"} onOpen={() => openMenu("all")} onToggle={() => setMenu(menu === "all" ? null : "all")} />
+              <li className="flex items-stretch">
+                <Link
+                  to="/"
+                  className="relative flex h-full items-center gap-1 px-2.5 font-display text-[0.9rem] font-semibold text-foreground transition-colors after:absolute after:inset-x-3 after:bottom-0 after:h-[3px] after:origin-left after:scale-x-0 after:bg-primary after:transition-transform hover:text-primary xl:px-3"
+                  activeProps={{ className: "text-primary after:scale-x-100" }}
+                >
+                  Home
+                </Link>
+              </li>
               {CATEGORIES.map((c) => (
                 <NavTrigger
                   key={c.slug}
