@@ -50,6 +50,11 @@ export function MobileNav({ open, onOpenChange }: { open: boolean; onOpenChange:
             ))}
           </Accordion>
           <ul className="mt-2 space-y-0.5">
+            <li>
+              <Link to="/" onClick={close} className="block py-2.5 font-display font-semibold">
+                Home
+              </Link>
+            </li>
             {SECONDARY_NAV.map((item) => (
               <li key={item.to}>
                 <Link to={item.to} onClick={close} className="block py-2.5 font-display font-semibold">
