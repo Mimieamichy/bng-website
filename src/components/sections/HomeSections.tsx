@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, Award, BadgeCheck, ClipboardList, Hammer, HeartHandshake, Paintbrush, PencilRuler, ShieldCheck, Sparkles, Truck, Wrench } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { REVIEWS, averageRating } from "@/data/reviews";
-import { DemoBadge, Reveal, SectionHeading, Stars } from "./primitives";
+import { Reveal, SectionHeading, Stars } from "./primitives";
 
 export const TRUST_POINTS = [
   { icon: Award, title: "Years of experience", text: "An established team of designers and fitters" },
@@ -116,7 +116,6 @@ export function TestimonialsStrip() {
                 </div>
                 <p className="text-xs text-muted-foreground">Average of {REVIEWS.length} reviews</p>
               </div>
-              <DemoBadge />
             </div>
           }
         />

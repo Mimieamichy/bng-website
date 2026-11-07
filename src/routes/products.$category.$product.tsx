@@ -7,7 +7,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { CtaBand } from "@/components/sections/CtaBand";
 import { PageHero } from "@/components/sections/PageHero";
 import { ProductCard } from "@/components/sections/ProductCard";
-import { DemoBadge, Reveal, SectionHeading, Stars } from "@/components/sections/primitives";
+import { Reveal, SectionHeading, Stars } from "@/components/sections/primitives";
 import { COLOURS, DUAL_COLOURS, getCategory, getProduct, getRelatedProducts, type Colour } from "@/data/products";
 import { REVIEWS } from "@/data/reviews";
 import { SITE } from "@/data/site";
@@ -337,7 +337,7 @@ function ProductPage() {
       {/* Reviews */}
       <section id="reviews" className="section-y scroll-mt-40">
         <div className="container-site">
-          <SectionHeading eyebrow="Customer reviews" title={`What customers say about our ${category.name.toLowerCase()}`} action={<DemoBadge />} />
+          <SectionHeading eyebrow="Customer reviews" title={`What customers say about our ${category.name.toLowerCase()}`} />
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {reviews.map((r) => (
               <div key={r.id} className="rounded-md border p-6">
