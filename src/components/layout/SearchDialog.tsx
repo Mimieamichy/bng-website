@@ -23,7 +23,8 @@ export function SearchDialog({ open, onOpenChange }: { open: boolean; onOpenChan
   const go = (item: SearchItem) => {
     onOpenChange(false);
     setQuery("");
-    navigate(item.link as Parameters<typeof navigate>[0]);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    navigate(item.link as any);
   };
 
   const seeAll = () => {

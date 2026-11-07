@@ -33,7 +33,7 @@ const COLOUR_OPTIONS = Object.values(COLOURS);
 
 const CATEGORY_LABEL = (slug: string) => CATEGORIES.find((c) => c.slug === slug)?.name ?? slug;
 
-export function QuoteWizard({ initialProduct, initialCategory }: { initialProduct?: string; initialCategory?: string }) {
+export function QuoteWizard({ initialProduct, initialCategory }: { initialProduct?: string | undefined; initialCategory?: string | undefined }) {
   const send = useServerFn(submitQuote);
   const pendingQuote = useVisualiser((s) => s.pendingQuote);
   const clearPendingQuote = useVisualiser((s) => s.clearPendingQuote);
@@ -78,6 +78,7 @@ export function QuoteWizard({ initialProduct, initialCategory }: { initialProduc
   const { register, watch, setValue, trigger, handleSubmit, formState } = form;
   const errors = formState.errors;
   const values = watch();
+  const current = STEPS[step] ?? { title: "", short: "", fields: [] as FieldPath<QuoteInput>[] };
 
   // Prefill from a visualiser design.
   useEffect(() => {
@@ -109,7 +110,7 @@ export function QuoteWizard({ initialProduct, initialCategory }: { initialProduc
 
   const go = async (next: number) => {
     if (next > step) {
-      const ok = await trigger(STEPS[step].fields);
+      const ok = await trigger(current.fields);
       if (!ok) return;
     }
     setDir(next > step ? 1 : -1);
@@ -165,7 +166,7 @@ export function QuoteWizard({ initialProduct, initialCategory }: { initialProduc
             <span className="font-semibold">
               Step {step + 1} of {STEPS.length}
             </span>
-            <span className="text-muted-foreground">{STEPS[step].short}</span>
+            <span className="text-muted-foreground">{current.short}</span>
           </div>
           <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-secondary">
             <motion.div className="h-full bg-primary" animate={{ width: `${progress}%` }} />
@@ -207,7 +208,7 @@ export function QuoteWizard({ initialProduct, initialCategory }: { initialProduc
       <form onSubmit={(e) => (step === STEPS.length - 1 ? onSubmit(e) : (e.preventDefault(), go(step + 1)))} noValidate className="min-w-0">
         <div className="overflow-hidden rounded-md border bg-background p-6 shadow-card sm:p-10">
           <p className="eyebrow">Step {step + 1}</p>
-          <h2 className="mt-2 text-2xl font-extrabold sm:text-3xl">{STEPS[step].title}</h2>
+          <h2 className="mt-2 text-2xl font-extrabold sm:text-3xl">{current.title}</h2>
 
           <AnimatePresence mode="wait" custom={dir}>
             <motion.div

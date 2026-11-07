@@ -5,13 +5,17 @@ import { Breadcrumbs } from "@/components/sections/primitives";
 import { SITE } from "@/data/site";
 import { seo } from "@/lib/seo";
 
-type QuoteSearch = { product?: string; category?: string };
+type QuoteSearch = { product?: string | undefined; category?: string | undefined };
 
 export const Route = createFileRoute("/quote")({
-  validateSearch: (search: Record<string, unknown>): QuoteSearch => ({
-    product: typeof search.product === "string" ? search.product.slice(0, 80) : undefined,
-    category: typeof search.category === "string" ? search.category.slice(0, 80) : undefined,
-  }),
+  validateSearch: (search: Record<string, unknown>): QuoteSearch => {
+    const product = search["product"];
+    const category = search["category"];
+    return {
+      product: typeof product === "string" ? product.slice(0, 80) : undefined,
+      category: typeof category === "string" ? category.slice(0, 80) : undefined,
+    };
+  },
   head: () => ({
     meta: seo({
       title: "Get a Free Quote",

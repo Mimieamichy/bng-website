@@ -8,7 +8,7 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { PageHero } from "@/components/sections/PageHero";
 import { ProductCard } from "@/components/sections/ProductCard";
 import { DemoBadge, Reveal, SectionHeading, Stars } from "@/components/sections/primitives";
-import { getCategory, getProduct, getRelatedProducts } from "@/data/products";
+import { COLOURS, getCategory, getProduct, getRelatedProducts, type Colour } from "@/data/products";
 import { REVIEWS } from "@/data/reviews";
 import { SITE } from "@/data/site";
 import { img } from "@/lib/images";
@@ -56,7 +56,7 @@ const SECTION_NAV = [
 
 function ProductPage() {
   const { product, category } = Route.useLoaderData();
-  const [colour, setColour] = useState(product.colours[0]);
+  const [colour, setColour] = useState<Colour>(product.colours[0] ?? COLOURS.white);
   const [lightbox, setLightbox] = useState<number | null>(null);
   const related = getRelatedProducts(product);
   const reviews = REVIEWS.filter((r) => r.category === (category.name === "Roofline & Cladding" ? "Roofline & Cladding" : category.name)).slice(0, 3);
@@ -236,7 +236,7 @@ function ProductPage() {
               >
                 <ChevronLeft className="h-8 w-8" />
               </button>
-              <motion.img key={lightbox} initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} src={img(product.gallery[lightbox])} alt="" className="max-h-[85vh] max-w-full rounded-md" onClick={(e) => e.stopPropagation()} />
+              <motion.img key={lightbox} initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} src={img(product.gallery[lightbox] ?? product.image)} alt="" className="max-h-[85vh] max-w-full rounded-md" onClick={(e) => e.stopPropagation()} />
               <button
                 type="button"
                 aria-label="Next"

@@ -6,10 +6,13 @@ import { Breadcrumbs } from "@/components/sections/primitives";
 import { searchSite, type SearchKind } from "@/lib/search";
 import { cn } from "@/lib/utils";
 
-type SearchParams = { q?: string };
+type SearchParams = { q?: string | undefined };
 
 export const Route = createFileRoute("/search")({
-  validateSearch: (s: Record<string, unknown>): SearchParams => ({ q: typeof s.q === "string" ? s.q.slice(0, 120) : undefined }),
+  validateSearch: (s: Record<string, unknown>): SearchParams => {
+    const q = s["q"];
+    return { q: typeof q === "string" ? q.slice(0, 120) : undefined };
+  },
   head: () => ({
     meta: [
       { title: "Search | Beri Nyuy Group" },

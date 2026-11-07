@@ -66,7 +66,7 @@ export function EnquiryForm({
     const details = (values.details ?? {}) as Record<string, string>;
     const missing: Record<string, string> = {};
     for (const f of extraFields) if (f.required && !details[f.name]?.trim()) missing[f.name] = `Enter ${f.label.toLowerCase()}`;
-    if (messageRequired && !values.message?.trim()) missing.__message = "Please add a few details";
+    if (messageRequired && !values.message?.trim()) missing["__message"] = "Please add a few details";
     setExtraErrors(missing);
     if (Object.keys(missing).length) return;
     try {
@@ -136,8 +136,8 @@ export function EnquiryForm({
           <TextInput id={id("address")} autoComplete="street-address" {...register("address")} />
         </Field>
       )}
-      <Field label={messageLabel} htmlFor={id("message")} error={errors.message?.message ?? extraErrors.__message} required={messageRequired} className="sm:col-span-2">
-        <TextArea id={id("message")} aria-invalid={!!(errors.message || extraErrors.__message)} {...register("message")} />
+      <Field label={messageLabel} htmlFor={id("message")} error={errors.message?.message ?? extraErrors["__message"]} required={messageRequired} className="sm:col-span-2">
+        <TextArea id={id("message")} aria-invalid={!!(errors.message || extraErrors["__message"])} {...register("message")} />
       </Field>
       <div className="sm:col-span-2">
         <ConsentCheckbox id={id("consent")} error={errors.privacyConsent?.message} {...register("privacyConsent")}>

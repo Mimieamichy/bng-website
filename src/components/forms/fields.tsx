@@ -12,10 +12,10 @@ export function Field({
 }: {
   label: string;
   htmlFor: string;
-  error?: string;
-  hint?: string;
-  required?: boolean;
-  className?: string;
+  error?: string | undefined;
+  hint?: string | undefined;
+  required?: boolean | undefined;
+  className?: string | undefined;
   children: React.ReactNode;
 }) {
   return (
@@ -62,7 +62,7 @@ export function ConsentCheckbox({
   error,
   children,
   ...props
-}: React.InputHTMLAttributes<HTMLInputElement> & { id: string; error?: string; children: React.ReactNode }) {
+}: React.InputHTMLAttributes<HTMLInputElement> & { id: string; error?: string | undefined; children: React.ReactNode }) {
   return (
     <div>
       <label htmlFor={id} className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed">

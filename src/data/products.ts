@@ -20,7 +20,7 @@ export type Product = {
   installation: string[];
   maintenance: string[];
   faqs: Faq[];
-  popular?: boolean;
+  popular?: boolean | undefined;
 };
 
 export type CategorySlug = "windows" | "doors" | "living-spaces" | "garage-doors" | "roofline-cladding";
@@ -35,7 +35,7 @@ export type Category = {
   highlights: string[];
 };
 
-export const COLOURS: Record<string, Colour> = {
+export const COLOURS = {
   white: { name: "Pure White", hex: "#F7F7F5" },
   cream: { name: "Cream", hex: "#EFE6D2" },
   anthracite: { name: "Anthracite Grey", hex: "#383E42" },
@@ -48,9 +48,9 @@ export const COLOURS: Record<string, Colour> = {
   duckegg: { name: "Duck Egg Blue", hex: "#B9CFCB" },
   navy: { name: "Midnight Navy", hex: "#1F2A44" },
   sage: { name: "Sage", hex: "#8A9A7B" },
-};
+} satisfies Record<string, Colour>;
 
-const c = (...keys: (keyof typeof COLOURS)[]) => keys.map((k) => COLOURS[k]);
+const c = (...keys: (keyof typeof COLOURS)[]): Colour[] => keys.map((k) => COLOURS[k] as Colour);
 
 export const CATEGORIES: Category[] = [
   {
@@ -265,27 +265,31 @@ const l = (s: ProductSeed) => build("living-spaces", LIVING_BASE, s);
 const g = (s: ProductSeed) => build("garage-doors", GARAGE_BASE, s);
 const r = (s: ProductSeed) => build("roofline-cladding", ROOF_BASE, s);
 
-const windowSpecs = (u: string, extra: [string, string][] = []) =>
-  [
+const windowSpecs = (u: string, extra: [string, string][] = []): Spec[] => {
+  const rows: [string, string][] = [
     ["Energy rating", "Up to A++"],
     ["Whole-window U-value", u],
     ["Glazing", "Double or triple, argon filled"],
     ["Locking", "Multi-point, shootbolt"],
     ["Guarantee", "10 years (demo — confirm terms)"],
     ...extra,
-  ].map(([label, value]) => ({ label, value }));
+  ];
+  return rows.map(([label, value]) => ({ label, value }));
+};
 
-const doorSpecs = (thickness: string, extra: [string, string][] = []) =>
-  [
+const doorSpecs = (thickness: string, extra: [string, string][] = []): Spec[] => {
+  const rows: [string, string][] = [
     ["Door thickness", thickness],
     ["Locking", "Multi-point with anti-snap cylinder"],
     ["Threshold", "Low or standard"],
     ["Glazing", "Toughened, laminated options"],
     ["Guarantee", "10 years (demo — confirm terms)"],
     ...extra,
-  ].map(([label, value]) => ({ label, value }));
+  ];
+  return rows.map(([label, value]) => ({ label, value }));
+};
 
-const specsOf = (pairs: [string, string][]) => pairs.map(([label, value]) => ({ label, value }));
+const specsOf = (pairs: [string, string][]): Spec[] => pairs.map(([label, value]) => ({ label, value }));
 
 export const PRODUCTS: Product[] = [
   // WINDOWS

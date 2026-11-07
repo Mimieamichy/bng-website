@@ -10,10 +10,29 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as AccreditationsRouteImport } from './routes/accreditations'
+import { Route as BrochureRouteImport } from './routes/brochure'
+import { Route as CareersRouteImport } from './routes/careers'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CookiesRouteImport } from './routes/cookies'
+import { Route as FinanceRouteImport } from './routes/finance'
+import { Route as GuaranteesRouteImport } from './routes/guarantees'
+import { Route as LocationsRouteImport } from './routes/locations'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as QuoteRouteImport } from './routes/quote'
+import { Route as ReviewsRouteImport } from './routes/reviews'
 import { Route as SearchRouteImport } from './routes/search'
+import { Route as SitemapRouteImport } from './routes/sitemap'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as VisualiserRouteImport } from './routes/visualiser'
+import { Route as BlogIndexRouteImport } from './routes/blog.index'
+import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as InspirationIndexRouteImport } from './routes/inspiration.index'
+import { Route as InspirationSlugRouteImport } from './routes/inspiration.$slug'
 import { Route as ProductsIndexRouteImport } from './routes/products.index'
+import { Route as SupportIndexRouteImport } from './routes/support.index'
+import { Route as SupportProductCareRouteImport } from './routes/support.product-care'
 import { Route as ProductsCategoryIndexRouteImport } from './routes/products.$category.index'
 import { Route as ProductsCategoryProductRouteImport } from './routes/products.$category.$product'
 
@@ -22,9 +41,64 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccreditationsRoute = AccreditationsRouteImport.update({
+  id: '/accreditations',
+  path: '/accreditations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BrochureRoute = BrochureRouteImport.update({
+  id: '/brochure',
+  path: '/brochure',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CareersRoute = CareersRouteImport.update({
+  id: '/careers',
+  path: '/careers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CookiesRoute = CookiesRouteImport.update({
+  id: '/cookies',
+  path: '/cookies',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FinanceRoute = FinanceRouteImport.update({
+  id: '/finance',
+  path: '/finance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuaranteesRoute = GuaranteesRouteImport.update({
+  id: '/guarantees',
+  path: '/guarantees',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocationsRoute = LocationsRouteImport.update({
+  id: '/locations',
+  path: '/locations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const QuoteRoute = QuoteRouteImport.update({
   id: '/quote',
   path: '/quote',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReviewsRoute = ReviewsRouteImport.update({
+  id: '/reviews',
+  path: '/reviews',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SearchRoute = SearchRouteImport.update({
@@ -32,14 +106,54 @@ const SearchRoute = SearchRouteImport.update({
   path: '/search',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapRoute = SitemapRouteImport.update({
+  id: '/sitemap',
+  path: '/sitemap',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VisualiserRoute = VisualiserRouteImport.update({
   id: '/visualiser',
   path: '/visualiser',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InspirationIndexRoute = InspirationIndexRouteImport.update({
+  id: '/inspiration/',
+  path: '/inspiration/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InspirationSlugRoute = InspirationSlugRouteImport.update({
+  id: '/inspiration/$slug',
+  path: '/inspiration/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProductsIndexRoute = ProductsIndexRouteImport.update({
   id: '/products/',
   path: '/products/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SupportIndexRoute = SupportIndexRouteImport.update({
+  id: '/support/',
+  path: '/support/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SupportProductCareRoute = SupportProductCareRouteImport.update({
+  id: '/support/product-care',
+  path: '/support/product-care',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProductsCategoryIndexRoute = ProductsCategoryIndexRouteImport.update({
@@ -55,29 +169,86 @@ const ProductsCategoryProductRoute = ProductsCategoryProductRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/accreditations': typeof AccreditationsRoute
+  '/brochure': typeof BrochureRoute
+  '/careers': typeof CareersRoute
+  '/contact': typeof ContactRoute
+  '/cookies': typeof CookiesRoute
+  '/finance': typeof FinanceRoute
+  '/guarantees': typeof GuaranteesRoute
+  '/locations': typeof LocationsRoute
+  '/privacy': typeof PrivacyRoute
   '/quote': typeof QuoteRoute
+  '/reviews': typeof ReviewsRoute
   '/search': typeof SearchRoute
+  '/sitemap': typeof SitemapRoute
+  '/terms': typeof TermsRoute
   '/visualiser': typeof VisualiserRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/inspiration/$slug': typeof InspirationSlugRoute
+  '/support/product-care': typeof SupportProductCareRoute
+  '/blog/': typeof BlogIndexRoute
+  '/inspiration/': typeof InspirationIndexRoute
   '/products/': typeof ProductsIndexRoute
+  '/support/': typeof SupportIndexRoute
   '/products/$category/$product': typeof ProductsCategoryProductRoute
   '/products/$category/': typeof ProductsCategoryIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/accreditations': typeof AccreditationsRoute
+  '/brochure': typeof BrochureRoute
+  '/careers': typeof CareersRoute
+  '/contact': typeof ContactRoute
+  '/cookies': typeof CookiesRoute
+  '/finance': typeof FinanceRoute
+  '/guarantees': typeof GuaranteesRoute
+  '/locations': typeof LocationsRoute
+  '/privacy': typeof PrivacyRoute
   '/quote': typeof QuoteRoute
+  '/reviews': typeof ReviewsRoute
   '/search': typeof SearchRoute
+  '/sitemap': typeof SitemapRoute
+  '/terms': typeof TermsRoute
   '/visualiser': typeof VisualiserRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/inspiration/$slug': typeof InspirationSlugRoute
+  '/support/product-care': typeof SupportProductCareRoute
+  '/blog': typeof BlogIndexRoute
+  '/inspiration': typeof InspirationIndexRoute
   '/products': typeof ProductsIndexRoute
+  '/support': typeof SupportIndexRoute
   '/products/$category/$product': typeof ProductsCategoryProductRoute
   '/products/$category': typeof ProductsCategoryIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/accreditations': typeof AccreditationsRoute
+  '/brochure': typeof BrochureRoute
+  '/careers': typeof CareersRoute
+  '/contact': typeof ContactRoute
+  '/cookies': typeof CookiesRoute
+  '/finance': typeof FinanceRoute
+  '/guarantees': typeof GuaranteesRoute
+  '/locations': typeof LocationsRoute
+  '/privacy': typeof PrivacyRoute
   '/quote': typeof QuoteRoute
+  '/reviews': typeof ReviewsRoute
   '/search': typeof SearchRoute
+  '/sitemap': typeof SitemapRoute
+  '/terms': typeof TermsRoute
   '/visualiser': typeof VisualiserRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/inspiration/$slug': typeof InspirationSlugRoute
+  '/support/product-care': typeof SupportProductCareRoute
+  '/blog/': typeof BlogIndexRoute
+  '/inspiration/': typeof InspirationIndexRoute
   '/products/': typeof ProductsIndexRoute
+  '/support/': typeof SupportIndexRoute
   '/products/$category/$product': typeof ProductsCategoryProductRoute
   '/products/$category/': typeof ProductsCategoryIndexRoute
 }
@@ -85,38 +256,114 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/about'
+    | '/accreditations'
+    | '/brochure'
+    | '/careers'
+    | '/contact'
+    | '/cookies'
+    | '/finance'
+    | '/guarantees'
+    | '/locations'
+    | '/privacy'
     | '/quote'
+    | '/reviews'
     | '/search'
+    | '/sitemap'
+    | '/terms'
     | '/visualiser'
+    | '/blog/$slug'
+    | '/inspiration/$slug'
+    | '/support/product-care'
+    | '/blog/'
+    | '/inspiration/'
     | '/products/'
+    | '/support/'
     | '/products/$category/$product'
     | '/products/$category/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/about'
+    | '/accreditations'
+    | '/brochure'
+    | '/careers'
+    | '/contact'
+    | '/cookies'
+    | '/finance'
+    | '/guarantees'
+    | '/locations'
+    | '/privacy'
     | '/quote'
+    | '/reviews'
     | '/search'
+    | '/sitemap'
+    | '/terms'
     | '/visualiser'
+    | '/blog/$slug'
+    | '/inspiration/$slug'
+    | '/support/product-care'
+    | '/blog'
+    | '/inspiration'
     | '/products'
+    | '/support'
     | '/products/$category/$product'
     | '/products/$category'
   id:
     | '__root__'
     | '/'
+    | '/about'
+    | '/accreditations'
+    | '/brochure'
+    | '/careers'
+    | '/contact'
+    | '/cookies'
+    | '/finance'
+    | '/guarantees'
+    | '/locations'
+    | '/privacy'
     | '/quote'
+    | '/reviews'
     | '/search'
+    | '/sitemap'
+    | '/terms'
     | '/visualiser'
+    | '/blog/$slug'
+    | '/inspiration/$slug'
+    | '/support/product-care'
+    | '/blog/'
+    | '/inspiration/'
     | '/products/'
+    | '/support/'
     | '/products/$category/$product'
     | '/products/$category/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  AccreditationsRoute: typeof AccreditationsRoute
+  BrochureRoute: typeof BrochureRoute
+  CareersRoute: typeof CareersRoute
+  ContactRoute: typeof ContactRoute
+  CookiesRoute: typeof CookiesRoute
+  FinanceRoute: typeof FinanceRoute
+  GuaranteesRoute: typeof GuaranteesRoute
+  LocationsRoute: typeof LocationsRoute
+  PrivacyRoute: typeof PrivacyRoute
   QuoteRoute: typeof QuoteRoute
+  ReviewsRoute: typeof ReviewsRoute
   SearchRoute: typeof SearchRoute
+  SitemapRoute: typeof SitemapRoute
+  TermsRoute: typeof TermsRoute
   VisualiserRoute: typeof VisualiserRoute
+  BlogSlugRoute: typeof BlogSlugRoute
+  InspirationSlugRoute: typeof InspirationSlugRoute
+  SupportProductCareRoute: typeof SupportProductCareRoute
+  BlogIndexRoute: typeof BlogIndexRoute
+  InspirationIndexRoute: typeof InspirationIndexRoute
   ProductsIndexRoute: typeof ProductsIndexRoute
+  SupportIndexRoute: typeof SupportIndexRoute
   ProductsCategoryProductRoute: typeof ProductsCategoryProductRoute
   ProductsCategoryIndexRoute: typeof ProductsCategoryIndexRoute
 }
@@ -130,11 +377,88 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/accreditations': {
+      id: '/accreditations'
+      path: '/accreditations'
+      fullPath: '/accreditations'
+      preLoaderRoute: typeof AccreditationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/brochure': {
+      id: '/brochure'
+      path: '/brochure'
+      fullPath: '/brochure'
+      preLoaderRoute: typeof BrochureRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/careers': {
+      id: '/careers'
+      path: '/careers'
+      fullPath: '/careers'
+      preLoaderRoute: typeof CareersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cookies': {
+      id: '/cookies'
+      path: '/cookies'
+      fullPath: '/cookies'
+      preLoaderRoute: typeof CookiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/finance': {
+      id: '/finance'
+      path: '/finance'
+      fullPath: '/finance'
+      preLoaderRoute: typeof FinanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guarantees': {
+      id: '/guarantees'
+      path: '/guarantees'
+      fullPath: '/guarantees'
+      preLoaderRoute: typeof GuaranteesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/locations': {
+      id: '/locations'
+      path: '/locations'
+      fullPath: '/locations'
+      preLoaderRoute: typeof LocationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/quote': {
       id: '/quote'
       path: '/quote'
       fullPath: '/quote'
       preLoaderRoute: typeof QuoteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reviews': {
+      id: '/reviews'
+      path: '/reviews'
+      fullPath: '/reviews'
+      preLoaderRoute: typeof ReviewsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/search': {
@@ -144,6 +468,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SearchRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap': {
+      id: '/sitemap'
+      path: '/sitemap'
+      fullPath: '/sitemap'
+      preLoaderRoute: typeof SitemapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/visualiser': {
       id: '/visualiser'
       path: '/visualiser'
@@ -151,11 +489,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VisualiserRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inspiration/': {
+      id: '/inspiration/'
+      path: '/inspiration'
+      fullPath: '/inspiration/'
+      preLoaderRoute: typeof InspirationIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inspiration/$slug': {
+      id: '/inspiration/$slug'
+      path: '/inspiration/$slug'
+      fullPath: '/inspiration/$slug'
+      preLoaderRoute: typeof InspirationSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/products/': {
       id: '/products/'
       path: '/products'
       fullPath: '/products/'
       preLoaderRoute: typeof ProductsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/support/': {
+      id: '/support/'
+      path: '/support'
+      fullPath: '/support/'
+      preLoaderRoute: typeof SupportIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/support/product-care': {
+      id: '/support/product-care'
+      path: '/support/product-care'
+      fullPath: '/support/product-care'
+      preLoaderRoute: typeof SupportProductCareRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/products/$category/': {
@@ -177,10 +557,29 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  AccreditationsRoute: AccreditationsRoute,
+  BrochureRoute: BrochureRoute,
+  CareersRoute: CareersRoute,
+  ContactRoute: ContactRoute,
+  CookiesRoute: CookiesRoute,
+  FinanceRoute: FinanceRoute,
+  GuaranteesRoute: GuaranteesRoute,
+  LocationsRoute: LocationsRoute,
+  PrivacyRoute: PrivacyRoute,
   QuoteRoute: QuoteRoute,
+  ReviewsRoute: ReviewsRoute,
   SearchRoute: SearchRoute,
+  SitemapRoute: SitemapRoute,
+  TermsRoute: TermsRoute,
   VisualiserRoute: VisualiserRoute,
+  BlogSlugRoute: BlogSlugRoute,
+  InspirationSlugRoute: InspirationSlugRoute,
+  SupportProductCareRoute: SupportProductCareRoute,
+  BlogIndexRoute: BlogIndexRoute,
+  InspirationIndexRoute: InspirationIndexRoute,
   ProductsIndexRoute: ProductsIndexRoute,
+  SupportIndexRoute: SupportIndexRoute,
   ProductsCategoryProductRoute: ProductsCategoryProductRoute,
   ProductsCategoryIndexRoute: ProductsCategoryIndexRoute,
 }
