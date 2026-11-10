@@ -15,9 +15,9 @@ export const Route = createFileRoute("/search")({
   },
   head: () => ({
     meta: [
-      { title: "Search | Beri Nyuy Group" },
-      { name: "description", content: "Search Beri Nyuy Group products, buying guides, support articles and inspiration projects." },
-      { property: "og:title", content: "Search | Beri Nyuy Group" },
+      { title: "Search | BERI Home Improvement" },
+      { name: "description", content: "Search BERI Home Improvement products, buying guides, support articles and inspiration projects." },
+      { property: "og:title", content: "Search | BERI Home Improvement" },
       { property: "og:description", content: "Search products, guides, support and inspiration." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

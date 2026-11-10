@@ -16,7 +16,7 @@ export const Route = createFileRoute("/blog/$slug")({
   head: ({ loaderData }) => ({
     meta: loaderData
       ? seo({ title: loaderData.article.title, description: loaderData.article.excerpt })
-      : [{ title: "Guide not found | Beri Nyuy Group" }, { name: "robots", content: "noindex" }],
+      : [{ title: "Guide not found | BERI Home Improvement" }, { name: "robots", content: "noindex" }],
   }),
   component: ArticlePage,
 });

@@ -11,7 +11,7 @@ export const Route = createFileRoute("/reviews")({
   head: () => ({
     meta: seo({
       title: "Customer reviews",
-      description: "Read what homeowners say about Beri Nyuy Group windows, doors, living spaces, garage doors and roofline installations.",
+      description: "Read what homeowners say about BERI Home Improvement windows, doors, living spaces, garage doors and roofline installations.",
     }),
   }),
   component: ReviewsPage,

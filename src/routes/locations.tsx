@@ -11,7 +11,7 @@ export const Route = createFileRoute("/locations")({
   head: () => ({
     meta: seo({
       title: "Our locations & service area",
-      description: "Find Beri Nyuy Group — our head office, opening hours and the areas our design consultants and installers cover.",
+      description: "Find BERI Home Improvement — our head office, opening hours and the areas our design consultants and installers cover.",
     }),
   }),
   component: LocationsPage,

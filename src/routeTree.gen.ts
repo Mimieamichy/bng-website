@@ -24,6 +24,7 @@ import { Route as QuoteRouteImport } from './routes/quote'
 import { Route as ReviewsRouteImport } from './routes/reviews'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as SitemapRouteImport } from './routes/sitemap'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as VisualiserRouteImport } from './routes/visualiser'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
@@ -110,6 +111,11 @@ const SitemapRoute = SitemapRouteImport.update({
   path: '/sitemap',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VisualiserRoute = VisualiserRouteImport.update({
   id: '/visualiser',
   path: '/visualiser',
@@ -177,6 +183,7 @@ export interface FileRoutesByFullPath {
   '/reviews': typeof ReviewsRoute
   '/search': typeof SearchRoute
   '/sitemap': typeof SitemapRoute
+  '/terms': typeof TermsRoute
   '/visualiser': typeof VisualiserRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/inspiration/$slug': typeof InspirationSlugRoute
@@ -204,6 +211,7 @@ export interface FileRoutesByTo {
   '/reviews': typeof ReviewsRoute
   '/search': typeof SearchRoute
   '/sitemap': typeof SitemapRoute
+  '/terms': typeof TermsRoute
   '/visualiser': typeof VisualiserRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/inspiration/$slug': typeof InspirationSlugRoute
@@ -232,6 +240,7 @@ export interface FileRoutesById {
   '/reviews': typeof ReviewsRoute
   '/search': typeof SearchRoute
   '/sitemap': typeof SitemapRoute
+  '/terms': typeof TermsRoute
   '/visualiser': typeof VisualiserRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/inspiration/$slug': typeof InspirationSlugRoute
@@ -261,6 +270,7 @@ export interface FileRouteTypes {
     | '/reviews'
     | '/search'
     | '/sitemap'
+    | '/terms'
     | '/visualiser'
     | '/blog/$slug'
     | '/inspiration/$slug'
@@ -288,6 +298,7 @@ export interface FileRouteTypes {
     | '/reviews'
     | '/search'
     | '/sitemap'
+    | '/terms'
     | '/visualiser'
     | '/blog/$slug'
     | '/inspiration/$slug'
@@ -315,6 +326,7 @@ export interface FileRouteTypes {
     | '/reviews'
     | '/search'
     | '/sitemap'
+    | '/terms'
     | '/visualiser'
     | '/blog/$slug'
     | '/inspiration/$slug'
@@ -343,6 +355,7 @@ export interface RootRouteChildren {
   ReviewsRoute: typeof ReviewsRoute
   SearchRoute: typeof SearchRoute
   SitemapRoute: typeof SitemapRoute
+  TermsRoute: typeof TermsRoute
   VisualiserRoute: typeof VisualiserRoute
   BlogSlugRoute: typeof BlogSlugRoute
   InspirationSlugRoute: typeof InspirationSlugRoute
@@ -462,6 +475,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/visualiser': {
       id: '/visualiser'
       path: '/visualiser'
@@ -551,6 +571,7 @@ const rootRouteChildren: RootRouteChildren = {
   ReviewsRoute: ReviewsRoute,
   SearchRoute: SearchRoute,
   SitemapRoute: SitemapRoute,
+  TermsRoute: TermsRoute,
   VisualiserRoute: VisualiserRoute,
   BlogSlugRoute: BlogSlugRoute,
   InspirationSlugRoute: InspirationSlugRoute,

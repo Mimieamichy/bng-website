@@ -9,7 +9,7 @@ export const Route = createFileRoute("/sitemap")({
   head: () => ({
     meta: seo({
       title: "Sitemap",
-      description: "Every page on the Beri Nyuy Group website — products, inspiration, guides, support and company information.",
+      description: "Every page on the BERI Home Improvement website — products, inspiration, guides, support and company information.",
     }),
   }),
   component: SitemapPage,
@@ -37,6 +37,7 @@ const SUPPORT = [
 const LEGAL = [
   { label: "Privacy policy", to: "/privacy" },
   { label: "Cookie policy", to: "/cookies" },
+  { label: "Terms & conditions", to: "/terms" },
 ] as const;
 
 function SitemapPage() {

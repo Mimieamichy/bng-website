@@ -10,7 +10,7 @@ export const Route = createFileRoute("/careers")({
   head: () => ({
     meta: seo({
       title: "Careers",
-      description: "Join the Beri Nyuy Group team — careers for installers, surveyors, designers and customer care specialists who take pride in their work.",
+      description: "Join the BERI Home Improvement team — careers for installers, surveyors, designers and customer care specialists who take pride in their work.",
     }),
   }),
   component: CareersPage,

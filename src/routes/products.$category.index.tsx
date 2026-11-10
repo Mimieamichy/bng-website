@@ -20,7 +20,7 @@ export const Route = createFileRoute("/products/$category/")({
   head: ({ loaderData }) => ({
     meta: loaderData
       ? seo({ title: `${loaderData.category.name} — ${loaderData.category.tagline}`, description: loaderData.category.description })
-      : [{ title: "Category not found | Beri Nyuy Group" }, { name: "robots", content: "noindex" }],
+      : [{ title: "Category not found | BERI Home Improvement" }, { name: "robots", content: "noindex" }],
   }),
   component: CategoryPage,
 });

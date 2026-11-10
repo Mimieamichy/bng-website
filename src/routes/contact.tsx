@@ -9,7 +9,7 @@ export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: seo({
       title: "Contact us",
-      description: "Get in touch with the Beri Nyuy Group team — call, email or send us a message and we’ll reply within one working day.",
+      description: "Get in touch with the BERI Home Improvement team — call, email or send us a message and we’ll reply within one working day.",
     }),
   }),
   component: ContactPage,

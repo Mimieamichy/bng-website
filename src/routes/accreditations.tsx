@@ -10,7 +10,7 @@ export const Route = createFileRoute("/accreditations")({
   head: () => ({
     meta: seo({
       title: "Accreditations & standards",
-      description: "The standards behind every Beri Nyuy Group installation — energy performance, security, installer competence and quality management.",
+      description: "The standards behind every BERI Home Improvement installation — energy performance, security, installer competence and quality management.",
     }),
   }),
   component: AccreditationsPage,

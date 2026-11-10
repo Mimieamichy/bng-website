@@ -41,7 +41,7 @@ function SupportPage() {
       <PageHero
         eyebrow="Support centre"
         title="Help that doesn’t end at handover"
-        description="Answers to common questions, plus servicing, repairs and replacement parts for your Beri Nyuy Group products."
+        description="Answers to common questions, plus servicing, repairs and replacement parts for your BERI Home Improvement products."
         crumbs={[{ label: "Support" }]}
       />
 
@@ -105,7 +105,7 @@ function SupportPage() {
               <p className="eyebrow">Servicing</p>
               <h2 className="mt-3 text-3xl font-extrabold">Book a service visit</h2>
               <p className="mt-3 text-muted-foreground">
-                Stiff hinges, dropping doors or a yearly health check — our engineers service Beri Nyuy Group products and, in many cases, products fitted by others.
+                Stiff hinges, dropping doors or a yearly health check — our engineers service BERI Home Improvement products and, in many cases, products fitted by others.
               </p>
             </div>
             <div className="rounded-md border bg-background p-6 shadow-card sm:p-8">

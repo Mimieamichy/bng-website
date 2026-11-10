@@ -9,7 +9,7 @@ export const Route = createFileRoute("/brochure")({
   head: () => ({
     meta: seo({
       title: "Request a free brochure",
-      description: "Order your free Beri Nyuy Group brochure — browse our full range of windows, doors, conservatories, garage doors and roofline at home.",
+      description: "Order your free BERI Home Improvement brochure — browse our full range of windows, doors, conservatories, garden rooms, garage doors and roofline at home.",
     }),
   }),
   component: BrochurePage,

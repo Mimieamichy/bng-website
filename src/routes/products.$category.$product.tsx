@@ -24,7 +24,7 @@ export const Route = createFileRoute("/products/$category/$product")({
   head: ({ loaderData }) => ({
     meta: loaderData
       ? seo({ title: `${loaderData.product.name} — ${loaderData.category.name}`, description: loaderData.product.summary })
-      : [{ title: "Product not found | Beri Nyuy Group" }, { name: "robots", content: "noindex" }],
+      : [{ title: "Product not found | BERI Home Improvement" }, { name: "robots", content: "noindex" }],
     scripts: loaderData
       ? [
           {

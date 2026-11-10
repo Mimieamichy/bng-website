@@ -42,6 +42,7 @@ const COMPANY_LINKS = [
 const LEGAL_LINKS = [
   { label: "Privacy policy", to: "/privacy" },
   { label: "Cookie policy", to: "/cookies" },
+  { label: "Terms & conditions", to: "/terms" },
   { label: "Sitemap", to: "/sitemap" },
 ] as const;
 

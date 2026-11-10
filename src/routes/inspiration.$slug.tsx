@@ -18,7 +18,7 @@ export const Route = createFileRoute("/inspiration/$slug")({
   head: ({ loaderData }) => ({
     meta: loaderData
       ? seo({ title: loaderData.project.title, description: loaderData.project.summary })
-      : [{ title: "Project not found | Beri Nyuy Group" }, { name: "robots", content: "noindex" }],
+      : [{ title: "Project not found | BERI Home Improvement" }, { name: "robots", content: "noindex" }],
   }),
   component: ProjectPage,
 });
