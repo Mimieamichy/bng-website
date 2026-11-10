@@ -172,7 +172,7 @@ export const CATEGORIES: Category[] = [
     shortName: "Living Spaces",
     tagline: "More room to live, all year round.",
     description:
-      "Conservatories, orangeries, garden rooms and extensions designed around the way you live.",
+      "Conservatories and garden rooms designed around the way you live.",
     image: "conservatory",
     highlights: ["Bespoke design", "Year-round comfort", "Full project management"],
   },
@@ -739,29 +739,6 @@ export const PRODUCTS: Product[] = [
     ],
   }),
   l({
-    slug: "orangeries",
-    name: "Orangeries",
-    summary: "The perfect balance of a solid extension and a glazed conservatory.",
-    intro:
-      "Orangeries combine solid pillars and a perimeter flat roof with a central glass lantern, creating a room that feels like part of the house while still bathed in light.",
-    image: "conservatory",
-    popular: true,
-    styles: ["Classic", "Contemporary", "Lantern roof", "Bespoke"],
-    specs: specsOf([
-      ["Roof", "Flat perimeter with glazed lantern"],
-      ["Structure", "Brick or rendered pillars"],
-      ["Ceiling", "Plastered with spotlights"],
-      ["Project time", "4 – 8 weeks on site"],
-      ["Guarantee", "10 years (demo — confirm terms)"],
-    ]),
-    benefits: [
-      ["Feels like home", "Solid walls and plastered ceilings."],
-      ["Flooded with light", "Statement roof lantern."],
-      ["Luxury finish", "Integrated lighting and bespoke detailing."],
-      ["Year-round", "Exceptional thermal performance."],
-    ],
-  }),
-  l({
     slug: "garden-rooms",
     name: "Garden Rooms",
     summary: "A stylish, insulated room at the bottom of the garden.",
@@ -781,48 +758,6 @@ export const PRODUCTS: Product[] = [
       ["Fully insulated", "Comfortable all year."],
       ["Often no planning", "Many builds fall under permitted development."],
       ["Fast build", "Completed in weeks, not months."],
-    ],
-  }),
-  l({
-    slug: "replacement-conservatory-roofs",
-    name: "Replacement Conservatory Roofs",
-    summary: "Transform an old conservatory into a room you can use every day.",
-    intro:
-      "Replace a hot-in-summer, cold-in-winter roof with a lightweight insulated tiled roof or modern glass, and rediscover your conservatory without a full rebuild.",
-    image: "conservatory",
-    styles: ["Solid tiled", "Glass", "Hybrid with panels", "Lantern"],
-    specs: specsOf([
-      ["Roof U-value", "From 0.15 W/m²K (solid)"],
-      ["Ceiling", "Plastered with optional spotlights"],
-      ["Install time", "Typically 3 – 5 days"],
-      ["Guarantee", "10 years (demo — confirm terms)"],
-    ]),
-    benefits: [
-      ["Comfortable all year", "No more overheating or freezing."],
-      ["Quieter", "Eliminates rain noise."],
-      ["Fast", "Most roofs replaced in under a week."],
-      ["Great value", "A fraction of the cost of a new build."],
-    ],
-  }),
-  l({
-    slug: "extensions",
-    name: "Extensions",
-    summary: "Single-storey extensions designed, built and managed end to end.",
-    intro:
-      "Our in-house design and build team handles every stage of your extension, from drawings and approvals to the final coat of paint, with one point of contact throughout.",
-    image: "bifoldDoors",
-    styles: ["Kitchen extension", "Wraparound", "Side return", "Flat roof with lantern"],
-    specs: specsOf([
-      ["Design", "In-house architectural drawings"],
-      ["Approvals", "Planning & building regulations support"],
-      ["Construction", "Groundworks to finishing"],
-      ["Project time", "8 – 14 weeks on site"],
-    ]),
-    benefits: [
-      ["One team", "Design, build and glazing under one roof."],
-      ["Fixed quotes", "Clear, itemised pricing."],
-      ["Managed for you", "A dedicated project manager."],
-      ["Integrated glazing", "Our own doors, windows and roof lanterns."],
     ],
   }),
 
@@ -1042,7 +977,7 @@ export const PRODUCTS: Product[] = [
       ["Modern look", "Timber character without the upkeep."],
       ["Weatherproof", "Protects walls from the elements."],
       ["Colour-fast", "No staining or painting."],
-      ["Versatile", "Ideal for homes, garden rooms and extensions."],
+      ["Versatile", "Ideal for homes and garden rooms."],
     ],
   }),
 ];
@@ -1072,7 +1007,7 @@ export const HOME_CATEGORY_TILES: { label: string; category: CategorySlug; produ
   { label: "Patio Doors", category: "doors", product: "patio-doors", image: "bifoldDoors" },
   { label: "Bifold Doors", category: "doors", product: "bifold-doors", image: "bifoldDoors" },
   { label: "Conservatories", category: "living-spaces", product: "conservatories", image: "conservatory" },
-  { label: "Orangeries", category: "living-spaces", product: "orangeries", image: "conservatory" },
+  { label: "Garden Rooms", category: "living-spaces", product: "garden-rooms", image: "gardenRoom" },
   { label: "Garage Doors", category: "garage-doors", image: "garageDoor" },
   { label: "Roofline", category: "roofline-cladding", image: "roofline" },
   { label: "Guttering", category: "roofline-cladding", product: "guttering", image: "roofline" },

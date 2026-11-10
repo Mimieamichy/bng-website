@@ -19,15 +19,15 @@ import { DEFAULT_CONFIG } from "@/stores/visualiser-store";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: seo({
-      title: "Beri Nyuy Group — Premium Windows, Doors & Conservatories",
+      title: "BERI Home Improvement — Premium Windows, Doors & Living Spaces",
       description:
-        "Made-to-measure windows, doors, conservatories, garage doors and roofline, designed and installed by Beri Nyuy Group. Get a free, no-obligation quote.",
+        "Made-to-measure windows, doors, conservatories, garden rooms, garage doors and roofline, designed, supplied and installed by BERI Home Improvement. Get a free, no-obligation quote.",
     }),
   }),
   component: HomePage,
 });
 
-const FEATURED = ["bifold-doors", "composite-doors", "aluminium-windows", "orangeries"]
+const FEATURED = ["bifold-doors", "composite-doors", "aluminium-windows", "garden-rooms"]
   .map((s) => PRODUCTS.find((p) => p.slug === s)!)
   .filter(Boolean);
 
@@ -229,11 +229,18 @@ function Hero() {
       />
       <div className="absolute inset-0 -z-10 bg-hero-overlay" />
       <div className="container-site flex min-h-[640px] flex-col justify-center py-20 lg:min-h-[80vh]">
-        <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.15 }} className="max-w-2xl">
-          <p className="eyebrow eyebrow-light">Windows · Doors · Living spaces</p>
-          <h1 className="mt-4 text-5xl font-black leading-[1.02] sm:text-6xl lg:text-7xl">Homes built to make you proud.</h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-foreground/85">
-            Premium windows, doors, conservatories and roofline — designed around your home, made to measure and installed by our own expert team.
+        <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.15 }} className="max-w-3xl">
+          <p className="eyebrow eyebrow-light font-bold uppercase tracking-wider text-primary-bright">
+            A division of Beri Nyuy Group Limited
+          </p>
+          <h1 className="mt-3 text-5xl font-black leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
+            BERI HOME IMPROVEMENT
+          </h1>
+          <p className="mt-4 text-xl font-bold text-ink-foreground sm:text-2xl">
+            Better Homes. Better Living. Built on Trust.
+          </p>
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-ink-foreground/85 sm:text-lg">
+            Premium windows, doors, conservatories and living spaces — designed, supplied and installed by our professional trained team.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Button asChild size="xl">

@@ -19,7 +19,7 @@ const INSIDE = [
   "Our full product range with styles, colours and glazing options",
   "Real project photography for inspiration",
   "Energy-efficiency and security explained in plain English",
-  "How our survey, manufacture and installation process works",
+  "How our survey, supply and installation process works",
 ];
 
 function BrochurePage() {

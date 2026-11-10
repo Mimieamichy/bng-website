@@ -37,7 +37,6 @@ const SUPPORT = [
 const LEGAL = [
   { label: "Privacy policy", to: "/privacy" },
   { label: "Cookie policy", to: "/cookies" },
-  { label: "Terms & conditions", to: "/terms" },
 ] as const;
 
 function SitemapPage() {

@@ -68,25 +68,25 @@ export const PROJECTS: Project[] = [
     duration: "3 days",
   },
   {
-    slug: "classic-orangery-extension",
-    title: "Classic orangery with lantern roof",
+    slug: "classic-conservatory-transformation",
+    title: "Classic conservatory with lantern roof",
     location: "Sample project",
     summary: "A light-filled family room with bifold doors onto the terrace.",
     description: [
-      "This orangery creates a new heart for the home, with a glazed lantern, rendered pillars and anthracite bifold doors that open the room to the garden.",
+      "This conservatory creates a new heart for the home, with a glazed lantern and anthracite bifold doors that open the room to the garden.",
     ],
     tags: ["conservatories", "traditional"],
     image: "conservatory",
     gallery: ["conservatory", "bifoldDoors", "gardenRoom"],
     products: [
-      { label: "Orangeries", category: "living-spaces", product: "orangeries" },
+      { label: "Conservatories", category: "living-spaces", product: "conservatories" },
       { label: "Bifold Doors", category: "doors", product: "bifold-doors" },
     ],
     duration: "6 weeks",
   },
   {
     slug: "kitchen-bifold-opening",
-    title: "Kitchen extension with five-pane bifold",
+    title: "Kitchen renovation with five-pane bifold",
     location: "Sample project",
     summary: "An entire wall that folds away to connect kitchen and garden.",
     description: [
@@ -97,7 +97,6 @@ export const PROJECTS: Project[] = [
     gallery: ["bifoldDoors", "conservatory", "interiorWindows"],
     products: [
       { label: "Bifold Doors", category: "doors", product: "bifold-doors" },
-      { label: "Extensions", category: "living-spaces", product: "extensions" },
     ],
     duration: "10 weeks",
   },

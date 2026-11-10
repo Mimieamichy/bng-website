@@ -3,14 +3,14 @@ import { ArrowRight, Check, ShieldCheck, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { PageHero } from "@/components/sections/PageHero";
-import { DemoBadge, Reveal, SectionHeading } from "@/components/sections/primitives";
+import { Reveal, SectionHeading } from "@/components/sections/primitives";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/guarantees")({
   head: () => ({
     meta: seo({
       title: "Guarantees & aftercare",
-      description: "Every Beri Nyuy Group installation comes with a written guarantee and a dedicated aftercare team for servicing, repairs and parts.",
+      description: "Every BERI Home Improvement installation comes with a written guarantee and a dedicated aftercare team for servicing, repairs and parts.",
     }),
   }),
   component: GuaranteesPage,
@@ -38,9 +38,7 @@ function GuaranteesPage() {
         title="A written guarantee on every job"
         description="Exact terms vary by product and are confirmed in your quotation — and our aftercare team is here long after installation day."
         crumbs={[{ label: "Guarantees" }]}
-      >
-        <DemoBadge>Demo terms — confirm your real guarantee wording</DemoBadge>
-      </PageHero>
+      />
 
       <section className="section-y">
         <div className="container-site">

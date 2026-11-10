@@ -1,28 +1,27 @@
-// Company details shown across the site. Placeholder values are marked so they
-// can be swapped for the real ones in a single place.
+// Company details shown across the site.
 export const SITE = {
-  name: "Beri Nyuy Group",
+  name: "BERI Home Improvement",
   legalName: "Beri Nyuy Group Limited",
-  shortName: "BNG",
-  tagline: "Windows, doors and living spaces, made to last.",
+  tradingName: "BERI Home Improvement",
+  shortName: "BERI",
+  tagline: "Better Homes. Better Living. Built on Trust.",
   description:
-    "Beri Nyuy Group designs, manufactures and installs premium windows, doors, conservatories, garage doors and roofline for homes that deserve better.",
-  // PLACEHOLDER contact details — replace with the real ones.
-  phone: "+234 800 000 0000",
-  phoneHref: "tel:+2348000000000",
-  email: "hello@berinyuygroup.com",
-  supportEmail: "support@berinyuygroup.com",
-  address: "Head office address to be confirmed",
+    "BERI Home Improvement, a trading name of Beri Nyuy Group Limited, delivers high-quality home improvements, windows, doors, and living spaces built on trust.",
+  phone: "07309 822607",
+  phoneHref: "tel:07309822607",
+  email: "Contact@berihomes.co.uk",
+  supportEmail: "Contact@berihomes.co.uk",
+  address: "4 Rose Gardens, Willenhall, WV13 3BR",
+  website: "https://berihomes.co.uk",
   hours: [
     { days: "Monday – Friday", time: "8:00 – 18:00" },
     { days: "Saturday", time: "9:00 – 16:00" },
     { days: "Sunday", time: "Closed" },
   ],
   social: [
-    { label: "Facebook", href: "https://facebook.com" },
-    { label: "Instagram", href: "https://instagram.com" },
-    { label: "LinkedIn", href: "https://linkedin.com" },
-    { label: "YouTube", href: "https://youtube.com" },
+    { label: "Facebook", href: "https://www.facebook.com/share/1cTRuW2sCh/?mibextid=wwXIfr" },
+    { label: "Instagram", href: "https://www.instagram.com/berinyuyhomes?obrf=dDV2M205OWd3OThs&utm_source=qr" },
+    { label: "TikTok", href: "https://www.tiktok.com/@berinyuyhomes" },
   ],
 } as const;
 

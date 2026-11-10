@@ -141,7 +141,7 @@ export function EnquiryForm({
       </Field>
       <div className="sm:col-span-2">
         <ConsentCheckbox id={id("consent")} error={errors.privacyConsent?.message} {...register("privacyConsent")}>
-          I agree to Beri Nyuy Group processing my details to respond to this enquiry, as described in the{" "}
+          I agree to BERI Home Improvement processing my details to respond to this enquiry, as described in the{" "}
           <Link to="/privacy" className="font-semibold text-primary underline">
             privacy policy
           </Link>

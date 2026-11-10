@@ -12,7 +12,7 @@ export const Route = createFileRoute("/products/")({
   head: () => ({
     meta: seo({
       title: "All Products — Windows, Doors, Living Spaces & More",
-      description: "Browse every Beri Nyuy Group product: windows, doors, conservatories, orangeries, garage doors, roofline and cladding.",
+      description: "Browse every BERI Home Improvement product: windows, doors, conservatories, garden rooms, garage doors, roofline and cladding.",
     }),
   }),
   component: ProductsPage,
@@ -24,7 +24,7 @@ function ProductsPage() {
       <PageHero
         eyebrow="Our products"
         title="Products made for the way you live"
-        description="From a single front door to a full extension, every product is made to measure and fitted by our own team."
+        description="From a single front door to a complete living space transformation, every product is made to measure and fitted by our own team."
         image={img("cladding")}
         crumbs={[{ label: "Products" }]}
       />

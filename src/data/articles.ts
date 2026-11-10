@@ -102,10 +102,10 @@ export const ARTICLES: Article[] = [
     ],
   },
   {
-    slug: "conservatory-vs-orangery",
-    title: "Conservatory or orangery? The key differences explained",
-    excerpt: "Understand the design, comfort and cost differences between two of the most popular home extensions.",
-    category: "Conservatories",
+    slug: "conservatory-vs-garden-room",
+    title: "Conservatory or garden room? The key differences explained",
+    excerpt: "Understand the design, comfort and lifestyle differences between a conservatory and an insulated garden room.",
+    category: "Living spaces",
     author: "Amara Nyuy",
     date: "2026-09-02",
     readingTime: 7,
@@ -114,23 +114,23 @@ export const ARTICLES: Article[] = [
     body: [
       {
         paragraphs: [
-          "Both conservatories and orangeries add light-filled space, but they feel very different once built.",
+          "Both conservatories and garden rooms add light-filled space to your property, but they serve different lifestyles.",
         ],
       },
       {
         heading: "Conservatories",
-        paragraphs: ["Predominantly glazed walls and roof deliver maximum light and garden views, usually at a lower cost per square metre."],
+        paragraphs: ["Predominantly glazed walls and roof deliver maximum natural light and panoramic garden views attached directly to your home."],
       },
       {
-        heading: "Orangeries",
+        heading: "Garden Rooms",
         paragraphs: [
-          "Solid pillars, a perimeter flat roof and a central roof lantern create a room that feels like a true extension of the house, with a plastered ceiling and integrated lighting.",
+          "A freestanding, insulated retreat ideal for a home office, gym, studio or entertaining space separate from the main house.",
         ],
       },
       {
         heading: "Which should you choose?",
         paragraphs: [
-          "If you want a bright garden room on a sensible budget, a conservatory is ideal. If you want a space that blends seamlessly with your home, consider an orangery.",
+          "If you want seamless flow from your main living area bathed in light, a conservatory is ideal. If you want a quiet, dedicated space away from household noise, choose a garden room.",
         ],
       },
     ],

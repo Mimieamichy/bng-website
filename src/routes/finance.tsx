@@ -3,7 +3,7 @@ import { ArrowRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { PageHero } from "@/components/sections/PageHero";
-import { DemoBadge, Reveal, SectionHeading } from "@/components/sections/primitives";
+import { Reveal, SectionHeading } from "@/components/sections/primitives";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/finance")({
@@ -37,9 +37,7 @@ function FinancePage() {
         title="Spread the cost, keep the quality"
         description="A warmer, more secure home shouldn’t have to wait. Ask about flexible payment options when you request your free quote."
         crumbs={[{ label: "Finance" }]}
-      >
-        <DemoBadge>Illustrative only — confirm finance terms before publishing</DemoBadge>
-      </PageHero>
+      />
 
       <section className="section-y">
         <div className="container-site grid gap-12 lg:grid-cols-2">
@@ -73,8 +71,7 @@ function FinancePage() {
               ))}
             </ol>
             <p className="mt-8 border-t pt-6 text-xs leading-relaxed text-muted-foreground">
-              Finance is subject to status and affordability checks. Terms, rates and availability are confirmed in writing before you commit. This page is a placeholder —
-              replace with your regulated finance details and representative example before launch.
+              Finance is subject to status and affordability checks. Terms, rates and availability are confirmed in writing before you commit.
             </p>
           </div>
         </div>

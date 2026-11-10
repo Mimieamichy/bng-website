@@ -523,7 +523,7 @@ export function QuoteWizard({ initialProduct, initialCategory }: { initialProduc
 
                   <div className="space-y-3 border-t pt-6">
                     <ConsentCheckbox id="q-consent" error={errors.privacyConsent?.message} {...register("privacyConsent")}>
-                      I agree to Beri Nyuy Group contacting me about this quote and processing my details as described in the{" "}
+                      I agree to BERI Home Improvement contacting me about this quote and processing my details as described in the{" "}
                       <Link to="/privacy" className="font-semibold text-primary underline">
                         privacy policy
                       </Link>

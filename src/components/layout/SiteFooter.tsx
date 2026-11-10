@@ -3,9 +3,24 @@ import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone, Youtube } from "luc
 import { CATEGORIES } from "@/data/products";
 import { SITE } from "@/data/site";
 import { NewsletterForm } from "@/components/sections/NewsletterForm";
+import { openCookiePreferences } from "./CookieConsent";
 import { Logo } from "./Logo";
 
-const SOCIAL_ICONS = { Facebook, Instagram, LinkedIn: Linkedin, YouTube: Youtube } as const;
+function TikTokIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298-.002.595.042.88.13V9.4a6.33 6.33 0 0 0-1-.08A6.34 6.34 0 0 0 3 15.66a6.34 6.34 0 0 0 10.86 4.43c.25-.26.47-.55.65-.86V12a8.16 8.16 0 0 0 5.08 1.77V10.3a4.85 4.85 0 0 1-3.77-3.61h3.77V6.69z" />
+    </svg>
+  );
+}
+
+const SOCIAL_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
+  Facebook,
+  Instagram,
+  LinkedIn: Linkedin,
+  YouTube: Youtube,
+  TikTok: TikTokIcon,
+};
 
 const SUPPORT_LINKS = [
   { label: "Support centre", to: "/support" },
@@ -18,8 +33,6 @@ const SUPPORT_LINKS = [
 
 const COMPANY_LINKS = [
   { label: "About us", to: "/about" },
-  { label: "Accreditations", to: "/accreditations" },
-  { label: "Our locations", to: "/locations" },
   { label: "Careers", to: "/careers" },
   { label: "Inspiration", to: "/inspiration" },
   { label: "Customer reviews", to: "/reviews" },
@@ -29,7 +42,6 @@ const COMPANY_LINKS = [
 const LEGAL_LINKS = [
   { label: "Privacy policy", to: "/privacy" },
   { label: "Cookie policy", to: "/cookies" },
-  { label: "Terms & conditions", to: "/terms" },
   { label: "Sitemap", to: "/sitemap" },
 ] as const;
 
@@ -110,7 +122,7 @@ export function SiteFooter() {
           <p>
             © {new Date().getFullYear()} {SITE.legalName}. All rights reserved.
           </p>
-          <ul className="grid grid-cols-2 gap-x-5 gap-y-2 sm:flex sm:flex-wrap">
+          <ul className="grid grid-cols-2 gap-x-5 gap-y-2 sm:flex sm:flex-wrap sm:items-center">
             {LEGAL_LINKS.map((l) => (
               <li key={l.to}>
                 <Link to={l.to} className="hover:text-ink-foreground">
@@ -118,10 +130,20 @@ export function SiteFooter() {
                 </Link>
               </li>
             ))}
+            <li>
+              <button
+                type="button"
+                onClick={openCookiePreferences}
+                className="cursor-pointer hover:text-ink-foreground"
+              >
+                Cookie settings
+              </button>
+            </li>
           </ul>
           <ul className="flex gap-2">
             {SITE.social.map((s) => {
-              const Icon = SOCIAL_ICONS[s.label as keyof typeof SOCIAL_ICONS];
+              const Icon = SOCIAL_ICONS[s.label];
+              if (!Icon) return null;
               return (
                 <li key={s.label}>
                   <a
