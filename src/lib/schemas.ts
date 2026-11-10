@@ -20,7 +20,7 @@ export const quoteSchema = z.object({
   address: z.string().trim().min(3, "Enter your address").max(300),
   city: z.string().trim().min(1, "Enter your city").max(100),
   state: z.string().trim().min(1, "Enter your state").max(100),
-  postcode: z.string().trim().max(20).optional().default(""),
+  postcode: z.string().trim().min(2, "Enter your postcode").max(20),
   additionalInfo: z.string().trim().max(2000, "Keep this under 2000 characters").optional().default(""),
   configuration: z.record(z.string().max(120)).optional(),
   privacyConsent: z.literal(true, { errorMap: () => ({ message: "Please accept the privacy policy to continue" }) }),

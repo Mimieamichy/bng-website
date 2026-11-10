@@ -18,7 +18,7 @@ import { ChoiceCard, ConsentCheckbox, Field, SelectInput, TextArea, TextInput } 
 const STEPS: { title: string; short: string; fields: FieldPath<QuoteInput>[] }[] = [
   { title: "Product & specifications", short: "Product", fields: ["productCategory", "productType", "quantity"] },
   { title: "Your details & property", short: "Your details", fields: ["firstName", "lastName", "email", "phone", "propertyType"] },
-  { title: "Property location & submit", short: "Location & submit", fields: ["address", "city", "state", "privacyConsent"] },
+  { title: "Property location & submit", short: "Location & submit", fields: ["address", "city", "state", "postcode", "privacyConsent"] },
 ];
 
 const PROPERTY_TYPES = ["Detached house", "Semi-detached house", "Terraced house", "Bungalow", "Flat / apartment", "Commercial property"];
@@ -509,8 +509,8 @@ export function QuoteWizard({ initialProduct, initialCategory }: { initialProduc
                       <Field label="County / State" htmlFor="q-state" error={errors.state?.message} required>
                         <TextInput id="q-state" autoComplete="address-level1" aria-invalid={!!errors.state} {...register("state")} />
                       </Field>
-                      <Field label="Postcode (optional)" htmlFor="q-postcode">
-                        <TextInput id="q-postcode" autoComplete="postal-code" {...register("postcode")} />
+                      <Field label="Postcode" htmlFor="q-postcode" error={errors.postcode?.message} required>
+                        <TextInput id="q-postcode" autoComplete="postal-code" aria-invalid={!!errors.postcode} {...register("postcode")} />
                       </Field>
                     </div>
                   </div>
