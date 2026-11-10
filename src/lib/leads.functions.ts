@@ -56,7 +56,9 @@ export const submitQuote = createServerFn({ method: "POST" })
 
     return {
       ok: false,
-      error: "We couldn't send your request just now. Please try again or call us on 07309 822607.",
+      error: emailResult.error
+        ? `We couldn't process your request (${emailResult.error}). Please call us on 07309 822607.`
+        : "We couldn't send your request just now. Please try again or call us on 07309 822607.",
     };
   });
 
@@ -94,7 +96,9 @@ export const submitEnquiry = createServerFn({ method: "POST" })
 
     return {
       ok: false,
-      error: "We couldn't send your message just now. Please try again or call us on 07309 822607.",
+      error: emailResult.error
+        ? `We couldn't process your message (${emailResult.error}). Please call us on 07309 822607.`
+        : "We couldn't send your message just now. Please try again or call us on 07309 822607.",
     };
   });
 

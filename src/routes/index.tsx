@@ -185,7 +185,7 @@ function HomePage() {
           <div className="max-w-xl">
             <p className="eyebrow eyebrow-light">This season</p>
             <h2 className="mt-3 text-4xl font-extrabold leading-tight">Free design consultation on every living space</h2>
-            <p className="mt-4 text-ink-foreground/85">Plan your conservatory, orangery or garden room with one of our designers — at home or by video call.</p>
+            <p className="mt-4 text-ink-foreground/85">Plan your conservatory or garden room with one of our designers — at home or by video call.</p>
             <Button asChild size="lg" variant="light" className="mt-8">
               <Link to="/quote" search={{ category: "living-spaces" }}>
                 Book my consultation

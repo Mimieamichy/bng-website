@@ -46,6 +46,17 @@ function isH3SwallowedErrorBody(body: string): boolean {
 
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    if (env && typeof env === "object") {
+      try {
+        const p = (globalThis as unknown as { process?: { env?: Record<string, string> } }).process || {};
+        p.env = p.env || {};
+        Object.assign(p.env, env);
+        (globalThis as unknown as { process?: unknown }).process = p;
+        (globalThis as unknown as { __ENV__?: unknown }).__ENV__ = env;
+      } catch (e) {
+        console.error("Worker env merge error:", e);
+      }
+    }
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);

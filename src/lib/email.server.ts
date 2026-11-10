@@ -18,22 +18,69 @@ type SendEmailPayload = {
   html: string;
 };
 
+export function getResendApiKey(): string | undefined {
+  const g = globalThis as unknown as {
+    process?: { env?: Record<string, string | undefined> };
+    __ENV__?: Record<string, string | undefined>;
+  };
+  const raw =
+    process.env["RESEND_API_KEY"] ||
+    process.env["VITE_RESEND_API_KEY"] ||
+    g?.process?.env?.["RESEND_API_KEY"] ||
+    g?.process?.env?.["VITE_RESEND_API_KEY"] ||
+    g?.__ENV__?.["RESEND_API_KEY"] ||
+    g?.__ENV__?.["VITE_RESEND_API_KEY"] ||
+    (typeof import.meta !== "undefined" &&
+      (import.meta as unknown as { env?: Record<string, string | undefined> }).env?.["VITE_RESEND_API_KEY"]) ||
+    (typeof import.meta !== "undefined" &&
+      (import.meta as unknown as { env?: Record<string, string | undefined> }).env?.["RESEND_API_KEY"]);
+
+  if (!raw || typeof raw !== "string") return undefined;
+  return raw.replace(/^["']|["']$/g, "").trim();
+}
+
+export function getNotificationEmail(): string {
+  const g = globalThis as unknown as {
+    process?: { env?: Record<string, string | undefined> };
+    __ENV__?: Record<string, string | undefined>;
+  };
+  const val =
+    process.env["NOTIFICATION_EMAIL"] ||
+    process.env["VITE_NOTIFICATION_EMAIL"] ||
+    g?.process?.env?.["NOTIFICATION_EMAIL"] ||
+    g?.__ENV__?.["NOTIFICATION_EMAIL"] ||
+    "contact@berihomes.co.uk";
+  return String(val).toLowerCase().trim();
+}
+
+export function getResendFromEmail(): string {
+  const g = globalThis as unknown as {
+    process?: { env?: Record<string, string | undefined> };
+    __ENV__?: Record<string, string | undefined>;
+  };
+  const val =
+    process.env["RESEND_FROM_EMAIL"] ||
+    process.env["VITE_RESEND_FROM_EMAIL"] ||
+    g?.process?.env?.["RESEND_FROM_EMAIL"] ||
+    g?.__ENV__?.["RESEND_FROM_EMAIL"] ||
+    "BERI Home Improvement <onboarding@resend.dev>";
+  return String(val).trim();
+}
+
 /**
  * Dispatches an email via the Resend API using standard fetch.
  * Returns { ok: true } on success or { ok: false, error: string } on failure.
  */
 export async function sendEmailWithResend(payload: SendEmailPayload): Promise<{ ok: boolean; error?: string }> {
-  const apiKey = process.env["RESEND_API_KEY"];
-  const defaultTo = (process.env["NOTIFICATION_EMAIL"] || "contact@berihomes.co.uk").toLowerCase().trim();
-  const defaultFrom =
-    process.env["RESEND_FROM_EMAIL"] ||
-    "BERI Home Improvement <onboarding@resend.dev>";
+  const apiKey = getResendApiKey();
+  const defaultTo = getNotificationEmail();
+  const defaultFrom = getResendFromEmail();
 
   if (!apiKey) {
     console.warn(
-      "[Resend] RESEND_API_KEY is not set. Email not sent. Please add your key to .env or environment secrets."
+      "[Resend] RESEND_API_KEY is not set. Email not sent. Please add your key to environment secrets."
     );
-    return { ok: false, error: "RESEND_API_KEY is not configured" };
+    return { ok: false, error: "RESEND_API_KEY is not configured on this server environment" };
   }
 
   const from = payload.from || defaultFrom;
@@ -235,12 +282,22 @@ export async function sendQuoteNotification(data: QuoteData) {
     </html>
   `;
 
-  // Send customer receipt asynchronously (don't block if customer receipt fails)
-  sendEmailWithResend({
-    to: data.email,
-    subject: `We've received your quote request - BERI Home Improvement`,
-    html: customerHtml,
-  }).catch((err) => console.error("[Resend] Customer receipt error:", err));
+  // Send customer receipt asynchronously (skip if in trial mode with external recipient to prevent 403 error)
+  const fromAddress = getResendFromEmail();
+  const isCustomDomain = !fromAddress.includes("onboarding@resend.dev");
+  const isSelf = data.email.toLowerCase().trim() === adminEmail;
+
+  if (isCustomDomain || isSelf) {
+    sendEmailWithResend({
+      to: data.email,
+      subject: `We've received your quote request - BERI Home Improvement`,
+      html: customerHtml,
+    }).catch((err) => console.error("[Resend] Customer receipt error:", err));
+  } else {
+    console.info(
+      "[Resend] Sandbox mode: external customer receipt skipped until custom domain is verified in Resend."
+    );
+  }
 
   return staffResult;
 }
