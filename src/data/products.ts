@@ -13,6 +13,7 @@ export type Faq = { q: string; a: string };
 export type Product = {
   slug: string;
   name: string;
+  shortName?: string | undefined;
   category: CategorySlug;
   summary: string;
   intro: string;
@@ -317,6 +318,7 @@ const ROOF_BASE = {
 /* ---------- Product builder ---------- */
 
 type ProductSeed = Pick<Product, "slug" | "name" | "summary" | "intro" | "image" | "styles" | "specs"> & {
+  shortName?: string;
   benefits: [string, string][];
   gallery?: ImageKey[];
   popular?: boolean;
@@ -335,6 +337,7 @@ function build(category: CategorySlug, base: typeof WINDOW_BASE, seed: ProductSe
   return {
     slug: seed.slug,
     name: seed.name,
+    shortName: seed.shortName,
     category,
     summary: seed.summary,
     intro: seed.intro,
@@ -389,11 +392,11 @@ export const PRODUCTS: Product[] = [
   w({
     slug: "upvc-windows",
     name: "uPVC Windows",
+    shortName: "uPVC",
     summary: "Thermally efficient, low-maintenance frames in a wide choice of colours.",
     intro:
       "Our uPVC windows combine multi-chambered profiles with high-performance glazing to keep heat in and noise out. They never need painting and come in finishes that range from classic white to realistic woodgrain.",
     image: "windows",
-    popular: true,
     styles: ["Casement", "Flush casement", "Tilt & turn", "Bay & bow", "Sash-effect"],
     specs: windowSpecs("From 1.2 W/m²K", [["Profile depth", "70 mm"]]),
     benefits: [
@@ -406,11 +409,11 @@ export const PRODUCTS: Product[] = [
   w({
     slug: "aluminium-windows",
     name: "Aluminium Windows",
+    shortName: "Aluminium",
     summary: "Ultra-slim sightlines and contemporary style with exceptional strength.",
     intro:
       "Aluminium lets us build larger panes with slimmer frames, flooding your rooms with light. Thermally broken profiles deliver modern energy performance with a crisp architectural look.",
-    image: "windows",
-    popular: true,
+    image: "aluminiumWindows",
     styles: ["Casement", "Flush casement", "Tilt & turn", "Fixed picture", "Corner"],
     specs: windowSpecs("From 1.3 W/m²K", [["Finish", "Polyester powder coat"]]),
     benefits: [
@@ -422,11 +425,12 @@ export const PRODUCTS: Product[] = [
   }),
   w({
     slug: "timber-windows",
-    name: "Timber Windows",
+    name: "Engineered Timber Windows",
+    shortName: "Engineered timber",
     summary: "The natural warmth of engineered timber with modern performance.",
     intro:
       "Crafted from sustainably sourced, engineered timber, these windows bring authentic character to period and contemporary homes alike, with factory-applied finishes that protect for years.",
-    image: "traditionalHome",
+    image: "timberWindows",
     styles: ["Casement", "Flush casement", "Sliding sash", "Fixed"],
     specs: windowSpecs("From 1.2 W/m²K", [["Timber", "Engineered, FSC-sourced (confirm)"]]),
     benefits: [
@@ -439,11 +443,11 @@ export const PRODUCTS: Product[] = [
   w({
     slug: "casement-windows",
     name: "Casement Windows",
+    shortName: "Casement",
     summary: "The versatile, side-hinged classic that suits almost any home.",
     intro:
       "Casement windows are the most popular window style for good reason: simple, secure and endlessly configurable with top-hung, side-hung and fixed sashes.",
-    image: "windows",
-    popular: true,
+    image: "casementWindows",
     styles: ["Side hung", "Top hung", "Fixed light", "Combination"],
     specs: windowSpecs("From 1.2 W/m²K"),
     benefits: [
@@ -456,10 +460,11 @@ export const PRODUCTS: Product[] = [
   w({
     slug: "flush-casement-windows",
     name: "Flush Casement Windows",
+    shortName: "Flush casement",
     summary: "Sashes that sit perfectly flush with the frame for a refined, timber-style look.",
     intro:
       "Inspired by traditional timber joinery, flush casements give a seamless finish inside and out, complete with authentic mechanical joints and decorative hinges.",
-    image: "windows",
+    image: "flushCasementWindows",
     styles: ["Side hung", "Top hung", "Georgian bar", "Fixed"],
     specs: windowSpecs("From 1.2 W/m²K", [["Joints", "Mechanical, timber-style"]]),
     benefits: [
@@ -471,12 +476,12 @@ export const PRODUCTS: Product[] = [
   }),
   w({
     slug: "sliding-sash-windows",
-    name: "Sliding Sash Windows",
+    name: "Sash-Effect Windows (Sliding Sash)",
+    shortName: "Sash-effect",
     summary: "Timeless vertical sliders, faithfully recreated for period homes.",
     intro:
       "Our sliding sash windows recreate the elegance of Georgian and Victorian styles with modern balances, slim meeting rails and tilt-in sashes for safe, easy cleaning.",
-    image: "traditionalHome",
-    popular: true,
+    image: "slidingSashWindows",
     styles: ["Georgian", "Victorian", "Edwardian", "Horned"],
     specs: windowSpecs("From 1.3 W/m²K", [["Operation", "Spiral balance, tilt-in"]]),
     benefits: [
@@ -488,11 +493,12 @@ export const PRODUCTS: Product[] = [
   }),
   w({
     slug: "bay-windows",
-    name: "Bay Windows",
+    name: "Bay & Bow Windows",
+    shortName: "Bay & bow",
     summary: "Add space, light and kerb appeal with a projecting bay or bow.",
     intro:
       "Bay and bow windows extend your room outward, creating a bright seating nook and a striking feature on the outside of your home.",
-    image: "afterHome",
+    image: "bayWindows",
     styles: ["Box bay", "Splayed bay", "Bow", "Oriel"],
     specs: windowSpecs("From 1.2 W/m²K", [["Structure", "Reinforced bay poles"]]),
     benefits: [
@@ -505,10 +511,11 @@ export const PRODUCTS: Product[] = [
   w({
     slug: "tilt-and-turn-windows",
     name: "Tilt & Turn Windows",
+    shortName: "Tilt & turn",
     summary: "Two ways to open: tilt for ventilation, turn for full access.",
     intro:
       "A European favourite, tilt and turn windows tilt inward for secure ventilation and swing fully open for cleaning or emergency escape — ideal for high-rise and modern homes.",
-    image: "interiorWindows",
+    image: "tiltAndTurnWindows",
     styles: ["Single", "Double", "Tilt-before-turn"],
     specs: windowSpecs("From 1.1 W/m²K", [["Hardware", "Concealed tilt & turn gear"]]),
     benefits: [
@@ -521,11 +528,11 @@ export const PRODUCTS: Product[] = [
   w({
     slug: "double-glazing",
     name: "Double Glazing",
+    shortName: "Double glazing",
     summary: "Two panes of glass for a warmer, quieter home and lower energy bills.",
     intro:
       "Our double-glazed units use low-emissivity coatings, argon gas and warm-edge spacers to deliver outstanding thermal performance at a sensible price.",
-    image: "interiorWindows",
-    popular: true,
+    image: "doubleGlazing",
     styles: ["Clear", "Obscure", "Acoustic", "Self-cleaning", "Solar control"],
     specs: specsOf([
       ["Unit thickness", "28 mm"],
@@ -544,10 +551,11 @@ export const PRODUCTS: Product[] = [
   w({
     slug: "triple-glazing",
     name: "Triple Glazing",
+    shortName: "Triple glazing",
     summary: "Three panes for maximum warmth and acoustic insulation.",
     intro:
       "For homes in exposed or noisy locations, triple glazing adds a third pane and second gas cavity for the very best thermal and acoustic performance.",
-    image: "interiorWindows",
+    image: "tripleGlazing",
     styles: ["Clear", "Acoustic", "Obscure", "Self-cleaning"],
     specs: specsOf([
       ["Unit thickness", "44 mm"],
@@ -568,11 +576,11 @@ export const PRODUCTS: Product[] = [
   d({
     slug: "front-doors",
     name: "Front Doors",
+    shortName: "Front doors",
     summary: "Make an entrance with a secure, beautifully designed front door.",
     intro:
       "Your front door sets the tone for your whole home. Choose from contemporary and traditional designs, dozens of colours, glazing and hardware, all built around a high-security core.",
     image: "frontDoor",
-    popular: true,
     styles: ["Contemporary", "Traditional", "Cottage", "Georgian", "Art deco"],
     specs: doorSpecs("44 – 70 mm"),
     benefits: [
@@ -585,10 +593,11 @@ export const PRODUCTS: Product[] = [
   d({
     slug: "back-doors",
     name: "Back Doors",
+    shortName: "Back doors",
     summary: "Practical, secure and stylish doors for garden and side entrances.",
     intro:
       "Back doors take more knocks than most. Ours are designed for everyday durability, strong security and easy access to your garden.",
-    image: "afterHome",
+    image: "backDoors",
     styles: ["Half glazed", "Fully glazed", "Solid", "Stable"],
     specs: doorSpecs("44 – 48 mm"),
     benefits: [
@@ -601,11 +610,11 @@ export const PRODUCTS: Product[] = [
   d({
     slug: "composite-doors",
     name: "Composite Doors",
+    shortName: "Composite",
     summary: "The look of timber with the strength of a solid insulated core.",
     intro:
       "Composite doors combine a GRP skin with a solid, insulated core to create a door that looks like painted timber but is far stronger, warmer and lower maintenance.",
-    image: "frontDoor",
-    popular: true,
+    image: "compositeDoors",
     styles: ["Contemporary", "Traditional", "Cottage", "Stable"],
     specs: doorSpecs("44 – 48 mm", [["Skin", "Glass-reinforced plastic"]]),
     benefits: [
@@ -618,10 +627,11 @@ export const PRODUCTS: Product[] = [
   d({
     slug: "upvc-doors",
     name: "uPVC Doors",
+    shortName: "uPVC",
     summary: "Reliable, affordable doors with excellent weather performance.",
     intro:
       "uPVC doors offer outstanding value with reinforced frames, sculpted panels and a wide range of glazing — ideal for front, back and side entrances.",
-    image: "afterHome",
+    image: "upvcDoors",
     styles: ["Panel", "Half glazed", "Fully glazed", "Stable"],
     specs: doorSpecs("44 mm", [["Reinforcement", "Galvanised steel"]]),
     benefits: [
@@ -634,10 +644,11 @@ export const PRODUCTS: Product[] = [
   d({
     slug: "aluminium-doors",
     name: "Aluminium Doors",
+    shortName: "Aluminium",
     summary: "Architectural entrance doors with flush panels and statement handles.",
     intro:
       "Aluminium entrance doors deliver a bold, modern statement with flush panels, full-length bar handles and slim sightlines — engineered for strength and stability.",
-    image: "frontDoor",
+    image: "aluminiumDoors",
     styles: ["Flush panel", "Glazed panel", "Side light", "Pivot-style"],
     specs: doorSpecs("70 mm", [["Finish", "Powder coat, any RAL"]]),
     benefits: [
@@ -650,10 +661,11 @@ export const PRODUCTS: Product[] = [
   d({
     slug: "french-doors",
     name: "French Doors",
+    shortName: "French",
     summary: "Elegant double doors that open your home to the garden.",
     intro:
       "French doors open fully outward or inward to connect rooms with your garden, with optional side panels to maximise light.",
-    image: "bifoldDoors",
+    image: "frenchDoors",
     styles: ["Classic", "Georgian bar", "With side panels", "Inward opening"],
     specs: doorSpecs("44 – 70 mm"),
     benefits: [
@@ -666,11 +678,11 @@ export const PRODUCTS: Product[] = [
   d({
     slug: "patio-doors",
     name: "Patio Doors",
+    shortName: "Patio",
     summary: "Large sliding glass doors for uninterrupted garden views.",
     intro:
       "Our patio doors glide effortlessly on precision rollers, giving you wide, uninterrupted views and easy access to outdoor living.",
-    image: "bifoldDoors",
-    popular: true,
+    image: "patioDoors",
     styles: ["2-pane", "3-pane", "4-pane", "Lift & slide"],
     specs: doorSpecs("70 mm frame", [["Max width", "Up to 6 m (design dependent)"]]),
     benefits: [
@@ -683,10 +695,11 @@ export const PRODUCTS: Product[] = [
   d({
     slug: "sliding-doors",
     name: "Sliding Doors",
+    shortName: "Sliding",
     summary: "Minimal-frame sliding doors for modern open-plan living.",
     intro:
       "Our premium sliding doors feature ultra-slim interlocks and flush thresholds so the boundary between inside and out practically disappears.",
-    image: "bifoldDoors",
+    image: "slidingDoors",
     styles: ["Minimal frame", "Corner slider", "Pocket", "Multi-track"],
     specs: doorSpecs("Slim aluminium", [["Interlock", "From 35 mm"]]),
     benefits: [
@@ -699,11 +712,11 @@ export const PRODUCTS: Product[] = [
   d({
     slug: "bifold-doors",
     name: "Bifold Doors",
+    shortName: "Bifold",
     summary: "Fold back an entire wall and bring the garden inside.",
     intro:
       "Bifold doors concertina neatly to one or both sides, opening up to 90% of the aperture and transforming the way you use your home and garden.",
     image: "bifoldDoors",
-    popular: true,
     styles: ["2-pane", "3-pane", "4-pane", "5+ pane", "Corner bifold"],
     specs: doorSpecs("Aluminium or uPVC", [["Opening", "Up to 90% of aperture"]]),
     benefits: [
@@ -718,11 +731,11 @@ export const PRODUCTS: Product[] = [
   l({
     slug: "conservatories",
     name: "Conservatories",
+    shortName: "Conservatories",
     summary: "Light-filled extra living space designed for year-round comfort.",
     intro:
       "From classic Victorian and Edwardian designs to modern lean-tos, our conservatories add valuable living space with insulated roofs and high-performance glazing.",
     image: "conservatory",
-    popular: true,
     styles: ["Victorian", "Edwardian", "Lean-to", "Gable-fronted", "P-shape"],
     specs: specsOf([
       ["Roof options", "Glass, solid tiled, hybrid"],
@@ -741,6 +754,7 @@ export const PRODUCTS: Product[] = [
   l({
     slug: "garden-rooms",
     name: "Garden Rooms",
+    shortName: "Garden rooms",
     summary: "A stylish, insulated room at the bottom of the garden.",
     intro:
       "Whether you need a home office, gym, studio or guest suite, our insulated garden rooms are designed for everyday use with power, lighting and premium glazing.",
@@ -765,11 +779,11 @@ export const PRODUCTS: Product[] = [
   g({
     slug: "roller-garage-doors",
     name: "Roller Garage Doors",
+    shortName: "Roller",
     summary: "Space-saving doors that roll neatly into a compact box above the opening.",
     intro:
       "Roller garage doors open vertically so you can park right up to the door, with insulated aluminium slats and remote operation as standard.",
-    image: "garageDoor",
-    popular: true,
+    image: "rollerGarageDoors",
     styles: ["55 mm slat", "77 mm slat", "Vision slats"],
     specs: specsOf([
       ["Slats", "Foam-insulated aluminium"],
@@ -787,11 +801,11 @@ export const PRODUCTS: Product[] = [
   g({
     slug: "sectional-garage-doors",
     name: "Sectional Garage Doors",
+    shortName: "Sectional",
     summary: "Insulated panels that lift vertically for maximum driveway space.",
     intro:
       "Sectional doors rise vertically and slide under the ceiling, providing excellent insulation, smooth operation and a premium look.",
-    image: "garageDoor",
-    popular: true,
+    image: "sectionalGarageDoors",
     styles: ["Ribbed", "Panelled", "Smooth flush", "Woodgrain"],
     specs: specsOf([
       ["Panel thickness", "40 mm insulated"],
@@ -809,6 +823,7 @@ export const PRODUCTS: Product[] = [
   g({
     slug: "up-and-over-garage-doors",
     name: "Up-and-Over Garage Doors",
+    shortName: "Up & over",
     summary: "The classic, cost-effective garage door in a wide range of designs.",
     intro:
       "Up-and-over doors pivot outward and slide into the roof space — a reliable, affordable option with dozens of panel designs.",
@@ -830,10 +845,11 @@ export const PRODUCTS: Product[] = [
   g({
     slug: "side-hinged-garage-doors",
     name: "Side-Hinged Garage Doors",
+    shortName: "Side-hinged",
     summary: "Traditional doors that open like a pair of gates for easy pedestrian access.",
     intro:
       "Side-hinged doors open outward like French doors, making it easy to walk in and out without opening the full width — ideal for workshops and storage.",
-    image: "garageDoor",
+    image: "sideHingedGarageDoors",
     styles: ["Equal split", "Unequal split", "Panelled", "Ribbed"],
     specs: specsOf([
       ["Material", "Steel, GRP or timber"],
@@ -853,11 +869,11 @@ export const PRODUCTS: Product[] = [
   r({
     slug: "fascias",
     name: "Fascias",
+    shortName: "Fascias",
     summary: "Durable boards that protect your rafters and support your guttering.",
     intro:
       "Fascia boards run along the base of your roof, protecting the timber and providing a strong mounting for gutters. Ours never rot, flake or need painting.",
-    image: "roofline",
-    popular: true,
+    image: "fascias",
     styles: ["Square edge", "Ogee", "Bullnose"],
     specs: specsOf([
       ["Material", "Cellular uPVC"],
@@ -875,10 +891,11 @@ export const PRODUCTS: Product[] = [
   r({
     slug: "soffits",
     name: "Soffits",
+    shortName: "Soffits",
     summary: "Ventilated boards that close the gap beneath your roof overhang.",
     intro:
       "Soffits keep birds and pests out of your loft while allowing vital ventilation to reduce condensation and protect your roof timbers.",
-    image: "roofline",
+    image: "soffits",
     styles: ["Flat", "Hollow vented", "V-groove"],
     specs: specsOf([
       ["Material", "uPVC"],
@@ -896,11 +913,11 @@ export const PRODUCTS: Product[] = [
   r({
     slug: "guttering",
     name: "Guttering",
+    shortName: "Guttering",
     summary: "High-capacity guttering that carries rainwater safely away.",
     intro:
       "Our seamless-look guttering systems are designed to handle heavy downpours, with secure joints and brackets to prevent leaks and overflow.",
-    image: "roofline",
-    popular: true,
+    image: "guttering",
     styles: ["Half round", "Square", "Ogee", "Deep flow"],
     specs: specsOf([
       ["Profiles", "Half round, square, ogee, deep flow"],
@@ -918,10 +935,11 @@ export const PRODUCTS: Product[] = [
   r({
     slug: "downpipes",
     name: "Downpipes",
+    shortName: "Downpipes",
     summary: "Matching downpipes that complete your rainwater system.",
     intro:
       "Downpipes carry water from your guttering to the drain. We supply round and square profiles to match your gutters perfectly.",
-    image: "roofline",
+    image: "downpipes",
     styles: ["Round", "Square", "Cast-iron effect"],
     specs: specsOf([
       ["Diameter", "68 mm round / 65 mm square"],
@@ -939,10 +957,11 @@ export const PRODUCTS: Product[] = [
   r({
     slug: "roofline-accessories",
     name: "Roofline Accessories",
+    shortName: "Accessories",
     summary: "Dry verge, eaves protection and vents for a complete, weatherproof finish.",
     intro:
       "Complete your roofline with dry verge systems, eaves protection trays, bird combs and ventilation products that protect your roof for years to come.",
-    image: "roofline",
+    image: "rooflineAccessories",
     styles: ["Dry verge", "Eaves protection", "Bird combs", "Over-fascia vents"],
     specs: specsOf([
       ["Dry verge", "Mortar-free, mechanically fixed"],
@@ -960,11 +979,11 @@ export const PRODUCTS: Product[] = [
   r({
     slug: "exterior-cladding",
     name: "Exterior Cladding",
+    shortName: "Exterior cladding",
     summary: "Transform your façade with low-maintenance timber-effect cladding.",
     intro:
       "Our composite and uPVC cladding gives your home a striking contemporary look while adding a protective, weatherproof layer that never needs staining.",
     image: "cladding",
-    popular: true,
     gallery: ["cladding", "gardenRoom", "heroHome", "afterHome"],
     styles: ["Shiplap", "Tongue & groove", "Board & batten", "Vertical"],
     specs: specsOf([
@@ -994,23 +1013,160 @@ export function getProduct(category: string, slug: string) {
   return PRODUCTS.find((p) => p.category === category && p.slug === slug);
 }
 
+export type CategoryGroup = {
+  id: string;
+  name: string;
+  description: string;
+  image: ImageKey;
+  productSlugs: string[];
+};
+
+export const CATEGORY_GROUPS: Record<CategorySlug, CategoryGroup[]> = {
+  windows: [
+    {
+      id: "materials",
+      name: "Explore Materials",
+      description: "Thermally broken aluminium, durable uPVC and engineered timber frames.",
+      image: "aluminiumWindows",
+      productSlugs: ["upvc-windows", "aluminium-windows", "timber-windows"],
+    },
+    {
+      id: "styles",
+      name: "Explore Styles",
+      description: "From classic casements and flush sashes to panoramic bays and tilt & turns.",
+      image: "casementWindows",
+      productSlugs: [
+        "casement-windows",
+        "flush-casement-windows",
+        "tilt-and-turn-windows",
+        "bay-windows",
+        "sliding-sash-windows",
+      ],
+    },
+    {
+      id: "glazing",
+      name: "Explore Glazing",
+      description: "A++ rated double and triple glazed units engineered to save energy.",
+      image: "doubleGlazing",
+      productSlugs: ["double-glazing", "triple-glazing"],
+    },
+  ],
+  doors: [
+    {
+      id: "materials",
+      name: "Explore Materials",
+      description: "High-security composite, durable uPVC and sleek architectural aluminium.",
+      image: "compositeDoors",
+      productSlugs: ["composite-doors", "upvc-doors", "aluminium-doors"],
+    },
+    {
+      id: "entrance-doors",
+      name: "Front & Back Doors",
+      description: "Secure entrance doors tailored to your property's architecture.",
+      image: "frontDoor",
+      productSlugs: ["front-doors", "back-doors"],
+    },
+    {
+      id: "patio-garden-doors",
+      name: "Patio & Garden Doors",
+      description: "Wide opening bifolds, classic French doors and sliding patio systems.",
+      image: "frenchDoors",
+      productSlugs: ["bifold-doors", "french-doors", "patio-doors", "sliding-doors"],
+    },
+  ],
+  "living-spaces": [
+    {
+      id: "living-spaces",
+      name: "Explore Living Spaces",
+      description: "Bespoke conservatories and fully insulated standalone garden rooms.",
+      image: "conservatory",
+      productSlugs: ["conservatories", "garden-rooms"],
+    },
+  ],
+  "garage-doors": [
+    {
+      id: "garage-doors",
+      name: "Explore Garage Doors",
+      description: "Insulated roller, sectional, up-and-over and side-hinged garage doors.",
+      image: "rollerGarageDoors",
+      productSlugs: [
+        "roller-garage-doors",
+        "sectional-garage-doors",
+        "up-and-over-garage-doors",
+        "side-hinged-garage-doors",
+      ],
+    },
+  ],
+  "roofline-cladding": [
+    {
+      id: "roofline-drainage",
+      name: "Roofline & Drainage",
+      description: "Maintenance-free fascias, soffits, high-capacity guttering and accessories.",
+      image: "fascias",
+      productSlugs: ["fascias", "soffits", "guttering", "downpipes", "roofline-accessories"],
+    },
+    {
+      id: "cladding",
+      name: "Exterior Cladding",
+      description: "Weatherproof composite and uPVC cladding that never needs painting.",
+      image: "cladding",
+      productSlugs: ["exterior-cladding"],
+    },
+  ],
+};
+
+export function getCategoryGroups(categorySlug: CategorySlug): {
+  id: string;
+  name: string;
+  description: string;
+  image: ImageKey;
+  products: Product[];
+}[] {
+  const groups = CATEGORY_GROUPS[categorySlug] ?? [];
+  return groups.map((g) => ({
+    id: g.id,
+    name: g.name,
+    description: g.description,
+    image: g.image,
+    products: g.productSlugs.map((slug) => getProduct(categorySlug, slug)!).filter(Boolean),
+  }));
+}
+
+export function getProductGroup(productSlug: string): { group: CategoryGroup; category: CategorySlug } | undefined {
+  for (const [catSlug, groups] of Object.entries(CATEGORY_GROUPS) as [CategorySlug, CategoryGroup[]][]) {
+    for (const group of groups) {
+      if (group.productSlugs.includes(productSlug)) {
+        return { group, category: catSlug };
+      }
+    }
+  }
+  return undefined;
+}
+
 export function getRelatedProducts(product: Product, count = 3) {
-  const same = PRODUCTS.filter((p) => p.category === product.category && p.slug !== product.slug);
-  return same.slice(0, count);
+  const sameGroup = getProductGroup(product.slug);
+  const pool = sameGroup
+    ? PRODUCTS.filter((p) => p.category === product.category && p.slug !== product.slug).sort((a, b) => {
+        const aSame = sameGroup.group.productSlugs.includes(a.slug) ? 1 : 0;
+        const bSame = sameGroup.group.productSlugs.includes(b.slug) ? 1 : 0;
+        return bSame - aSame;
+      })
+    : PRODUCTS.filter((p) => p.category === product.category && p.slug !== product.slug);
+  return pool.slice(0, count);
 }
 
 /** The 12 headline product tiles shown on the homepage. */
 export const HOME_CATEGORY_TILES: { label: string; category: CategorySlug; product?: string; image: ImageKey }[] = [
   { label: "Windows", category: "windows", image: "windows" },
   { label: "Front & Back Doors", category: "doors", product: "front-doors", image: "frontDoor" },
-  { label: "Composite Doors", category: "doors", product: "composite-doors", image: "afterHome" },
-  { label: "Patio Doors", category: "doors", product: "patio-doors", image: "bifoldDoors" },
+  { label: "Composite Doors", category: "doors", product: "composite-doors", image: "compositeDoors" },
+  { label: "Patio Doors", category: "doors", product: "patio-doors", image: "patioDoors" },
   { label: "Bifold Doors", category: "doors", product: "bifold-doors", image: "bifoldDoors" },
   { label: "Conservatories", category: "living-spaces", product: "conservatories", image: "conservatory" },
   { label: "Garden Rooms", category: "living-spaces", product: "garden-rooms", image: "gardenRoom" },
-  { label: "Garage Doors", category: "garage-doors", image: "garageDoor" },
-  { label: "Roofline", category: "roofline-cladding", image: "roofline" },
-  { label: "Guttering", category: "roofline-cladding", product: "guttering", image: "roofline" },
-  { label: "Fascias & Soffits", category: "roofline-cladding", product: "fascias", image: "roofline" },
+  { label: "Garage Doors", category: "garage-doors", image: "rollerGarageDoors" },
+  { label: "Roofline", category: "roofline-cladding", image: "fascias" },
+  { label: "Guttering", category: "roofline-cladding", product: "guttering", image: "guttering" },
+  { label: "Fascias & Soffits", category: "roofline-cladding", product: "fascias", image: "soffits" },
   { label: "Cladding", category: "roofline-cladding", product: "exterior-cladding", image: "cladding" },
 ];

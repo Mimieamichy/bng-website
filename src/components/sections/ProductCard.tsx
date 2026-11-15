@@ -1,9 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import type { Product } from "@/data/products";
+import { getProductGroup, type Product } from "@/data/products";
 import { img } from "@/lib/images";
 
-export function ProductCard({ product }: { product: Product }) {
+export function ProductCard({ product, showGroup = false }: { product: Product; showGroup?: boolean }) {
+  const groupInfo = showGroup ? getProductGroup(product.slug) : undefined;
+
   return (
     <Link
       to="/products/$category/$product"
@@ -19,13 +21,20 @@ export function ProductCard({ product }: { product: Product }) {
           height={960}
           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
         />
-        {product.popular && (
-          <span className="absolute left-3 top-3 rounded-sm bg-primary px-2 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-primary-foreground">
-            Popular
-          </span>
-        )}
       </div>
       <div className="flex flex-1 flex-col p-5">
+        <div className="mb-1 flex items-center justify-between gap-2">
+          {groupInfo && (
+            <span className="text-[0.68rem] font-bold uppercase tracking-wider text-primary">
+              {groupInfo.group.name}
+            </span>
+          )}
+          {product.shortName && product.shortName !== product.name && (
+            <span className="rounded bg-primary/10 px-1.5 py-0.5 text-[0.68rem] font-bold text-primary">
+              {product.shortName}
+            </span>
+          )}
+        </div>
         <h3 className="flex items-start justify-between gap-3 font-display text-lg font-bold">
           {product.name}
           <ArrowUpRight className="h-5 w-5 shrink-0 text-muted-foreground transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />

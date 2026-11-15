@@ -1,4 +1,4 @@
-import { CATEGORIES, PRODUCTS } from "@/data/products";
+import { CATEGORIES, PRODUCTS, getProductGroup } from "@/data/products";
 import { ARTICLES } from "@/data/articles";
 import { SUPPORT_FAQS } from "@/data/faqs";
 import { PROJECTS } from "@/data/inspiration";
@@ -28,14 +28,17 @@ export const SEARCH_INDEX: SearchItem[] = [
     keywords: c.highlights.join(" "),
     link: { to: "/products/$category", params: { category: c.slug } },
   })),
-  ...PRODUCTS.map<SearchItem>((p) => ({
-    id: `prod-${p.slug}`,
-    kind: "Product",
-    title: p.name,
-    description: p.summary,
-    keywords: [p.category, ...p.styles, ...p.materials].join(" "),
-    link: { to: "/products/$category/$product", params: { category: p.category, product: p.slug } },
-  })),
+  ...PRODUCTS.map<SearchItem>((p) => {
+    const pg = getProductGroup(p.slug);
+    return {
+      id: `prod-${p.slug}`,
+      kind: "Product",
+      title: p.name,
+      description: p.summary,
+      keywords: [p.category, pg?.group.name ?? "", ...p.styles, ...p.materials].join(" "),
+      link: { to: "/products/$category/$product", params: { category: p.category, product: p.slug } },
+    };
+  }),
   ...ARTICLES.map<SearchItem>((a) => ({
     id: `art-${a.slug}`,
     kind: "Guide",

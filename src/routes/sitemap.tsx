@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHero } from "@/components/sections/PageHero";
 import { ARTICLES } from "@/data/articles";
 import { PROJECTS } from "@/data/inspiration";
-import { CATEGORIES, getProductsByCategory } from "@/data/products";
+import { CATEGORIES, getCategoryGroups } from "@/data/products";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/sitemap")({
@@ -55,22 +55,34 @@ function SitemapPage() {
                   All products
                 </Link>
               </li>
-              {CATEGORIES.map((c) => (
-                <li key={c.slug}>
-                  <Link to="/products/$category" params={{ category: c.slug }} className="font-semibold text-primary hover:underline">
-                    {c.name}
-                  </Link>
-                  <ul className="mt-1.5 space-y-1.5 border-l pl-4 text-muted-foreground">
-                    {getProductsByCategory(c.slug).map((p) => (
-                      <li key={p.slug}>
-                        <Link to="/products/$category/$product" params={{ category: c.slug, product: p.slug }} className="hover:text-primary">
-                          {p.name}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </li>
-              ))}
+              {CATEGORIES.map((c) => {
+                const groups = getCategoryGroups(c.slug);
+                return (
+                  <li key={c.slug} className="space-y-2">
+                    <Link to="/products/$category" params={{ category: c.slug }} className="font-semibold text-primary hover:underline">
+                      {c.name}
+                    </Link>
+                    <div className="space-y-2.5 border-l pl-3 text-xs">
+                      {groups.map((g) => (
+                        <div key={g.id}>
+                          <span className="block font-bold uppercase tracking-wider text-muted-foreground/80">
+                            {g.name}
+                          </span>
+                          <ul className="mt-1 space-y-1 pl-1">
+                            {g.products.map((p) => (
+                              <li key={p.slug}>
+                                <Link to="/products/$category/$product" params={{ category: c.slug, product: p.slug }} className="text-muted-foreground hover:text-primary">
+                                  {p.name}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  </li>
+                );
+              })}
             </ul>
           </div>
 
