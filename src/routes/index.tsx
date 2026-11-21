@@ -11,10 +11,9 @@ import { ProductCard } from "@/components/sections/ProductCard";
 import { Reveal, SectionHeading } from "@/components/sections/primitives";
 import { ProductPreview } from "@/components/visualiser/ProductPreview";
 import { ARTICLES } from "@/data/articles";
-import { CATEGORIES, getProductsByCategory, PRODUCTS, type CategorySlug, type Product } from "@/data/products";
+import { CATEGORIES, getProductsByCategory, PRODUCTS, type Product } from "@/data/products";
 import { img } from "@/lib/images";
 import { seo } from "@/lib/seo";
-import { cn } from "@/lib/utils";
 import { DEFAULT_CONFIG } from "@/stores/visualiser-store";
 
 export const Route = createFileRoute("/")({
@@ -37,23 +36,8 @@ const FEATURED_ALL_SLUGS = [
   "roller-garage-doors",
 ];
 
-const FEATURED_BY_CATEGORY: Record<CategorySlug, string[]> = {
-  windows: ["upvc-windows", "aluminium-windows", "timber-windows"],
-  doors: ["composite-doors", "upvc-doors", "aluminium-doors"],
-  "living-spaces": ["conservatories", "garden-rooms"],
-  "garage-doors": ["roller-garage-doors", "sectional-garage-doors", "up-and-over-garage-doors", "side-hinged-garage-doors"],
-  "roofline-cladding": ["fascias", "guttering", "exterior-cladding"],
-};
-
 function HomePage() {
-  const [featuredCategory, setFeaturedCategory] = useState<string>("all");
-
-  const featuredProducts: Product[] =
-    featuredCategory === "all"
-      ? FEATURED_ALL_SLUGS.map((slug) => PRODUCTS.find((p) => p.slug === slug)!).filter(Boolean)
-      : (FEATURED_BY_CATEGORY[featuredCategory as CategorySlug] ?? [])
-          .map((slug) => PRODUCTS.find((p) => p.slug === slug)!)
-          .filter(Boolean);
+  const featuredProducts: Product[] = FEATURED_ALL_SLUGS.map((slug) => PRODUCTS.find((p) => p.slug === slug)!).filter(Boolean);
 
   return (
     <>
@@ -132,45 +116,11 @@ function HomePage() {
       {/* Featured Products matching navbar categories */}
       <section className="section-y bg-secondary">
         <div className="container-site">
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <div>
-              <SectionHeading
-                eyebrow="Featured"
-                title="Our most-loved products"
-                description="Top-rated designs from across our window, door, living space, garage door, and roofline collections."
-              />
-            </div>
-            {/* Category tabs matching navbar */}
-            <div className="flex flex-wrap gap-1.5 rounded-lg border bg-background/80 p-1 text-xs sm:text-sm font-medium">
-              <button
-                type="button"
-                onClick={() => setFeaturedCategory("all")}
-                className={cn(
-                  "rounded-md px-3 py-1.5 transition-colors cursor-pointer",
-                  featuredCategory === "all"
-                    ? "bg-secondary font-semibold text-primary shadow-xs"
-                    : "text-muted-foreground hover:text-foreground",
-                )}
-              >
-                All
-              </button>
-              {CATEGORIES.map((c) => (
-                <button
-                  key={c.slug}
-                  type="button"
-                  onClick={() => setFeaturedCategory(c.slug)}
-                  className={cn(
-                    "rounded-md px-3 py-1.5 transition-colors cursor-pointer",
-                    featuredCategory === c.slug
-                      ? "bg-secondary font-semibold text-primary shadow-xs"
-                      : "text-muted-foreground hover:text-foreground",
-                  )}
-                >
-                  {c.name}
-                </button>
-              ))}
-            </div>
-          </div>
+          <SectionHeading
+            eyebrow="Featured"
+            title="Our most-loved products"
+            description="Top-rated designs from across our window, door, living space, garage door, and roofline collections."
+          />
 
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3">
             {featuredProducts.map((p, i) => (

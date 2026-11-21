@@ -109,12 +109,9 @@ export function TestimonialsStrip() {
           title="What homeowners say"
           action={
             <div className="flex items-center gap-4">
-              <div className="text-right">
-                <div className="flex items-center gap-2">
-                  <span className="font-display text-3xl font-black">{avg}</span>
-                  <Stars rating={avg} />
-                </div>
-                <p className="text-xs text-muted-foreground">Average of {REVIEWS.length} reviews</p>
+              <div className="flex items-center gap-2">
+                <span className="font-display text-3xl font-black">{avg}</span>
+                <Stars rating={avg} />
               </div>
             </div>
           }
