@@ -7,13 +7,14 @@ import { BeforeAfter } from "@/components/sections/BeforeAfter";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { AccreditationsStrip, ProcessSteps, TestimonialsStrip, TrustBar, WhyChooseUs } from "@/components/sections/HomeSections";
 import { NewsletterForm } from "@/components/sections/NewsletterForm";
-import { CategoryTile, ProductCard } from "@/components/sections/ProductCard";
+import { ProductCard } from "@/components/sections/ProductCard";
 import { Reveal, SectionHeading } from "@/components/sections/primitives";
 import { ProductPreview } from "@/components/visualiser/ProductPreview";
 import { ARTICLES } from "@/data/articles";
-import { HOME_CATEGORY_TILES, PRODUCTS } from "@/data/products";
+import { CATEGORIES, getProductsByCategory, PRODUCTS, type CategorySlug, type Product } from "@/data/products";
 import { img } from "@/lib/images";
 import { seo } from "@/lib/seo";
+import { cn } from "@/lib/utils";
 import { DEFAULT_CONFIG } from "@/stores/visualiser-store";
 
 export const Route = createFileRoute("/")({
@@ -27,57 +28,154 @@ export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
-const FEATURED = ["bifold-doors", "composite-doors", "aluminium-windows", "garden-rooms"]
-  .map((s) => PRODUCTS.find((p) => p.slug === s)!)
-  .filter(Boolean);
+const FEATURED_ALL_SLUGS = [
+  "upvc-windows",
+  "aluminium-windows",
+  "composite-doors",
+  "aluminium-doors",
+  "garden-rooms",
+  "roller-garage-doors",
+];
+
+const FEATURED_BY_CATEGORY: Record<CategorySlug, string[]> = {
+  windows: ["upvc-windows", "aluminium-windows", "timber-windows"],
+  doors: ["composite-doors", "upvc-doors", "aluminium-doors"],
+  "living-spaces": ["conservatories", "garden-rooms"],
+  "garage-doors": ["roller-garage-doors", "sectional-garage-doors", "up-and-over-garage-doors", "side-hinged-garage-doors"],
+  "roofline-cladding": ["fascias", "guttering", "exterior-cladding"],
+};
 
 function HomePage() {
+  const [featuredCategory, setFeaturedCategory] = useState<string>("all");
+
+  const featuredProducts: Product[] =
+    featuredCategory === "all"
+      ? FEATURED_ALL_SLUGS.map((slug) => PRODUCTS.find((p) => p.slug === slug)!).filter(Boolean)
+      : (FEATURED_BY_CATEGORY[featuredCategory as CategorySlug] ?? [])
+          .map((slug) => PRODUCTS.find((p) => p.slug === slug)!)
+          .filter(Boolean);
+
   return (
     <>
       <Hero />
       <TrustBar />
 
-      {/* Product categories */}
+      {/* Product categories matching navbar */}
       <section className="section-y">
         <div className="container-site">
           <SectionHeading
             eyebrow="Our products"
             title="Everything your home needs, under one roof"
-            description="Explore our complete range — each product made to measure and installed by our own team."
-            action={
-              <Button asChild variant="outline">
-                <Link to="/products">
-                  All products <ArrowRight />
-                </Link>
-              </Button>
-            }
+            description="Explore our complete range matching our main product categories — each made to measure and installed by our certified team."
           />
-          <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
-            {HOME_CATEGORY_TILES.map((t, i) => (
-              <Reveal key={t.label} delay={(i % 4) * 0.05}>
-                <CategoryTile
-                  label={t.label}
-                  image={img(t.image)}
-                  link={
-                    t.product
-                      ? { to: "/products/$category/$product", params: { category: t.category, product: t.product } }
-                      : { to: "/products/$category", params: { category: t.category } }
-                  }
-                />
-              </Reveal>
-            ))}
+
+          {/* 5 Navbar Category Showcase Cards */}
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {CATEGORIES.map((c, i) => {
+              const products = getProductsByCategory(c.slug);
+              return (
+                <Reveal key={c.slug} delay={i * 0.06}>
+                  <div className="group flex h-full flex-col overflow-hidden rounded-xl border bg-card shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-card hover:border-primary/40">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
+                      <img
+                        src={img(c.image)}
+                        alt={c.name}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent" />
+                      <div className="absolute inset-x-0 bottom-0 p-4 text-white">
+                        <h3 className="font-display text-xl font-bold">{c.name}</h3>
+                        <p className="line-clamp-1 text-xs text-white/80">{c.tagline}</p>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-1 flex-col justify-between p-5">
+                      <div>
+                        <p className="text-xs text-muted-foreground line-clamp-2">
+                          {c.description}
+                        </p>
+
+                        {/* Material types pills */}
+                        <div className="mt-4 flex flex-wrap gap-1.5">
+                          {products.map((p) => (
+                            <Link
+                              key={p.slug}
+                              to="/products/$category/$product"
+                              params={{ category: c.slug, product: p.slug }}
+                              className="rounded-md border bg-secondary/50 px-2 py-0.5 text-[0.72rem] font-medium text-foreground/85 transition-colors hover:border-primary hover:text-primary"
+                            >
+                              {p.shortName || p.name}
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="mt-5 border-t border-border/60 pt-4">
+                        <Link
+                          to="/products/$category"
+                          params={{ category: c.slug }}
+                          className="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:underline"
+                        >
+                          Explore all {c.name.toLowerCase()} <ArrowRight className="h-3.5 w-3.5" />
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* Featured */}
+      {/* Featured Products matching navbar categories */}
       <section className="section-y bg-secondary">
         <div className="container-site">
-          <SectionHeading eyebrow="Featured" title="Our most-loved products" />
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {FEATURED.map((p, i) => (
-              <Reveal key={p.slug} delay={i * 0.06}>
-                <ProductCard product={p} />
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div>
+              <SectionHeading
+                eyebrow="Featured"
+                title="Our most-loved products"
+                description="Top-rated designs from across our window, door, living space, garage door, and roofline collections."
+              />
+            </div>
+            {/* Category tabs matching navbar */}
+            <div className="flex flex-wrap gap-1.5 rounded-lg border bg-background/80 p-1 text-xs sm:text-sm font-medium">
+              <button
+                type="button"
+                onClick={() => setFeaturedCategory("all")}
+                className={cn(
+                  "rounded-md px-3 py-1.5 transition-colors cursor-pointer",
+                  featuredCategory === "all"
+                    ? "bg-secondary font-semibold text-primary shadow-xs"
+                    : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                All
+              </button>
+              {CATEGORIES.map((c) => (
+                <button
+                  key={c.slug}
+                  type="button"
+                  onClick={() => setFeaturedCategory(c.slug)}
+                  className={cn(
+                    "rounded-md px-3 py-1.5 transition-colors cursor-pointer",
+                    featuredCategory === c.slug
+                      ? "bg-secondary font-semibold text-primary shadow-xs"
+                      : "text-muted-foreground hover:text-foreground",
+                  )}
+                >
+                  {c.name}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3">
+            {featuredProducts.map((p, i) => (
+              <Reveal key={p.slug} delay={i * 0.05}>
+                <ProductCard product={p} showGroup />
               </Reveal>
             ))}
           </div>

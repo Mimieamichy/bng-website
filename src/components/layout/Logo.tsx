@@ -10,7 +10,7 @@ export function Logo({ className, tile = false }: { className?: string; tile?: b
       aria-label={`${SITE.legalName} — home`}
       className={cn("inline-flex shrink-0 items-center", tile && "rounded-md bg-background p-2", className)}
     >
-      <img src={LOGO_URL} alt={SITE.legalName} width={1254} height={1254} className="h-full w-auto" />
+      <img src={LOGO_URL} alt={SITE.legalName} width={1774} height={887} className="h-full w-auto object-contain" />
     </Link>
   );
 }

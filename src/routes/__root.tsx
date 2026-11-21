@@ -16,6 +16,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { CookieConsent } from "@/components/layout/CookieConsent";
+import { TermsModal } from "@/components/layout/TermsModal";
 import { Toaster } from "@/components/ui/sonner";
 import { useVisualiser } from "@/stores/visualiser-store";
 import { SITE } from "@/data/site";
@@ -140,6 +141,7 @@ function RootComponent() {
         <SiteFooter />
         <Toaster />
         <CookieConsent />
+        <TermsModal />
       </MotionConfig>
     </QueryClientProvider>
   );

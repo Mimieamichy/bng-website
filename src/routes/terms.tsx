@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ExternalLink, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
+import { Download, ExternalLink, FileDown, FileText, Mail, MapPin, Maximize2, Phone, ShieldCheck } from "lucide-react";
+import { openTermsModal } from "@/components/layout/TermsModal";
 import { PageHero } from "@/components/sections/PageHero";
 import { Button } from "@/components/ui/button";
 import { SITE } from "@/data/site";
@@ -26,7 +27,25 @@ export function TermsPage() {
         size="sm"
       >
         <div className="mt-4 flex flex-wrap gap-3">
-          <Button asChild variant="default" size="sm">
+          <Button
+            type="button"
+            variant="default"
+            size="sm"
+            onClick={openTermsModal}
+            className="flex items-center gap-1.5 cursor-pointer"
+          >
+            <Maximize2 className="h-4 w-4" /> Open Terms Document (Modal)
+          </Button>
+          <Button asChild variant="outline" size="sm">
+            <a
+              href="/BERI_Home_Improvement_Terms_and_Conditions.pdf"
+              download="BERI_Home_Improvement_Terms_and_Conditions.pdf"
+              className="flex items-center gap-1.5"
+            >
+              <FileDown className="h-4 w-4" /> Download PDF
+            </a>
+          </Button>
+          <Button asChild variant="outline" size="sm">
             <Link to="/contact">Contact us</Link>
           </Button>
           <Button asChild variant="outline" size="sm">
@@ -37,6 +56,59 @@ export function TermsPage() {
 
       <section className="section-y">
         <div className="container-site max-w-3xl space-y-12">
+          {/* Official PDF Document Card */}
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-xl border border-primary/20 bg-primary/5 p-4 shadow-2xs">
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                <FileText className="h-5 w-5" />
+              </div>
+              <div>
+                <p className="font-display text-sm font-bold text-foreground">Official Terms & Conditions Document</p>
+                <p className="text-xs text-muted-foreground">View the official signed document in our modal viewer or download a copy.</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-2">
+              <Button type="button" size="sm" onClick={openTermsModal} className="cursor-pointer">
+                <Maximize2 className="mr-1.5 h-3.5 w-3.5" /> View in Modal
+              </Button>
+              <Button asChild variant="outline" size="sm">
+                <a
+                  href="/BERI_Home_Improvement_Terms_and_Conditions.pdf"
+                  download="BERI_Home_Improvement_Terms_and_Conditions.pdf"
+                >
+                  <FileDown className="mr-1.5 h-3.5 w-3.5" /> Download
+                </a>
+              </Button>
+            </div>
+          </div>
+
+          {/* Embedded Document Preview */}
+          <div className="overflow-hidden rounded-xl border bg-card shadow-sm">
+            <div className="flex items-center justify-between border-b bg-muted/40 px-4 py-2.5 text-xs">
+              <span className="font-medium text-muted-foreground">Document Preview: BERI Home Improvement Terms & Conditions</span>
+              <button
+                type="button"
+                onClick={openTermsModal}
+                className="cursor-pointer font-semibold text-primary hover:underline"
+              >
+                Expand in Full Modal →
+              </button>
+            </div>
+            <div className="h-[650px] w-full bg-muted/20">
+              <object
+                data="/BERI_Home_Improvement_Terms_and_Conditions.pdf#toolbar=1"
+                type="application/pdf"
+                className="h-full w-full border-0"
+              >
+                <iframe
+                  src="/BERI_Home_Improvement_Terms_and_Conditions.pdf#toolbar=1"
+                  title="Terms & Conditions Document"
+                  className="h-full w-full border-0"
+                />
+              </object>
+            </div>
+          </div>
+
           {/* Effective Date Badge */}
           <div className="flex items-center justify-between border-b pb-4 text-sm text-muted-foreground">
             <span className="font-semibold text-foreground">Effective Date: 30 November 2026</span>
@@ -80,7 +152,7 @@ export function TermsPage() {
                     <span className="font-semibold text-foreground">Trading name:</span> BERI Home Improvement
                   </div>
                   <div>
-                    <span className="font-semibold text-foreground">Company registration:</span> Registered in England and Wales
+                    <span className="font-semibold text-foreground">Company registration:</span> Registered in England and Wales (Company No. 16624345)
                   </div>
                   <div>
                     <span className="font-semibold text-foreground">Telephone:</span>{" "}

@@ -63,7 +63,7 @@ export const PROJECTS: Project[] = [
     gallery: ["heroHome", "windows", "frontDoor", "bifoldDoors"],
     products: [
       { label: "Aluminium Windows", category: "windows", product: "aluminium-windows" },
-      { label: "Front Doors", category: "doors", product: "front-doors" },
+      { label: "Composite Doors", category: "doors", product: "composite-doors" },
     ],
     duration: "3 days",
   },
@@ -80,7 +80,7 @@ export const PROJECTS: Project[] = [
     gallery: ["conservatory", "bifoldDoors", "gardenRoom"],
     products: [
       { label: "Conservatories", category: "living-spaces", product: "conservatories" },
-      { label: "Bifold Doors", category: "doors", product: "bifold-doors" },
+      { label: "Aluminium Doors", category: "doors", product: "aluminium-doors" },
     ],
     duration: "6 weeks",
   },
@@ -96,7 +96,7 @@ export const PROJECTS: Project[] = [
     image: "bifoldDoors",
     gallery: ["bifoldDoors", "conservatory", "interiorWindows"],
     products: [
-      { label: "Bifold Doors", category: "doors", product: "bifold-doors" },
+      { label: "Aluminium Doors", category: "doors", product: "aluminium-doors" },
     ],
     duration: "10 weeks",
   },
@@ -111,7 +111,7 @@ export const PROJECTS: Project[] = [
     tags: ["traditional", "windows"],
     image: "traditionalHome",
     gallery: ["traditionalHome", "windows", "interiorWindows"],
-    products: [{ label: "Sliding Sash Windows", category: "windows", product: "sliding-sash-windows" }],
+    products: [{ label: "Timber Windows", category: "windows", product: "timber-windows" }],
     duration: "4 days",
   },
   {

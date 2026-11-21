@@ -96,7 +96,7 @@ export const IMAGES = {
 
 export type ImageKey = keyof typeof IMAGES;
 
-export const LOGO_URL = bngLogo || logoAsset.url;
+export const LOGO_URL = "/bng-logo.PNG";
 
 export function img(key: ImageKey) {
   return IMAGES[key];

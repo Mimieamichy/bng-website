@@ -1,6 +1,5 @@
-import { useState } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { BookOpen, Check, Layers } from "lucide-react";
+import { BookOpen, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { PageHero } from "@/components/sections/PageHero";
@@ -8,10 +7,9 @@ import { ProductCard } from "@/components/sections/ProductCard";
 import { Reveal, SectionHeading } from "@/components/sections/primitives";
 import { getGuidesForCategory } from "@/data/articles";
 import { PROJECTS } from "@/data/inspiration";
-import { getCategory, getCategoryGroups, getProductsByCategory } from "@/data/products";
+import { getCategory, getProductsByCategory } from "@/data/products";
 import { img } from "@/lib/images";
 import { seo } from "@/lib/seo";
-import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/products/$category/")({
   loader: ({ params }) => {
@@ -38,13 +36,8 @@ const TAG_FOR: Record<string, string> = {
 function CategoryPage() {
   const { category } = Route.useLoaderData();
   const products = getProductsByCategory(category.slug);
-  const groups = getCategoryGroups(category.slug);
   const guides = getGuidesForCategory(category.slug, 3);
   const projects = PROJECTS.filter((p) => p.tags.includes(TAG_FOR[category.slug] as never)).slice(0, 3);
-
-  const [activeTab, setActiveTab] = useState<string>("all");
-
-  const visibleGroups = activeTab === "all" ? groups : groups.filter((g) => g.id === activeTab);
 
   return (
     <>
@@ -77,114 +70,25 @@ function CategoryPage() {
         </div>
       </section>
 
-      {/* Main product catalog grouped Anglian-style */}
+      {/* Main product range by material */}
       <section className="section-y">
         <div className="container-site">
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <div>
-              <p className="eyebrow">Product range</p>
-              <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
-                Explore our {category.name.toLowerCase()}
-              </h2>
-              <p className="mt-2 max-w-2xl text-muted-foreground">
-                Browse our range by material, style or glazing specification — made to measure and installed by our certified craftsmen.
-              </p>
-            </div>
-
-            {/* Subcategory filter tabs (when there are multiple groups) */}
-            {groups.length > 1 && (
-              <div className="flex flex-wrap gap-1.5 rounded-lg border bg-secondary/50 p-1 text-sm font-medium">
-                <button
-                  type="button"
-                  onClick={() => setActiveTab("all")}
-                  className={cn(
-                    "rounded-md px-3.5 py-1.5 transition-colors",
-                    activeTab === "all" ? "bg-background font-semibold text-primary shadow-sm" : "text-muted-foreground hover:text-foreground",
-                  )}
-                >
-                  All
-                </button>
-                {groups.map((g) => (
-                  <button
-                    key={g.id}
-                    type="button"
-                    onClick={() => setActiveTab(g.id)}
-                    className={cn(
-                      "rounded-md px-3.5 py-1.5 transition-colors",
-                      activeTab === g.id ? "bg-background font-semibold text-primary shadow-sm" : "text-muted-foreground hover:text-foreground",
-                    )}
-                  >
-                    {g.name}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {/* Quick-browse visual tiles bar with image on top and name underneath (Anglian style) */}
-          <div className="mt-8 rounded-xl border bg-card/60 p-4 shadow-2xs">
-            <p className="mb-3 text-xs font-bold uppercase tracking-wider text-muted-foreground">
-              Quick browse by {category.slug === "windows" ? "material & style" : "range"}
+          <div>
+            <p className="eyebrow">Product range</p>
+            <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
+              Explore our {category.name.toLowerCase()} range
+            </h2>
+            <p className="mt-2 max-w-2xl text-muted-foreground">
+              Select a material below to explore available styles, glazing options, finishes and technical specifications.
             </p>
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-10">
-              {products.map((p) => (
-                <a
-                  key={p.slug}
-                  href={`#${p.slug}`}
-                  className="group flex flex-col items-center rounded-lg border border-border/70 bg-background p-1.5 text-center transition-all duration-200 hover:-translate-y-1 hover:border-primary hover:shadow-card"
-                >
-                  <div className="aspect-[4/3] w-full overflow-hidden rounded-md bg-muted">
-                    <img
-                      src={img(p.image)}
-                      alt={p.shortName || p.name}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-108"
-                    />
-                  </div>
-                  <span className="mt-1.5 block w-full truncate text-[0.72rem] font-bold text-foreground transition-colors group-hover:text-primary sm:text-xs">
-                    {p.shortName || p.name}
-                  </span>
-                </a>
-              ))}
-            </div>
           </div>
 
-          {/* Grouped product sections */}
-          <div className="mt-12 space-y-16">
-            {visibleGroups.map((group) => (
-              <div key={group.id} id={group.id} className="scroll-mt-28">
-                <div className="mb-8 border-b pb-4">
-                  <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-                    <div className="h-16 w-24 shrink-0 overflow-hidden rounded-md border bg-muted shadow-xs">
-                      <img
-                        src={img(group.image)}
-                        alt={group.name}
-                        loading="lazy"
-                        className="h-full w-full object-cover"
-                      />
-                    </div>
-                    <div>
-                      <h3 className="font-display text-2xl font-bold tracking-tight text-foreground">
-                        {group.name}
-                      </h3>
-                      {group.description && (
-                        <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-                          {group.description}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                  {group.products.map((p, i) => (
-                    <div key={p.slug} id={p.slug} className="scroll-mt-28">
-                      <Reveal delay={(i % 3) * 0.05}>
-                        <ProductCard product={p} />
-                      </Reveal>
-                    </div>
-                  ))}
-                </div>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {products.map((p, i) => (
+              <div key={p.slug} id={p.slug} className="scroll-mt-28">
+                <Reveal delay={(i % 3) * 0.05}>
+                  <ProductCard product={p} />
+                </Reveal>
               </div>
             ))}
           </div>

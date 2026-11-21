@@ -21,7 +21,6 @@ import { Route as GuaranteesRouteImport } from './routes/guarantees'
 import { Route as LocationsRouteImport } from './routes/locations'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as QuoteRouteImport } from './routes/quote'
-import { Route as ReviewsRouteImport } from './routes/reviews'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as SitemapRouteImport } from './routes/sitemap'
 import { Route as TermsRouteImport } from './routes/terms'
@@ -94,11 +93,6 @@ const PrivacyRoute = PrivacyRouteImport.update({
 const QuoteRoute = QuoteRouteImport.update({
   id: '/quote',
   path: '/quote',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ReviewsRoute = ReviewsRouteImport.update({
-  id: '/reviews',
-  path: '/reviews',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SearchRoute = SearchRouteImport.update({
@@ -180,7 +174,6 @@ export interface FileRoutesByFullPath {
   '/locations': typeof LocationsRoute
   '/privacy': typeof PrivacyRoute
   '/quote': typeof QuoteRoute
-  '/reviews': typeof ReviewsRoute
   '/search': typeof SearchRoute
   '/sitemap': typeof SitemapRoute
   '/terms': typeof TermsRoute
@@ -208,7 +201,6 @@ export interface FileRoutesByTo {
   '/locations': typeof LocationsRoute
   '/privacy': typeof PrivacyRoute
   '/quote': typeof QuoteRoute
-  '/reviews': typeof ReviewsRoute
   '/search': typeof SearchRoute
   '/sitemap': typeof SitemapRoute
   '/terms': typeof TermsRoute
@@ -237,7 +229,6 @@ export interface FileRoutesById {
   '/locations': typeof LocationsRoute
   '/privacy': typeof PrivacyRoute
   '/quote': typeof QuoteRoute
-  '/reviews': typeof ReviewsRoute
   '/search': typeof SearchRoute
   '/sitemap': typeof SitemapRoute
   '/terms': typeof TermsRoute
@@ -267,7 +258,6 @@ export interface FileRouteTypes {
     | '/locations'
     | '/privacy'
     | '/quote'
-    | '/reviews'
     | '/search'
     | '/sitemap'
     | '/terms'
@@ -295,7 +285,6 @@ export interface FileRouteTypes {
     | '/locations'
     | '/privacy'
     | '/quote'
-    | '/reviews'
     | '/search'
     | '/sitemap'
     | '/terms'
@@ -323,7 +312,6 @@ export interface FileRouteTypes {
     | '/locations'
     | '/privacy'
     | '/quote'
-    | '/reviews'
     | '/search'
     | '/sitemap'
     | '/terms'
@@ -352,7 +340,6 @@ export interface RootRouteChildren {
   LocationsRoute: typeof LocationsRoute
   PrivacyRoute: typeof PrivacyRoute
   QuoteRoute: typeof QuoteRoute
-  ReviewsRoute: typeof ReviewsRoute
   SearchRoute: typeof SearchRoute
   SitemapRoute: typeof SitemapRoute
   TermsRoute: typeof TermsRoute
@@ -452,13 +439,6 @@ declare module '@tanstack/react-router' {
       path: '/quote'
       fullPath: '/quote'
       preLoaderRoute: typeof QuoteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/reviews': {
-      id: '/reviews'
-      path: '/reviews'
-      fullPath: '/reviews'
-      preLoaderRoute: typeof ReviewsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/search': {
@@ -568,7 +548,6 @@ const rootRouteChildren: RootRouteChildren = {
   LocationsRoute: LocationsRoute,
   PrivacyRoute: PrivacyRoute,
   QuoteRoute: QuoteRoute,
-  ReviewsRoute: ReviewsRoute,
   SearchRoute: SearchRoute,
   SitemapRoute: SitemapRoute,
   TermsRoute: TermsRoute,

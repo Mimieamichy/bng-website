@@ -1,8 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { openTermsModal } from "@/components/layout/TermsModal";
 import { PageHero } from "@/components/sections/PageHero";
 import { ARTICLES } from "@/data/articles";
 import { PROJECTS } from "@/data/inspiration";
-import { CATEGORIES, getCategoryGroups } from "@/data/products";
+import { CATEGORIES, getProductsByCategory } from "@/data/products";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/sitemap")({
@@ -20,7 +21,6 @@ const COMPANY = [
   { label: "Accreditations", to: "/accreditations" },
   { label: "Locations", to: "/locations" },
   { label: "Careers", to: "/careers" },
-  { label: "Reviews", to: "/reviews" },
   { label: "Contact", to: "/contact" },
 ] as const;
 
@@ -34,11 +34,14 @@ const SUPPORT = [
   { label: "Visualiser", to: "/visualiser" },
 ] as const;
 
-const LEGAL = [
+const LEGAL: Array<
+  | { label: string; to: string; onClick?: never }
+  | { label: string; onClick: () => void; to?: never }
+> = [
   { label: "Privacy policy", to: "/privacy" },
   { label: "Cookie policy", to: "/cookies" },
-  { label: "Terms & conditions", to: "/terms" },
-] as const;
+  { label: "Terms & conditions", onClick: openTermsModal },
+];
 
 function SitemapPage() {
   return (
@@ -56,30 +59,21 @@ function SitemapPage() {
                 </Link>
               </li>
               {CATEGORIES.map((c) => {
-                const groups = getCategoryGroups(c.slug);
+                const products = getProductsByCategory(c.slug);
                 return (
-                  <li key={c.slug} className="space-y-2">
+                  <li key={c.slug} className="space-y-1.5">
                     <Link to="/products/$category" params={{ category: c.slug }} className="font-semibold text-primary hover:underline">
                       {c.name}
                     </Link>
-                    <div className="space-y-2.5 border-l pl-3 text-xs">
-                      {groups.map((g) => (
-                        <div key={g.id}>
-                          <span className="block font-bold uppercase tracking-wider text-muted-foreground/80">
-                            {g.name}
-                          </span>
-                          <ul className="mt-1 space-y-1 pl-1">
-                            {g.products.map((p) => (
-                              <li key={p.slug}>
-                                <Link to="/products/$category/$product" params={{ category: c.slug, product: p.slug }} className="text-muted-foreground hover:text-primary">
-                                  {p.name}
-                                </Link>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
+                    <ul className="border-l pl-3 text-xs space-y-1">
+                      {products.map((p) => (
+                        <li key={p.slug}>
+                          <Link to="/products/$category/$product" params={{ category: c.slug, product: p.slug }} className="text-muted-foreground hover:text-primary">
+                            {p.name}
+                          </Link>
+                        </li>
                       ))}
-                    </div>
+                    </ul>
                   </li>
                 );
               })}
@@ -152,10 +146,20 @@ function SitemapPage() {
               <h2 className="font-display text-sm font-bold uppercase tracking-[0.14em]">Legal</h2>
               <ul className="mt-4 space-y-1.5 text-sm text-muted-foreground">
                 {LEGAL.map((l) => (
-                  <li key={l.to}>
-                    <Link to={l.to} className="hover:text-primary">
-                      {l.label}
-                    </Link>
+                  <li key={l.label}>
+                    {"onClick" in l ? (
+                      <button
+                        type="button"
+                        onClick={l.onClick}
+                        className="cursor-pointer text-muted-foreground hover:text-primary"
+                      >
+                        {l.label}
+                      </button>
+                    ) : (
+                      <Link to={l.to} className="hover:text-primary">
+                        {l.label}
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>

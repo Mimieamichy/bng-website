@@ -4,6 +4,7 @@ import { CATEGORIES } from "@/data/products";
 import { SITE } from "@/data/site";
 import { NewsletterForm } from "@/components/sections/NewsletterForm";
 import { openCookiePreferences } from "./CookieConsent";
+import { openTermsModal } from "./TermsModal";
 import { Logo } from "./Logo";
 
 function TikTokIcon({ className }: { className?: string }) {
@@ -35,16 +36,18 @@ const COMPANY_LINKS = [
   { label: "About us", to: "/about" },
   { label: "Careers", to: "/careers" },
   { label: "Inspiration", to: "/inspiration" },
-  { label: "Customer reviews", to: "/reviews" },
   { label: "Guides & blog", to: "/blog" },
 ] as const;
 
-const LEGAL_LINKS = [
+const LEGAL_LINKS: Array<
+  | { label: string; to: string; onClick?: never; href?: never }
+  | { label: string; onClick: () => void; href: string; to?: never }
+> = [
   { label: "Privacy policy", to: "/privacy" },
   { label: "Cookie policy", to: "/cookies" },
-  { label: "Terms & conditions", to: "/terms" },
+  { label: "Terms & conditions", onClick: openTermsModal, href: "/terms" },
   { label: "Sitemap", to: "/sitemap" },
-] as const;
+];
 
 export function SiteFooter() {
   return (
@@ -115,20 +118,38 @@ export function SiteFooter() {
           <li className="flex items-start gap-2 text-ink-muted">
             <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary-bright" /> {SITE.address}
           </li>
+          <li className="pt-2 text-xs text-ink-muted">
+            Company Reg No: <span className="font-semibold text-ink-foreground">{SITE.companyNumber}</span>
+          </li>
         </FooterColumn>
       </div>
 
       <div className="border-t border-ink-border">
         <div className="container-site flex flex-col gap-5 py-6 text-xs text-ink-muted md:flex-row md:items-center md:justify-between">
-          <p>
-            © {new Date().getFullYear()} {SITE.legalName}. All rights reserved.
-          </p>
+          <div>
+            <p>
+              © {new Date().getFullYear()} {SITE.legalName}. All rights reserved.
+            </p>
+            <p className="mt-1 text-[0.72rem] text-ink-muted/80">
+              Registered in England & Wales · Company No. {SITE.companyNumber}
+            </p>
+          </div>
           <ul className="grid grid-cols-2 gap-x-5 gap-y-2 sm:flex sm:flex-wrap sm:items-center">
             {LEGAL_LINKS.map((l) => (
-              <li key={l.to}>
-                <Link to={l.to} className="hover:text-ink-foreground">
-                  {l.label}
-                </Link>
+              <li key={l.label}>
+                {"onClick" in l ? (
+                  <button
+                    type="button"
+                    onClick={l.onClick}
+                    className="cursor-pointer hover:text-ink-foreground"
+                  >
+                    {l.label}
+                  </button>
+                ) : (
+                  <Link to={l.to} className="hover:text-ink-foreground">
+                    {l.label}
+                  </Link>
+                )}
               </li>
             ))}
             <li>

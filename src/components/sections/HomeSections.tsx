@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Award, BadgeCheck, ClipboardList, Hammer, HeartHandshake, Paintbrush, PencilRuler, ShieldCheck, Sparkles, Truck, Wrench } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { SITE } from "@/data/site";
 import { REVIEWS, averageRating } from "@/data/reviews";
 import { Reveal, SectionHeading, Stars } from "./primitives";
 
@@ -133,9 +134,14 @@ export function TestimonialsStrip() {
         </div>
         <div className="mt-10">
           <Button asChild variant="outline">
-            <Link to="/reviews">
-              Read all reviews <ArrowRight />
-            </Link>
+            <a
+              href={SITE.trustpilot}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2"
+            >
+              Read the rest in review in Trustpilot <ArrowRight className="h-4 w-4" />
+            </a>
           </Button>
         </div>
       </div>

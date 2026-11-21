@@ -8,15 +8,13 @@ import { SITE } from "@/data/site";
 import { cn } from "@/lib/utils";
 import { AnnouncementBar } from "./AnnouncementBar";
 import { Logo } from "./Logo";
-import { AllProductsPanel, CategoryMegaPanel } from "./MegaMenu";
+import { CategoryDropdown } from "./MegaMenu";
 import { MobileNav } from "./MobileNav";
 import { SearchDialog } from "./SearchDialog";
 import { UTILITY_NAV } from "./nav";
 
-type MenuKey = "all" | CategorySlug;
-
 export function SiteHeader() {
-  const [menu, setMenu] = useState<MenuKey | null>(null);
+  const [activeDropdown, setActiveDropdown] = useState<CategorySlug | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -24,7 +22,7 @@ export function SiteHeader() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   useEffect(() => {
-    setMenu(null);
+    setActiveDropdown(null);
     setMobileOpen(false);
   }, [pathname]);
 
@@ -37,7 +35,7 @@ export function SiteHeader() {
         e.preventDefault();
         setSearchOpen(true);
       }
-      if (e.key === "Escape") setMenu(null);
+      if (e.key === "Escape") setActiveDropdown(null);
     };
     window.addEventListener("keydown", onKey);
     return () => {
@@ -46,13 +44,14 @@ export function SiteHeader() {
     };
   }, []);
 
-  const openMenu = (key: MenuKey) => {
+  const openDropdown = (slug: CategorySlug) => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
-    setMenu(key);
+    setActiveDropdown(slug);
   };
+
   const scheduleClose = () => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
-    closeTimer.current = setTimeout(() => setMenu(null), 140);
+    closeTimer.current = setTimeout(() => setActiveDropdown(null), 120);
   };
 
   return (
@@ -63,7 +62,6 @@ export function SiteHeader() {
           "sticky top-0 z-40 border-b bg-background/95 backdrop-blur transition-shadow",
           scrolled && "shadow-card",
         )}
-        onMouseLeave={scheduleClose}
       >
         {/* Utility row */}
         <div className="hidden border-b lg:block">
@@ -110,14 +108,52 @@ export function SiteHeader() {
                 </Link>
               </li>
               {CATEGORIES.map((c) => (
-                <NavTrigger
+                <li
                   key={c.slug}
-                  label={c.name}
-                  to={c.slug}
-                  active={menu === c.slug}
-                  onOpen={() => openMenu(c.slug)}
-                  onToggle={() => setMenu(menu === c.slug ? null : c.slug)}
-                />
+                  className="relative flex items-stretch"
+                  onMouseEnter={() => openDropdown(c.slug)}
+                  onMouseLeave={scheduleClose}
+                >
+                  <Link
+                    to="/products/$category"
+                    params={{ category: c.slug }}
+                    onClick={() => setActiveDropdown(null)}
+                    className={cn(
+                      "relative flex h-full items-center gap-1 px-2.5 font-display text-[0.9rem] font-semibold transition-colors xl:px-3 after:absolute after:inset-x-3 after:bottom-0 after:h-[3px] after:origin-left after:scale-x-0 after:bg-primary after:transition-transform",
+                      activeDropdown === c.slug ? "text-primary after:scale-x-100" : "text-foreground hover:text-primary",
+                    )}
+                    activeProps={{ className: "after:scale-x-100" }}
+                  >
+                    <span>{c.name}</span>
+                    <ChevronDown
+                      className={cn(
+                        "h-3.5 w-3.5 transition-transform duration-200",
+                        activeDropdown === c.slug && "rotate-180 text-primary",
+                      )}
+                    />
+                  </Link>
+
+                  <AnimatePresence>
+                    {activeDropdown === c.slug && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: 4 }}
+                        transition={{ duration: 0.12 }}
+                        className="absolute left-0 top-full z-50 pt-1"
+                        onMouseEnter={() => {
+                          if (closeTimer.current) clearTimeout(closeTimer.current);
+                        }}
+                      >
+                        <CategoryDropdown
+                          categorySlug={c.slug}
+                          categoryName={c.name}
+                          onNavigate={() => setActiveDropdown(null)}
+                        />
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </li>
               ))}
             </ul>
           </nav>
@@ -145,73 +181,10 @@ export function SiteHeader() {
             </Button>
           </div>
         </div>
-
-        {/* Mega menu panel */}
-        <AnimatePresence>
-          {menu && (
-            <motion.div
-              key="mega"
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.18 }}
-              className="absolute inset-x-0 top-full hidden border-b bg-background shadow-lift lg:block"
-              onMouseEnter={() => closeTimer.current && clearTimeout(closeTimer.current)}
-            >
-              {menu === "all" ? (
-                <AllProductsPanel onNavigate={() => setMenu(null)} />
-              ) : (
-                <CategoryMegaPanel slug={menu} onNavigate={() => setMenu(null)} />
-              )}
-            </motion.div>
-          )}
-        </AnimatePresence>
       </header>
 
       <MobileNav open={mobileOpen} onOpenChange={setMobileOpen} />
       <SearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
     </>
-  );
-}
-
-function NavTrigger({
-  label,
-  to,
-  active,
-  onOpen,
-  onToggle,
-}: {
-  label: string;
-  to?: CategorySlug;
-  active: boolean;
-  onOpen: () => void;
-  onToggle: () => void;
-}) {
-  const base =
-    "relative flex h-full items-center gap-1 px-2.5 font-display text-[0.9rem] font-semibold transition-colors xl:px-3 after:absolute after:inset-x-3 after:bottom-0 after:h-[3px] after:origin-left after:scale-x-0 after:bg-primary after:transition-transform";
-  return (
-    <li className="flex items-stretch" onMouseEnter={onOpen}>
-      {to ? (
-        <Link
-          to="/products/$category"
-          params={{ category: to }}
-          onFocus={onOpen}
-          className={cn(base, active ? "text-primary after:scale-x-100" : "text-foreground hover:text-primary")}
-          activeProps={{ className: "after:scale-x-100" }}
-        >
-          {label}
-        </Link>
-      ) : (
-        <button
-          type="button"
-          aria-expanded={active}
-          onClick={onToggle}
-          className={cn(base, active ? "text-primary after:scale-x-100" : "text-foreground hover:text-primary")}
-        >
-          {label}
-          <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", active && "rotate-180")} />
-        </button>
-      )}
-    </li>
   );
 }

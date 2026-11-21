@@ -3,6 +3,7 @@ export const SITE = {
   name: "BERI Home Improvement",
   legalName: "Beri Nyuy Group Limited",
   tradingName: "BERI Home Improvement",
+  companyNumber: "16624345",
   shortName: "BERI",
   tagline: "Better Homes. Better Living. Built on Trust.",
   description:
@@ -11,8 +12,10 @@ export const SITE = {
   phoneHref: "tel:07309822607",
   email: "Contact@berihomes.co.uk",
   supportEmail: "Contact@berihomes.co.uk",
-  address: "4 Rose Gardens, Willenhall, WV13 3BR",
+  address: "4 Rose Gardens, Willenhall, WV13 3BR, UK",
+  country: "UK",
   website: "https://berihomes.co.uk",
+  trustpilot: "https://www.trustpilot.com/review/berihomes.co.uk",
   hours: [
     { days: "Monday – Friday", time: "8:00 – 18:00" },
     { days: "Saturday", time: "9:00 – 16:00" },

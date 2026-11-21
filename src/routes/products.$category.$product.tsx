@@ -1,20 +1,56 @@
 import { useState } from "react";
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { AnimatePresence, motion } from "framer-motion";
-import { Check, ChevronLeft, ChevronRight, Palette, Phone, Wrench, X } from "lucide-react";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
+import { Check, ChevronRight, Palette, Phone, Wrench } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { PageHero } from "@/components/sections/PageHero";
 import { ProductCard } from "@/components/sections/ProductCard";
 import { Reveal, SectionHeading, Stars } from "@/components/sections/primitives";
-import { COLOURS, DUAL_COLOURS, getCategory, getProduct, getRelatedProducts, type Colour } from "@/data/products";
+import { COLOURS, DUAL_COLOURS, getCategory, getProduct, getProductsByCategory, getRelatedProducts, type Colour } from "@/data/products";
 import { REVIEWS } from "@/data/reviews";
 import { SITE } from "@/data/site";
 import { img } from "@/lib/images";
 import { seo } from "@/lib/seo";
+import { cn } from "@/lib/utils";
+
+const LEGACY_REDIRECTS: Record<string, { category: string; product: string }> = {
+  // Windows legacy sub-style pages
+  "casement-windows": { category: "windows", product: "upvc-windows" },
+  "flush-casement-windows": { category: "windows", product: "upvc-windows" },
+  "tilt-and-turn-windows": { category: "windows", product: "upvc-windows" },
+  "tilt-turn-windows": { category: "windows", product: "upvc-windows" },
+  "bay-windows": { category: "windows", product: "upvc-windows" },
+  "sliding-sash-windows": { category: "windows", product: "upvc-windows" },
+  "double-glazing": { category: "windows", product: "upvc-windows" },
+  "triple-glazing": { category: "windows", product: "upvc-windows" },
+  // Doors legacy sub-style pages
+  "front-doors": { category: "doors", product: "composite-doors" },
+  "back-doors": { category: "doors", product: "composite-doors" },
+  "bifold-doors": { category: "doors", product: "aluminium-doors" },
+  "french-doors": { category: "doors", product: "upvc-doors" },
+  "patio-doors": { category: "doors", product: "upvc-doors" },
+  "sliding-doors": { category: "doors", product: "aluminium-doors" },
+  // Living spaces legacy
+  orangeries: { category: "living-spaces", product: "conservatories" },
+  "replacement-conservatory-roofs": { category: "living-spaces", product: "conservatories" },
+  extensions: { category: "living-spaces", product: "conservatories" },
+  // Roofline legacy pages
+  soffits: { category: "roofline-cladding", product: "fascias" },
+  downpipes: { category: "roofline-cladding", product: "guttering" },
+  "roofline-accessories": { category: "roofline-cladding", product: "fascias" },
+};
 
 export const Route = createFileRoute("/products/$category/$product")({
+  beforeLoad: ({ params }) => {
+    const target = LEGACY_REDIRECTS[params.product];
+    if (target) {
+      throw redirect({
+        to: "/products/$category/$product",
+        params: { category: target.category, product: target.product },
+      });
+    }
+  },
   loader: ({ params }) => {
     const product = getProduct(params.category, params.product);
     const category = getCategory(params.category);
@@ -44,11 +80,12 @@ export const Route = createFileRoute("/products/$category/$product")({
   component: ProductPage,
 });
 
-const SECTION_NAV = [
+const ALL_SECTION_NAV = [
   ["overview", "Overview"],
-  ["styles", "Styles & colours"],
+  ["styles", "Styles"],
+  ["glazing", "Glazing"],
+  ["colours", "Colours"],
   ["specs", "Specifications"],
-  ["gallery", "Gallery"],
   ["installation", "Installation & care"],
   ["faqs", "FAQs"],
   ["reviews", "Reviews"],
@@ -57,9 +94,16 @@ const SECTION_NAV = [
 function ProductPage() {
   const { product, category } = Route.useLoaderData();
   const [colour, setColour] = useState<Colour>(product.colours[0] ?? COLOURS.white);
-  const [lightbox, setLightbox] = useState<number | null>(null);
   const related = getRelatedProducts(product);
+  const siblingMaterials = getProductsByCategory(category.slug).filter((p) => p.slug !== product.slug);
   const reviews = REVIEWS.filter((r) => r.category === (category.name === "Roofline & Cladding" ? "Roofline & Cladding" : category.name)).slice(0, 3);
+
+  // Filter sticky nav items based on product content availability
+  const sectionNav = ALL_SECTION_NAV.filter(([id]) => {
+    if (id === "styles" && (!product.styleItems || product.styleItems.length === 0)) return false;
+    if (id === "glazing" && (!product.glazingItems || product.glazingItems.length === 0)) return false;
+    return true;
+  });
 
   return (
     <>
@@ -91,7 +135,7 @@ function ProductPage() {
       {/* Sticky sub-nav */}
       <nav aria-label="On this page" className="sticky top-[4.5rem] z-30 border-b bg-background/95 backdrop-blur lg:top-[7.25rem]">
         <div className="container-site flex gap-6 overflow-x-auto py-3 text-sm font-semibold">
-          {SECTION_NAV.map(([id, label]) => (
+          {sectionNav.map(([id, label]) => (
             <a key={id} href={`#${id}`} className="shrink-0 text-muted-foreground hover:text-primary">
               {label}
             </a>
@@ -106,16 +150,28 @@ function ProductPage() {
             <p className="eyebrow">Introduction</p>
             <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">Why choose our {product.name.toLowerCase()}?</h2>
             <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{product.intro}</p>
-            <div className="mt-8">
-              <p className="text-sm font-semibold">Available materials</p>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {product.materials.map((m) => (
-                  <span key={m} className="rounded-sm border px-3 py-1.5 text-sm">
-                    {m}
-                  </span>
-                ))}
+
+            {/* Sibling material switcher */}
+            {siblingMaterials.length > 0 && (
+              <div className="mt-8 rounded-xl border bg-secondary/30 p-4">
+                <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                  Explore other {category.name.toLowerCase()} material types
+                </p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {siblingMaterials.map((m) => (
+                    <Link
+                      key={m.slug}
+                      to="/products/$category/$product"
+                      params={{ category: category.slug, product: m.slug }}
+                      className="inline-flex items-center gap-2 rounded-lg border bg-background px-3 py-1.5 text-xs font-semibold text-foreground shadow-2xs transition-all hover:border-primary hover:text-primary"
+                    >
+                      <img src={img(m.image)} alt="" className="h-4 w-4 rounded-full object-cover" />
+                      {m.shortName || m.name} →
+                    </Link>
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
           </Reveal>
           <div className="grid gap-4 sm:grid-cols-2">
             {product.benefits.map((b, i) => (
@@ -131,84 +187,211 @@ function ProductPage() {
         </div>
       </section>
 
-      {/* Styles & colours */}
-      <section id="styles" className="section-y scroll-mt-40 bg-secondary">
-        <div className="container-site grid gap-12 lg:grid-cols-2">
-          <div>
-            <SectionHeading eyebrow="Available styles" title="Find your style" />
-            <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-              {product.styles.map((s) => (
-                <li key={s} className="flex items-center gap-3 rounded-md bg-background p-4 font-semibold shadow-card">
-                  <span className="h-2 w-2 rounded-full bg-primary" /> {s}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <SectionHeading eyebrow="Available colours" title="Colours & finishes" />
-            <div className="mt-8 rounded-md bg-background p-6 shadow-card">
-              <div className="flex items-center gap-4">
-                <span
-                  className="h-16 w-16 shrink-0 rounded-md border shadow-sm"
-                  style={{
-                    background: colour.secondaryHex
-                      ? `linear-gradient(135deg, ${colour.hex} 50%, ${colour.secondaryHex} 50%)`
-                      : colour.hex,
-                  }}
-                />
-                <div>
-                  <p className="text-xs uppercase tracking-wider text-muted-foreground">
-                    {colour.isDual ? "Selected dual-colour shade" : "Selected colour"}
-                  </p>
-                  <p className="text-lg font-bold">{colour.name}</p>
-                </div>
-              </div>
+      {/* 1. Styles Section */}
+      {product.styleItems && product.styleItems.length > 0 && (
+        <section id="styles" className="section-y scroll-mt-40 bg-secondary">
+          <div className="container-site space-y-10">
+            <SectionHeading
+              eyebrow="Styles & designs"
+              title={`Available styles in ${product.name}`}
+              description={`Every style is custom manufactured to your home's exact dimensions in our ${product.name.toLowerCase()} specification.`}
+            />
 
-              <div className="mt-6">
-                <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Two-colour / dual shades</p>
-                <div className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-3">
-                  {DUAL_COLOURS.slice(0, 6).map((d) => (
-                    <button
-                      key={d.name}
-                      type="button"
-                      onClick={() => setColour(d)}
-                      aria-pressed={colour.name === d.name}
-                      className={`flex items-center gap-2 rounded-lg border p-2 text-left transition-all ${colour.name === d.name ? "border-primary bg-primary/5 ring-2 ring-primary/20" : "border-border hover:border-foreground/30"}`}
-                    >
-                      <span
-                        className="h-7 w-7 shrink-0 rounded-md border shadow-sm"
-                        style={{ background: `linear-gradient(135deg, ${d.hex} 50%, ${d.secondaryHex} 50%)` }}
-                      />
-                      <span className="truncate text-xs font-medium">{d.name}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className="mt-6">
-                <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Single colours</p>
-                <div className="mt-2.5 flex flex-wrap gap-2.5">
-                  {product.colours.map((c) => (
-                    <button
-                      key={c.name}
-                      type="button"
-                      title={c.name}
-                      aria-label={c.name}
-                      aria-pressed={colour.name === c.name}
-                      onClick={() => setColour(c)}
-                      className={`h-9 w-9 rounded-full border-2 transition-transform hover:scale-110 ${colour.name === c.name ? "border-primary ring-4 ring-primary/20" : "border-border"}`}
-                      style={{ backgroundColor: c.hex }}
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {product.styleItems.map((style) => (
+                <div
+                  key={style.id}
+                  className="flex flex-col overflow-hidden rounded-xl border bg-card shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-card hover:border-primary/50"
+                >
+                  <div className="aspect-[4/3] w-full overflow-hidden bg-muted">
+                    <img
+                      src={img(style.image)}
+                      alt={style.name}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
                     />
-                  ))}
+                  </div>
+                  <div className="flex flex-1 flex-col justify-between p-5">
+                    <div>
+                      <h3 className="font-display text-lg font-bold text-foreground">
+                        {style.name}
+                      </h3>
+                      <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                        {style.summary}
+                      </p>
+                      {style.features && style.features.length > 0 && (
+                        <ul className="mt-4 space-y-1.5 border-t pt-3 text-xs text-muted-foreground">
+                          {style.features.map((f, i) => (
+                            <li key={i} className="flex items-center gap-2">
+                              <Check className="h-3.5 w-3.5 shrink-0 text-primary" />
+                              <span>{f}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                    <div className="mt-5 border-t pt-3">
+                      <Button asChild size="sm" variant="outline" className="w-full">
+                        <Link to="/quote" search={{ product: product.slug }}>
+                          Quote this style
+                        </Link>
+                      </Button>
+                    </div>
+                  </div>
                 </div>
-              </div>
-
-              <Button asChild variant="outline" className="mt-6">
-                <Link to="/visualiser">
-                  <Palette /> Try both colours in the visualiser
-                </Link>
-              </Button>
+              ))}
             </div>
+          </div>
+        </section>
+      )}
+
+      {/* 2. Glazing & Glass Section */}
+      {product.glazingItems && product.glazingItems.length > 0 && (
+        <section id="glazing" className="section-y scroll-mt-40 border-t bg-background">
+          <div className="container-site space-y-10">
+            <SectionHeading
+              eyebrow="Glazing & glass"
+              title={`Energy-efficient glazing for ${product.name.toLowerCase()}`}
+              description="Engineered to keep heat in, reduce outside noise and protect your privacy where needed."
+            />
+
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {product.glazingItems.map((glazing) => (
+                <div
+                  key={glazing.id}
+                  className="flex flex-col overflow-hidden rounded-xl border bg-card shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-card hover:border-primary/50"
+                >
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted">
+                    <img
+                      src={img(glazing.image)}
+                      alt={glazing.name}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+                    />
+                    {glazing.rating && (
+                      <span className="absolute left-2.5 top-2.5 rounded-md bg-primary px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-wider text-primary-foreground shadow-xs">
+                        {glazing.rating}
+                      </span>
+                    )}
+                  </div>
+                  <div className="flex flex-1 flex-col justify-between p-4">
+                    <div>
+                      <div className="flex items-baseline justify-between gap-1">
+                        <h3 className="font-display text-base font-bold text-foreground">
+                          {glazing.name}
+                        </h3>
+                        {glazing.uValue && (
+                          <span className="text-[0.72rem] font-semibold text-primary">
+                            {glazing.uValue}
+                          </span>
+                        )}
+                      </div>
+                      <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                        {glazing.summary}
+                      </p>
+                      {glazing.features && glazing.features.length > 0 && (
+                        <ul className="mt-3 space-y-1 border-t pt-2.5 text-[0.75rem] text-muted-foreground">
+                          {glazing.features.map((f, i) => (
+                            <li key={i} className="flex items-center gap-1.5">
+                              <Check className="h-3 w-3 shrink-0 text-primary" />
+                              <span>{f}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Colours & finishes */}
+      <section id="colours" className="section-y scroll-mt-40 border-t bg-background">
+        <div className="container-site grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:items-start">
+          <div>
+            <SectionHeading
+              eyebrow="Available colours"
+              title="Colours & finishes"
+              description="Choose from single shades or dual-colour options with different colours inside and outside to match your interior décor."
+            />
+            <div className="mt-6 flex flex-wrap gap-2 text-xs text-muted-foreground">
+              <span className="rounded-md border bg-secondary/50 px-3 py-1.5 font-medium">✓ Durable powder coat & foiled finishes</span>
+              <span className="rounded-md border bg-secondary/50 px-3 py-1.5 font-medium">✓ UV-stable colourfast pigments</span>
+              <span className="rounded-md border bg-secondary/50 px-3 py-1.5 font-medium">✓ Easy-clean wipe-down surface</span>
+            </div>
+          </div>
+
+          <div className="rounded-xl border bg-card p-6 shadow-card">
+            <div className="flex items-center gap-4">
+              <span
+                className="h-16 w-16 shrink-0 rounded-md border shadow-sm"
+                style={{
+                  background: colour.secondaryHex
+                    ? `linear-gradient(135deg, ${colour.hex} 50%, ${colour.secondaryHex} 50%)`
+                    : colour.hex,
+                }}
+              />
+              <div>
+                <p className="text-xs uppercase tracking-wider text-muted-foreground">
+                  {colour.isDual ? "Selected dual-colour shade" : "Selected colour"}
+                </p>
+                <p className="text-lg font-bold">{colour.name}</p>
+              </div>
+            </div>
+
+            <div className="mt-6">
+              <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Two-colour / dual shades</p>
+              <div className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                {DUAL_COLOURS.slice(0, 6).map((d) => (
+                  <button
+                    key={d.name}
+                    type="button"
+                    onClick={() => setColour(d)}
+                    aria-pressed={colour.name === d.name}
+                    className={cn(
+                      "flex items-center gap-2 rounded-lg border p-2 text-left transition-all cursor-pointer",
+                      colour.name === d.name ? "border-primary bg-primary/5 ring-2 ring-primary/20" : "border-border hover:border-foreground/30",
+                    )}
+                  >
+                    <span
+                      className="h-7 w-7 shrink-0 rounded-md border shadow-sm"
+                      style={{ background: `linear-gradient(135deg, ${d.hex} 50%, ${d.secondaryHex} 50%)` }}
+                    />
+                    <span className="truncate text-xs font-medium">{d.name}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-6">
+              <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Single colours</p>
+              <div className="mt-2.5 flex flex-wrap gap-2.5">
+                {product.colours.map((c) => (
+                  <button
+                    key={c.name}
+                    type="button"
+                    title={c.name}
+                    aria-label={c.name}
+                    aria-pressed={colour.name === c.name}
+                    onClick={() => setColour(c)}
+                    className={cn(
+                      "h-9 w-9 rounded-full border-2 transition-transform hover:scale-110 cursor-pointer",
+                      colour.name === c.name ? "border-primary ring-4 ring-primary/20" : "border-border",
+                    )}
+                    style={{ backgroundColor: c.hex }}
+                  />
+                ))}
+              </div>
+            </div>
+
+            <Button asChild variant="outline" className="mt-6">
+              <Link to="/visualiser">
+                <Palette className="mr-1.5 h-4 w-4" /> Try both colours in the visualiser
+              </Link>
+            </Button>
           </div>
         </div>
       </section>
@@ -228,65 +411,7 @@ function ProductPage() {
         </div>
       </section>
 
-      {/* Gallery */}
-      <section id="gallery" className="section-y scroll-mt-40 bg-ink text-ink-foreground">
-        <div className="container-site">
-          <SectionHeading tone="dark" eyebrow="Gallery" title={`${product.name} in real homes`} />
-          <div className="mt-10 grid gap-3 md:grid-cols-4 md:grid-rows-2">
-            {product.gallery.map((g, i) => (
-              <button
-                key={`${g}-${i}`}
-                type="button"
-                onClick={() => setLightbox(i)}
-                className={`group overflow-hidden rounded-md ${i === 0 ? "md:col-span-2 md:row-span-2" : i === 3 ? "md:col-span-2" : ""}`}
-                aria-label={`Open image ${i + 1}`}
-              >
-                <img src={img(g)} alt="" loading="lazy" className="aspect-[4/3] h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-              </button>
-            ))}
-          </div>
-        </div>
-        <AnimatePresence>
-          {lightbox !== null && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="fixed inset-0 z-50 flex items-center justify-center bg-ink/95 p-4"
-              role="dialog"
-              aria-modal="true"
-              onClick={() => setLightbox(null)}
-            >
-              <button type="button" aria-label="Close" className="absolute right-4 top-4 p-2" onClick={() => setLightbox(null)}>
-                <X className="h-6 w-6" />
-              </button>
-              <button
-                type="button"
-                aria-label="Previous"
-                className="absolute left-4 p-2"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setLightbox((lightbox - 1 + product.gallery.length) % product.gallery.length);
-                }}
-              >
-                <ChevronLeft className="h-8 w-8" />
-              </button>
-              <motion.img key={lightbox} initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} src={img(product.gallery[lightbox] ?? product.image)} alt="" className="max-h-[85vh] max-w-full rounded-md" onClick={(e) => e.stopPropagation()} />
-              <button
-                type="button"
-                aria-label="Next"
-                className="absolute right-4 p-2"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setLightbox((lightbox + 1) % product.gallery.length);
-                }}
-              >
-                <ChevronRight className="h-8 w-8" />
-              </button>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </section>
+
 
       {/* Installation & maintenance */}
       <section id="installation" className="section-y scroll-mt-40">
@@ -350,9 +475,14 @@ function ProductPage() {
               </div>
             ))}
           </div>
-          <Link to="/reviews" className="mt-8 inline-block text-sm font-semibold text-primary hover:underline">
-            Read all reviews →
-          </Link>
+          <a
+            href={SITE.trustpilot}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-8 inline-block text-sm font-semibold text-primary hover:underline"
+          >
+            Read the rest in review in Trustpilot →
+          </a>
         </div>
       </section>
 
@@ -362,6 +492,38 @@ function ProductPage() {
             <SectionHeading eyebrow="You may also like" title="Related products" />
             <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((p) => (
+                <ProductCard key={p.slug} product={p} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Other Materials Showcase */}
+      {siblingMaterials.length > 0 && (
+        <section className="section-y border-t bg-card/40">
+          <div className="container-site">
+            <div className="flex flex-col justify-between gap-2 border-b pb-4 sm:flex-row sm:items-end">
+              <div>
+                <p className="eyebrow">Explore the range</p>
+                <h2 className="mt-2 font-display text-2xl font-bold tracking-tight sm:text-3xl">
+                  Other {category.name.toLowerCase()} materials
+                </h2>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Compare other made-to-measure materials in our {category.name.toLowerCase()} range.
+                </p>
+              </div>
+              <Link
+                to="/products/$category"
+                params={{ category: category.slug }}
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+              >
+                View all {category.name.toLowerCase()} <ChevronRight className="h-4 w-4" />
+              </Link>
+            </div>
+
+            <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {siblingMaterials.map((p) => (
                 <ProductCard key={p.slug} product={p} />
               ))}
             </div>

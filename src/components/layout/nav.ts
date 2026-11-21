@@ -1,7 +1,6 @@
 export const SECONDARY_NAV = [
   { label: "Inspiration", to: "/inspiration" },
   { label: "Visualiser", to: "/visualiser" },
-  { label: "Reviews", to: "/reviews" },
   { label: "About us", to: "/about" },
   { label: "Support", to: "/support" },
   { label: "Guides & blog", to: "/blog" },
@@ -10,7 +9,6 @@ export const SECONDARY_NAV = [
 
 export const UTILITY_NAV = [
   { label: "Inspiration", to: "/inspiration" },
-  { label: "Reviews", to: "/reviews" },
   { label: "About us", to: "/about" },
   { label: "Support", to: "/support" },
   { label: "Contact", to: "/contact" },
