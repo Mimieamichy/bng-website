@@ -257,8 +257,8 @@ export function QuoteWizard({ initialProduct, initialCategory }: { initialProduc
                           <p className="font-bold text-foreground">Visualiser design attached</p>
                           <p className="text-xs text-muted-foreground mt-0.5">
                             {values.productType} · {values.style} · {values.colour}
-                            {values.configuration.glass && ` · ${values.configuration.glass} glass`}
-                            {values.configuration.hardware && ` · ${values.configuration.hardware} hardware`}
+                            {values.configuration["glass"] && ` · ${values.configuration["glass"]} glass`}
+                            {values.configuration["hardware"] && ` · ${values.configuration["hardware"]} hardware`}
                           </p>
                         </div>
                       </div>

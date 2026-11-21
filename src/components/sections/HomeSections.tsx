@@ -159,9 +159,18 @@ export function AccreditationsStrip() {
     <section className="border-y bg-background">
       <div className="container-site py-12">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <p className="eyebrow">Accreditations & standards</p>
-            <p className="mt-2 text-sm text-muted-foreground">Add your official certification logos here once confirmed.</p>
+          <div className="flex items-center gap-5">
+            <a rel="nofollow" href="http://www.iwa.biz" target="_blank" className="shrink-0 transition-opacity hover:opacity-80">
+              <img
+                src="/IWA_logo.png"
+                alt="IWA Approved Installer"
+                className="h-10 w-auto object-contain"
+              />
+            </a>
+            <div>
+              <p className="eyebrow">Accreditations & standards</p>
+              <p className="mt-1 text-sm text-muted-foreground">Certified IWA Approved Installer with deposit and guarantee insurance.</p>
+            </div>
           </div>
           <Link to="/accreditations" className="text-sm font-semibold text-primary hover:underline">
             Learn about our standards →

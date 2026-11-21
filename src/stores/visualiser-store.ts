@@ -6,9 +6,9 @@ export type VisualiserConfig = {
   style: string;
   colour: string;
   colourHex: string;
-  isDualColour?: boolean;
-  secondaryColour?: string;
-  secondaryColourHex?: string;
+  isDualColour?: boolean | undefined;
+  secondaryColour?: string | undefined;
+  secondaryColourHex?: string | undefined;
   glass: string;
   hardware: string;
   hardwareHex: string;

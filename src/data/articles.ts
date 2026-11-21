@@ -5,6 +5,7 @@ export const ARTICLE_CATEGORIES = [
   "Windows",
   "Doors",
   "Conservatories",
+  "Living spaces",
   "Energy efficiency",
   "Interior design",
   "Exterior design",

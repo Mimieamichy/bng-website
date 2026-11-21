@@ -159,7 +159,7 @@ export function Visualiser() {
                                 onClick={() =>
                                   update({
                                     isDualColour: true,
-                                    colour: d.name.split(" & ")[0],
+                                    colour: d.name.split(" & ")[0] ?? d.name,
                                     colourHex: d.hex,
                                     secondaryColour: d.secondaryName ?? "Pure White",
                                     secondaryColourHex: d.secondaryHex,
