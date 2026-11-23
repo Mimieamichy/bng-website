@@ -11,8 +11,8 @@ import { seo } from "@/lib/seo";
 export const Route = createFileRoute("/products/")({
   head: () => ({
     meta: seo({
-      title: "All Products — Windows, Doors, Living Spaces & More",
-      description: "Browse every BERI Home Improvement product: windows, doors, conservatories, garden rooms, garage doors, roofline and cladding.",
+      title: "All Products — Windows, Doors & Roofline",
+      description: "Browse every BERI Home Improvement product: windows, doors and roofline.",
     }),
   }),
   component: ProductsPage,
@@ -24,7 +24,7 @@ function ProductsPage() {
       <PageHero
         eyebrow="Our products"
         title="Products made for the way you live"
-        description="From a single front door to a complete living space transformation, every product is made to measure and fitted by our own team."
+        description="From a single front door to a complete home transformation, every product is made to measure and fitted by our own team."
         image={img("cladding")}
         crumbs={[{ label: "Products" }]}
       />

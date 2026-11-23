@@ -14,7 +14,7 @@ export const Route = createFileRoute("/inspiration/")({
     meta: seo({
       title: "Inspiration — real projects & transformations",
       description:
-        "Browse window, door, conservatory and exterior transformation projects from BERI Home Improvement, including before-and-after comparisons.",
+        "Browse window, door and exterior transformation projects from BERI Home Improvement, including before-and-after comparisons.",
     }),
   }),
   component: InspirationPage,

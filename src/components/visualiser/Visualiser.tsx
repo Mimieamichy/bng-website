@@ -12,7 +12,6 @@ import { ProductPreview } from "./ProductPreview";
 export const VIS_CATEGORIES = [
   { id: "doors", label: "Front door", styles: ["Contemporary", "Traditional", "Cottage", "Georgian"] },
   { id: "windows", label: "Window", styles: ["Casement", "Flush casement", "Sliding sash", "Tilt & turn"] },
-  { id: "garage-doors", label: "Garage door", styles: ["Ribbed sectional", "Smooth sectional", "Roller", "Panelled up-and-over"] },
 ] as const;
 
 export const GLASS = [

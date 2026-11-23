@@ -7,7 +7,7 @@ export const SITE = {
   shortName: "BERI",
   tagline: "Better Homes. Better Living. Built on Trust.",
   description:
-    "BERI Home Improvement, a trading name of Beri Nyuy Group Limited, delivers high-quality home improvements, windows, doors, and living spaces built on trust.",
+    "BERI Home Improvement, a trading name of Beri Nyuy Group Limited, delivers high-quality home improvements, windows, doors, and roofline built on trust.",
   phone: "07309 822607",
   phoneHref: "tel:07309822607",
   email: "Contact@berihomes.co.uk",

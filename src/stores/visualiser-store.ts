@@ -2,7 +2,7 @@ import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 
 export type VisualiserConfig = {
-  category: string; // "doors" | "windows" | "garage-doors"
+  category: string; // "doors" | "windows"
   style: string;
   colour: string;
   colourHex: string;

@@ -6,7 +6,6 @@ export const PROJECT_FILTERS = [
   { id: "traditional", label: "Traditional homes" },
   { id: "windows", label: "Windows" },
   { id: "doors", label: "Doors" },
-  { id: "conservatories", label: "Conservatories" },
   { id: "exterior", label: "Exterior transformations" },
   { id: "before-after", label: "Before & after" },
 ] as const;
@@ -68,23 +67,6 @@ export const PROJECTS: Project[] = [
     duration: "3 days",
   },
   {
-    slug: "classic-conservatory-transformation",
-    title: "Classic conservatory with lantern roof",
-    location: "Sample project",
-    summary: "A light-filled family room with bifold doors onto the terrace.",
-    description: [
-      "This conservatory creates a new heart for the home, with a glazed lantern and anthracite bifold doors that open the room to the garden.",
-    ],
-    tags: ["conservatories", "traditional"],
-    image: "conservatory",
-    gallery: ["conservatory", "bifoldDoors", "gardenRoom"],
-    products: [
-      { label: "Conservatories", category: "living-spaces", product: "conservatories" },
-      { label: "Aluminium Doors", category: "doors", product: "aluminium-doors" },
-    ],
-    duration: "6 weeks",
-  },
-  {
     slug: "kitchen-bifold-opening",
     title: "Kitchen renovation with five-pane bifold",
     location: "Sample project",
@@ -94,7 +76,7 @@ export const PROJECTS: Project[] = [
     ],
     tags: ["modern", "doors"],
     image: "bifoldDoors",
-    gallery: ["bifoldDoors", "conservatory", "interiorWindows"],
+    gallery: ["bifoldDoors", "heroHome", "interiorWindows"],
     products: [
       { label: "Aluminium Doors", category: "doors", product: "aluminium-doors" },
     ],
@@ -115,23 +97,6 @@ export const PROJECTS: Project[] = [
     duration: "4 days",
   },
   {
-    slug: "garden-office-studio",
-    title: "Garden office for hybrid working",
-    location: "Sample project",
-    summary: "An insulated garden room with sliding doors and timber cladding.",
-    description: [
-      "A fully insulated, cladded garden room with power and data, giving the owners a calm workspace a short walk from the house.",
-    ],
-    tags: ["modern", "exterior"],
-    image: "gardenRoom",
-    gallery: ["gardenRoom", "cladding", "bifoldDoors"],
-    products: [
-      { label: "Garden Rooms", category: "living-spaces", product: "garden-rooms" },
-      { label: "Exterior Cladding", category: "roofline-cladding", product: "exterior-cladding" },
-    ],
-    duration: "3 weeks",
-  },
-  {
     slug: "clad-modern-house",
     title: "Charred-timber effect cladding",
     location: "Sample project",
@@ -141,24 +106,12 @@ export const PROJECTS: Project[] = [
     ],
     tags: ["modern", "exterior"],
     image: "cladding",
-    gallery: ["cladding", "windows", "gardenRoom"],
+    gallery: ["cladding", "windows", "heroHome"],
     products: [
       { label: "Exterior Cladding", category: "roofline-cladding", product: "exterior-cladding" },
       { label: "Aluminium Windows", category: "windows", product: "aluminium-windows" },
     ],
     duration: "2 weeks",
-  },
-  {
-    slug: "insulated-sectional-garage",
-    title: "Insulated sectional garage door",
-    location: "Sample project",
-    summary: "A smooth, motorised sectional door to match new anthracite windows.",
-    description: ["The owners converted part of their garage into a workshop, so we fitted a 40 mm insulated sectional door with remote operation."],
-    tags: ["modern", "exterior"],
-    image: "garageDoor",
-    gallery: ["garageDoor", "heroHome"],
-    products: [{ label: "Sectional Garage Doors", category: "garage-doors", product: "sectional-garage-doors" }],
-    duration: "1 day",
   },
 ];
 

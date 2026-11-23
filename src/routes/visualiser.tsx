@@ -7,7 +7,7 @@ export const Route = createFileRoute("/visualiser")({
   head: () => ({
     meta: seo({
       title: "Product Visualiser — Design Your Door or Window",
-      description: "Design your front door, window or garage door online. Choose style, colour, glass and hardware, save your design and request a quote.",
+      description: "Design your front door or window online. Choose style, colour, glass and hardware, save your design and request a quote.",
     }),
   }),
   component: VisualiserPage,

@@ -136,18 +136,6 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://berinyuygroup.com/products/living-spaces</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://berinyuygroup.com/products/garage-doors</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
     <loc>https://berinyuygroup.com/products/roofline-cladding</loc>
     <lastmod>2026-11-21</lastmod>
     <changefreq>weekly</changefreq>
@@ -194,47 +182,7 @@
     <priority>0.8</priority>
   </url>
 
-  <!-- Living Spaces -->
-  <url>
-    <loc>https://berinyuygroup.com/products/living-spaces/conservatories</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://berinyuygroup.com/products/living-spaces/garden-rooms</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- Garage Doors -->
-  <url>
-    <loc>https://berinyuygroup.com/products/garage-doors/roller-garage-doors</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://berinyuygroup.com/products/garage-doors/sectional-garage-doors</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://berinyuygroup.com/products/garage-doors/up-and-over-garage-doors</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://berinyuygroup.com/products/garage-doors/side-hinged-garage-doors</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- Roofline & Cladding -->
+  <!-- Roofline -->
   <url>
     <loc>https://berinyuygroup.com/products/roofline-cladding/fascias</loc>
     <lastmod>2026-11-21</lastmod>
@@ -263,18 +211,6 @@
   </url>
   <url>
     <loc>https://berinyuygroup.com/blog/choosing-a-front-door</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://berinyuygroup.com/blog/conservatory-vs-garden-room</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://berinyuygroup.com/blog/garage-door-buying-guide</loc>
     <lastmod>2026-11-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -318,12 +254,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://berinyuygroup.com/inspiration/classic-conservatory-transformation</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://berinyuygroup.com/inspiration/kitchen-bifold-opening</loc>
     <lastmod>2026-11-21</lastmod>
     <changefreq>monthly</changefreq>
@@ -336,19 +266,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://berinyuygroup.com/inspiration/garden-office-studio</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://berinyuygroup.com/inspiration/clad-modern-house</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://berinyuygroup.com/inspiration/insulated-sectional-garage</loc>
     <lastmod>2026-11-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

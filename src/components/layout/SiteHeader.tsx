@@ -183,6 +183,8 @@ export function SiteHeader() {
         </div>
       </header>
 
+
+
       <MobileNav open={mobileOpen} onOpenChange={setMobileOpen} />
       <SearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
     </>

@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
-import { Check, ChevronRight, Palette, Phone, Wrench } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, Palette, Phone, Wrench } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { PageHero } from "@/components/sections/PageHero";
 import { ProductCard } from "@/components/sections/ProductCard";
 import { Reveal, SectionHeading, Stars } from "@/components/sections/primitives";
-import { COLOURS, DUAL_COLOURS, getCategory, getProduct, getProductsByCategory, getRelatedProducts, type Colour } from "@/data/products";
+import { COLOURS, DUAL_COLOURS, getCategory, getProduct, getProductsByCategory, getRelatedProducts, type Colour, type ProductStyleItem } from "@/data/products";
 import { REVIEWS } from "@/data/reviews";
 import { SITE } from "@/data/site";
 import { img } from "@/lib/images";
@@ -31,10 +31,6 @@ const LEGACY_REDIRECTS: Record<string, { category: string; product: string }> = 
   "french-doors": { category: "doors", product: "upvc-doors" },
   "patio-doors": { category: "doors", product: "upvc-doors" },
   "sliding-doors": { category: "doors", product: "aluminium-doors" },
-  // Living spaces legacy
-  orangeries: { category: "living-spaces", product: "conservatories" },
-  "replacement-conservatory-roofs": { category: "living-spaces", product: "conservatories" },
-  extensions: { category: "living-spaces", product: "conservatories" },
   // Roofline legacy pages
   soffits: { category: "roofline-cladding", product: "fascias" },
   downpipes: { category: "roofline-cladding", product: "guttering" },
@@ -63,18 +59,18 @@ export const Route = createFileRoute("/products/$category/$product")({
       : [{ title: "Product not found | BERI Home Improvement" }, { name: "robots", content: "noindex" }],
     scripts: loaderData
       ? [
-          {
-            type: "application/ld+json",
-            children: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Product",
-              name: loaderData.product.name,
-              description: loaderData.product.summary,
-              brand: { "@type": "Brand", name: SITE.legalName },
-              category: loaderData.category.name,
-            }),
-          },
-        ]
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Product",
+            name: loaderData.product.name,
+            description: loaderData.product.summary,
+            brand: { "@type": "Brand", name: SITE.legalName },
+            category: loaderData.category.name,
+          }),
+        },
+      ]
       : [],
   }),
   component: ProductPage,
@@ -91,17 +87,129 @@ const ALL_SECTION_NAV = [
   ["reviews", "Reviews"],
 ] as const;
 
+function ProductStyleCard({
+  style,
+  productSlug,
+}: {
+  style: ProductStyleItem;
+  productSlug: string;
+}) {
+  const images = style.images && style.images.length > 0 ? style.images : [style.image];
+  const [activeIdx, setActiveIdx] = useState(0);
+
+  const prevImage = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setActiveIdx((curr) => (curr === 0 ? images.length - 1 : curr - 1));
+  };
+
+  const nextImage = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setActiveIdx((curr) => (curr === images.length - 1 ? 0 : curr + 1));
+  };
+
+  return (
+    <div className="flex flex-col overflow-hidden rounded-xl border bg-card shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-card hover:border-primary/50">
+      <div className="group/img relative aspect-[4/3] w-full overflow-hidden bg-muted">
+        <img
+          src={img(images[activeIdx] ?? images[0])}
+          alt={`${style.name} - view ${activeIdx + 1} of ${images.length}`}
+          loading="lazy"
+          className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+        />
+
+        {images.length > 1 && (
+          <>
+            <span className="pointer-events-none absolute right-2.5 top-2.5 rounded-md bg-black/60 px-2 py-0.5 text-[0.65rem] font-semibold text-white backdrop-blur-xs shadow-xs">
+              {activeIdx + 1} / {images.length}
+            </span>
+
+            <button
+              type="button"
+              onClick={prevImage}
+              aria-label="Previous image"
+              className="absolute left-2.5 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-xs transition-all hover:bg-black/85 hover:scale-110 opacity-80 sm:opacity-0 sm:group-hover/img:opacity-100 focus:opacity-100"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+
+            <button
+              type="button"
+              onClick={nextImage}
+              aria-label="Next image"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-xs transition-all hover:bg-black/85 hover:scale-110 opacity-80 sm:opacity-0 sm:group-hover/img:opacity-100 focus:opacity-100"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+
+            <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 rounded-full bg-black/50 px-2.5 py-1 backdrop-blur-xs">
+              {images.map((_, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setActiveIdx(i);
+                  }}
+                  aria-label={`Go to image ${i + 1}`}
+                  className={cn(
+                    "h-1.5 rounded-full transition-all",
+                    i === activeIdx ? "w-4 bg-white" : "w-1.5 bg-white/60 hover:bg-white/90"
+                  )}
+                />
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+
+      <div className="flex flex-1 flex-col justify-between p-5">
+        <div>
+          <h3 className="font-display text-lg font-bold text-foreground">
+            {style.name}
+          </h3>
+          <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+            {style.summary}
+          </p>
+          {style.features && style.features.length > 0 && (
+            <ul className="mt-4 space-y-1.5 border-t pt-3 text-xs text-muted-foreground">
+              {style.features.map((f, i) => (
+                <li key={i} className="flex items-center gap-2">
+                  <Check className="h-3.5 w-3.5 shrink-0 text-primary" />
+                  <span>{f}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+        <div className="mt-5 border-t pt-3">
+          <Button asChild size="sm" variant="outline" className="w-full">
+            <Link to="/quote" search={{ product: productSlug }}>
+              Quote this style
+            </Link>
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function ProductPage() {
   const { product, category } = Route.useLoaderData();
   const [colour, setColour] = useState<Colour>(product.colours[0] ?? COLOURS.white);
   const related = getRelatedProducts(product);
   const siblingMaterials = getProductsByCategory(category.slug).filter((p) => p.slug !== product.slug);
-  const reviews = REVIEWS.filter((r) => r.category === (category.name === "Roofline & Cladding" ? "Roofline & Cladding" : category.name)).slice(0, 3);
+  const isRoofline = category.slug === "roofline-cladding" || category.name.toLowerCase() === "roofline";
+  const reviews = isRoofline ? [] : REVIEWS.filter((r) => r.category === category.name).slice(0, 3);
+  const showReviews = !isRoofline && reviews.length > 0;
 
   // Filter sticky nav items based on product content availability
   const sectionNav = ALL_SECTION_NAV.filter(([id]) => {
     if (id === "styles" && (!product.styleItems || product.styleItems.length === 0)) return false;
     if (id === "glazing" && (!product.glazingItems || product.glazingItems.length === 0)) return false;
+    if (id === "reviews" && !showReviews) return false;
     return true;
   });
 
@@ -199,46 +307,11 @@ function ProductPage() {
 
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {product.styleItems.map((style) => (
-                <div
+                <ProductStyleCard
                   key={style.id}
-                  className="flex flex-col overflow-hidden rounded-xl border bg-card shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-card hover:border-primary/50"
-                >
-                  <div className="aspect-[4/3] w-full overflow-hidden bg-muted">
-                    <img
-                      src={img(style.image)}
-                      alt={style.name}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
-                    />
-                  </div>
-                  <div className="flex flex-1 flex-col justify-between p-5">
-                    <div>
-                      <h3 className="font-display text-lg font-bold text-foreground">
-                        {style.name}
-                      </h3>
-                      <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                        {style.summary}
-                      </p>
-                      {style.features && style.features.length > 0 && (
-                        <ul className="mt-4 space-y-1.5 border-t pt-3 text-xs text-muted-foreground">
-                          {style.features.map((f, i) => (
-                            <li key={i} className="flex items-center gap-2">
-                              <Check className="h-3.5 w-3.5 shrink-0 text-primary" />
-                              <span>{f}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                    </div>
-                    <div className="mt-5 border-t pt-3">
-                      <Button asChild size="sm" variant="outline" className="w-full">
-                        <Link to="/quote" search={{ product: product.slug }}>
-                          Quote this style
-                        </Link>
-                      </Button>
-                    </div>
-                  </div>
-                </div>
+                  style={style}
+                  productSlug={product.slug}
+                />
               ))}
             </div>
           </div>
@@ -289,17 +362,17 @@ function ProductPage() {
                       <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
                         {glazing.summary}
                       </p>
-                      {glazing.features && glazing.features.length > 0 && (
-                        <ul className="mt-3 space-y-1 border-t pt-2.5 text-[0.75rem] text-muted-foreground">
-                          {glazing.features.map((f, i) => (
-                            <li key={i} className="flex items-center gap-1.5">
-                              <Check className="h-3 w-3 shrink-0 text-primary" />
-                              <span>{f}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
                     </div>
+                    {glazing.features && glazing.features.length > 0 && (
+                      <ul className="mt-3.5 space-y-1 border-t pt-2.5 text-[0.75rem] text-muted-foreground">
+                        {glazing.features.map((f, i) => (
+                          <li key={i} className="flex items-center gap-1.5">
+                            <Check className="h-3 w-3 shrink-0 text-primary" />
+                            <span>{f}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
                 </div>
               ))}
@@ -460,31 +533,33 @@ function ProductPage() {
       </section>
 
       {/* Reviews */}
-      <section id="reviews" className="section-y scroll-mt-40">
-        <div className="container-site">
-          <SectionHeading eyebrow="Customer reviews" title={`What customers say about our ${category.name.toLowerCase()}`} />
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {reviews.map((r) => (
-              <div key={r.id} className="rounded-md border p-6">
-                <Stars rating={r.rating} />
-                <h3 className="mt-3 font-bold">“{r.title}”</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{r.text}</p>
-                <p className="mt-4 text-xs font-semibold">
-                  {r.name} · <span className="font-normal text-muted-foreground">{new Date(r.date).toLocaleDateString("en-GB", { month: "long", year: "numeric" })}</span>
-                </p>
-              </div>
-            ))}
+      {showReviews && (
+        <section id="reviews" className="section-y scroll-mt-40">
+          <div className="container-site">
+            <SectionHeading eyebrow="Customer reviews" title={`What customers say about our ${category.name.toLowerCase()}`} />
+            <div className="mt-10 grid gap-6 md:grid-cols-3">
+              {reviews.map((r) => (
+                <div key={r.id} className="rounded-md border p-6">
+                  <Stars rating={r.rating} />
+                  <h3 className="mt-3 font-bold">“{r.title}”</h3>
+                  <p className="mt-2 text-sm text-muted-foreground">{r.text}</p>
+                  <p className="mt-4 text-xs font-semibold">
+                    {r.name} · <span className="font-normal text-muted-foreground">{new Date(r.date).toLocaleDateString("en-GB", { month: "long", year: "numeric" })}</span>
+                  </p>
+                </div>
+              ))}
+            </div>
+            <a
+              href={SITE.trustpilot}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-block text-sm font-semibold text-primary hover:underline"
+            >
+              Read the rest in review in Trustpilot →
+            </a>
           </div>
-          <a
-            href={SITE.trustpilot}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-8 inline-block text-sm font-semibold text-primary hover:underline"
-          >
-            Read the rest in review in Trustpilot →
-          </a>
-        </div>
-      </section>
+        </section>
+      )}
 
       {related.length > 0 && (
         <section className="section-y bg-secondary">

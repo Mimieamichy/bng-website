@@ -15,7 +15,7 @@ export const Route = createFileRoute("/blog/")({
     meta: seo({
       title: "Guides & ideas for your home",
       description:
-        "Buying guides, design ideas and practical maintenance advice on windows, doors, conservatories and more from the BERI Home Improvement team.",
+        "Buying guides, design ideas and practical maintenance advice on windows, doors and roofline from the BERI Home Improvement team.",
     }),
   }),
   component: BlogPage,

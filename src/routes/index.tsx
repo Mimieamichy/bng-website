@@ -19,9 +19,9 @@ import { DEFAULT_CONFIG } from "@/stores/visualiser-store";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: seo({
-      title: "BERI Home Improvement — Premium Windows, Doors & Living Spaces",
+      title: "BERI Home Improvement — Premium Windows, Doors & Roofline",
       description:
-        "Made-to-measure windows, doors, conservatories, garden rooms, garage doors and roofline, designed, supplied and installed by BERI Home Improvement. Get a free, no-obligation quote.",
+        "Made-to-measure windows, doors and roofline, designed, supplied and installed by BERI Home Improvement. Get a free, no-obligation quote.",
     }),
   }),
   component: HomePage,
@@ -32,8 +32,8 @@ const FEATURED_ALL_SLUGS = [
   "aluminium-windows",
   "composite-doors",
   "aluminium-doors",
-  "garden-rooms",
-  "roller-garage-doors",
+  "fascias",
+  "exterior-cladding",
 ];
 
 function HomePage() {
@@ -119,7 +119,7 @@ function HomePage() {
           <SectionHeading
             eyebrow="Featured"
             title="Our most-loved products"
-            description="Top-rated designs from across our window, door, living space, garage door, and roofline collections."
+            description="Top-rated designs from across our window, door, and roofline collections."
           />
 
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3">
@@ -139,7 +139,7 @@ function HomePage() {
         <div className="container-site grid items-center gap-12 lg:grid-cols-2">
           <Reveal>
             <p className="eyebrow">Product visualiser</p>
-            <h2 className="mt-3 text-3xl font-extrabold leading-tight sm:text-4xl lg:text-[2.75rem]">Design your door, window or garage door in minutes</h2>
+            <h2 className="mt-3 text-3xl font-extrabold leading-tight sm:text-4xl lg:text-[2.75rem]">Design your door or window in minutes</h2>
             <p className="mt-4 text-lg text-muted-foreground">
               Choose a style, try every colour, add glass and hardware — then save your design or send it straight to us for a quote.
             </p>
@@ -227,15 +227,15 @@ function HomePage() {
 
       {/* Promo banner */}
       <section className="relative isolate overflow-hidden">
-        <img src={img("conservatory")} alt="" loading="lazy" className="absolute inset-0 -z-10 h-full w-full object-cover" />
+        <img src={img("bifoldDoors")} alt="" loading="lazy" className="absolute inset-0 -z-10 h-full w-full object-cover" />
         <div className="absolute inset-0 -z-10 bg-hero-overlay" />
         <div className="container-site py-20 text-ink-foreground lg:py-28">
           <div className="max-w-xl">
             <p className="eyebrow eyebrow-light">This season</p>
-            <h2 className="mt-3 text-4xl font-extrabold leading-tight">Free design consultation on every living space</h2>
-            <p className="mt-4 text-ink-foreground/85">Plan your conservatory or garden room with one of our designers — at home or by video call.</p>
+            <h2 className="mt-3 text-4xl font-extrabold leading-tight">Free design consultation on your home improvement</h2>
+            <p className="mt-4 text-ink-foreground/85">Plan your new windows, doors or roofline with one of our designers — at home or by video call.</p>
             <Button asChild size="lg" variant="light" className="mt-8">
-              <Link to="/quote" search={{ category: "living-spaces" }}>
+              <Link to="/quote">
                 Book my consultation
               </Link>
             </Button>
@@ -288,7 +288,7 @@ function Hero() {
             Better Homes. Better Living. Built on Trust.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-ink-foreground/85 sm:text-lg">
-            Premium windows, doors, conservatories and living spaces — designed, supplied and installed by our professional trained team.
+            Premium windows, doors and roofline — designed, supplied and installed by our professional trained team.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Button asChild size="xl">

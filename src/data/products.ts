@@ -14,7 +14,8 @@ export type ProductStyleItem = {
   id: string;
   name: string;
   summary: string;
-  image: ImageKey;
+  image: ImageKey | string;
+  images?: (ImageKey | string)[];
   features?: string[];
 };
 
@@ -35,8 +36,8 @@ export type Product = {
   category: CategorySlug;
   summary: string;
   intro: string;
-  image: ImageKey;
-  gallery: ImageKey[];
+  image: ImageKey | string;
+  gallery: (ImageKey | string)[];
   benefits: { title: string; text: string }[];
   styles: string[];
   materials: string[];
@@ -50,7 +51,7 @@ export type Product = {
   glazingItems?: ProductGlazingItem[] | undefined;
 };
 
-export type CategorySlug = "windows" | "doors" | "living-spaces" | "garage-doors" | "roofline-cladding";
+export type CategorySlug = "windows" | "doors" | "roofline-cladding";
 
 export type Category = {
   slug: CategorySlug;
@@ -58,7 +59,7 @@ export type Category = {
   shortName: string;
   tagline: string;
   description: string;
-  image: ImageKey;
+  image: ImageKey | string;
   highlights: string[];
 };
 
@@ -188,32 +189,13 @@ export const CATEGORIES: Category[] = [
     highlights: ["Enhanced security locks", "Weather-sealed", "Hundreds of styles"],
   },
   {
-    slug: "living-spaces",
-    name: "Living Spaces",
-    shortName: "Living Spaces",
-    tagline: "More room to live, all year round.",
-    description:
-      "Conservatories and garden rooms designed around the way you live.",
-    image: "conservatory",
-    highlights: ["Bespoke design", "Year-round comfort", "Full project management"],
-  },
-  {
-    slug: "garage-doors",
-    name: "Garage Doors",
-    shortName: "Garage Doors",
-    tagline: "Secure, insulated and beautifully finished.",
-    description: "Roller, sectional, up-and-over and side-hinged garage doors with optional remote operation.",
-    image: "garageDoor",
-    highlights: ["Remote control options", "Insulated panels", "Made to fit"],
-  },
-  {
     slug: "roofline-cladding",
-    name: "Roofline & Cladding",
+    name: "Roofline",
     shortName: "Roofline",
     tagline: "Protect your home from the top down.",
     description:
       "Low-maintenance fascias, soffits, guttering and exterior cladding that protect and transform your home.",
-    image: "roofline",
+    image: "/Fascias-Fascias & Soffits Protection Roofline1.jpg",
     highlights: ["Low maintenance", "Weather protection", "Modern finishes"],
   },
 ];
@@ -266,52 +248,6 @@ const DOOR_BASE = {
   ],
 };
 
-const LIVING_BASE = {
-  materials: ["uPVC", "Aluminium", "Brick & render", "Glass"],
-  colours: c("white", "cream", "anthracite", "black", "agate", "green", "oak"),
-  installation: [
-    "Design consultation and free site survey.",
-    "Detailed drawings, planning guidance and building regulations support.",
-    "Groundworks and foundations by our own construction team.",
-    "Frame, roof and glazing installed, followed by electrics and finishing.",
-    "Final inspection and handover with all certificates.",
-  ],
-  maintenance: [
-    "Clean glass roof panels twice a year, or choose self-cleaning glass.",
-    "Clear gutters and roof drainage every autumn.",
-    "Wipe frames with warm soapy water.",
-    "Ventilate regularly to manage condensation in colder months.",
-  ],
-  faqs: [
-    { q: "Do I need planning permission?", a: "Many projects fall under permitted development, but our designers will check your property and handle applications where needed." },
-    { q: "Can I use it all year round?", a: "Yes. Insulated roofs, high-performance glazing and optional heating keep the room comfortable in every season." },
-    { q: "How long does a build take?", a: "Most projects take between three and eight weeks on site, depending on size and complexity." },
-  ],
-};
-
-const GARAGE_BASE = {
-  materials: ["Steel", "Insulated aluminium", "GRP", "Timber"],
-  colours: c("anthracite", "black", "white", "agate", "oak", "rosewood", "green"),
-  installation: [
-    "Free survey to measure the opening, headroom and side room.",
-    "Door manufactured to measure.",
-    "Old door removed and disposed of responsibly.",
-    "New door fitted, motor configured and safety features tested.",
-    "Handover of remotes, keys and care guidance.",
-  ],
-  maintenance: [
-    "Wash panels with mild soapy water a few times a year.",
-    "Lubricate rollers, tracks and hinges every six months.",
-    "Test the safety reverse feature monthly on motorised doors.",
-    "Book an annual service to keep springs and motors in top condition.",
-  ],
-  faqs: [
-    { q: "Can I add a remote-controlled motor later?", a: "Most of our doors can be upgraded to electric operation after installation." },
-    { q: "Are your garage doors insulated?", a: "Insulated options are available for sectional and roller doors, ideal for garages used as workshops or utility space." },
-    { q: "Do I need a power supply?", a: "A standard socket near the door is all that is needed for motorised doors." },
-  ],
-};
-
 const ROOF_BASE = {
   materials: ["uPVC", "Aluminium", "Composite", "Cast-iron effect"],
   colours: c("white", "black", "anthracite", "agate", "oak", "rosewood"),
@@ -337,78 +273,181 @@ const ROOF_BASE = {
 
 /* ---------- Reusable Category Style & Glazing Collections ---------- */
 
-export const WINDOW_STYLES: ProductStyleItem[] = [
+export const UPVC_WINDOW_STYLES: ProductStyleItem[] = [
   {
     id: "casement",
     name: "Casement Windows",
     summary: "The versatile, side-hung classic that suits almost any home. Top-hung, side-hung and fixed combinations.",
-    image: "casementWindows",
+    image: "/upvc-Casement Window1.jpg",
+    images: ["/upvc-Casement Window1.jpg", "/upvc-Casement Window2.jpg", "/upvc-Casement Window3.jpg"],
     features: ["Top or side hung sashes", "Multi-point shootbolt locking", "Egress fire escape options"],
   },
   {
     id: "flush-casement",
     name: "Flush Casement Windows",
     summary: "Sashes sit perfectly flush with the outer frame for a sleek, authentic architectural timber-look joinery finish.",
-    image: "flushCasementWindows",
+    image: "/upvc-Flush Casement Window1.jpg",
+    images: ["/upvc-Flush Casement Window1.jpg", "/upvc-Flush Casement Window2.jpg", "/upvc-Flush Casement Window3.jpg"],
     features: ["Seamless flush exterior", "Mechanical timber-style joints", "Modern or heritage hardware"],
   },
   {
     id: "tilt-and-turn",
     name: "Tilt & Turn Windows",
     summary: "Dual opening: tilt inward from top for secure ventilation, or swing fully inward for easy indoor cleaning.",
-    image: "tiltAndTurnWindows",
+    image: "/upvc-Tilt & Turn Window1.jpg",
+    images: ["/upvc-Tilt & Turn Window1.jpg", "/upvc-Tilt & Turn Window2.jpg", "/upvc-Tilt & Turn Window3.jpg"],
     features: ["Child-safe tilt ventilation", "90° turn for easy indoor cleaning", "Ideal for upper floors & apartments"],
   },
   {
     id: "bay-bow",
-    name: "Bay & Bow Windows",
+    name: "Bay Windows",
     summary: "Project outward from your home's exterior to capture panoramic natural light and expand internal floor space.",
-    image: "bayWindows",
+    image: "/upvc-Bay Window1.jpg",
+    images: ["/upvc-Bay Window1.jpg", "/upvc-Bay Window2.jpg", "/upvc-Bay Window3.jpg"],
     features: ["Expands internal room feel", "Panoramic 3-direction views", "Reinforced structural bay poles"],
   },
   {
     id: "sliding-sash",
-    name: "Sash-Effect Windows",
+    name: "Sash Windows",
     summary: "Classic Georgian and Victorian vertical sliding elegance with modern draught-free spiral balances.",
-    image: "slidingSashWindows",
+    image: "/upvc-Sash Window1.jpg",
+    images: ["/upvc-Sash Window1.jpg", "/upvc-Sash Window2.jpg", "/upvc-Sash Window3.jpg"],
     features: ["Authentic run-through horns", "Tilt-in sashes for cleaning", "Brush-pile weather seals"],
   },
 ];
 
+export const ALUMINIUM_WINDOW_STYLES: ProductStyleItem[] = [
+  {
+    id: "casement",
+    name: "Casement Windows",
+    summary: "Ultra-slim aluminium frames with maximum glass area and robust multi-point security.",
+    image: "/Aluminium-Casement Windows1.jpg",
+    images: ["/Aluminium-Casement Windows1.jpg", "/Aluminium-Casement Windows2.jpg", "/Aluminium-Casement Windows3.jpg"],
+    features: ["Ultra-slim sightlines", "Thermally broken aluminium", "Multi-point locking"],
+  },
+  {
+    id: "flush-casement",
+    name: "Flush Casement Windows",
+    summary: "Contemporary architectural flush finish designed to sit flat with the external masonry.",
+    image: "/Aluminium-Flush Casement Windows1.jpg",
+    images: ["/Aluminium-Flush Casement Windows1.jpg", "/Aluminium-Flush Casement Windows2.jpg", "/Aluminium-Flush Casement Windows3.jpg"],
+    features: ["Clean flush exterior", "Crisp mitred corners", "High thermal efficiency"],
+  },
+  {
+    id: "tilt-and-turn",
+    name: "Tilt & Turn Windows",
+    summary: "Versatile dual-action opening engineered in high-strength architectural aluminium.",
+    image: "/Aluminium-Tilt & Turn Windows1.jpg",
+    images: ["/Aluminium-Tilt & Turn Windows1.jpg", "/Aluminium-Tilt & Turn Windows2.jpg", "/Aluminium-Tilt & Turn Windows3.jpg"],
+    features: ["Dual-opening versatility", "Inward tilt ventilation", "Ideal for large apertures"],
+  },
+  {
+    id: "bay-bow",
+    name: "Bay Windows",
+    summary: "Structural aluminium bay windows offering dramatic panoramic glass surfaces.",
+    image: "/Aluminium-Bay Window1.jpg",
+    images: ["/Aluminium-Bay Window1.jpg", "/Aluminium-Bay Window2.jpg", "/Aluminium-Bay Window3.jpg"],
+    features: ["Structural load-bearing posts", "Maximized light capture", "Panoramic view profiles"],
+  },
+  {
+    id: "sliding-sash",
+    name: "Sash Windows",
+    summary: "Modern high-precision sliding sash mechanisms crafted in durable powder-coated aluminium.",
+    image: "/Aluminium-Sash Window1.jpg",
+    images: ["/Aluminium-Sash Window1.jpg", "/Aluminium-Sash Window2.jpg", "/Aluminium-Sash Window3.jpg"],
+    features: ["Smooth glide balance", "Slim heritage proportions", "Zero maintenance finish"],
+  },
+];
+
+export const TIMBER_WINDOW_STYLES: ProductStyleItem[] = [
+  {
+    id: "casement",
+    name: "Casement Windows",
+    summary: "Sustainably sourced engineered timber casement windows with traditional joinery details.",
+    image: "/Engineered Timber-Casement Windows1.jpg",
+    images: ["/Engineered Timber-Casement Windows1.jpg", "/Engineered Timber-Casement Windows2.jpg", "/Engineered Timber-Casement Windows3.jpg"],
+    features: ["Engineered multi-layer timber", "Traditional timber detailing", "Factory microporous finish"],
+  },
+  {
+    id: "flush-casement",
+    name: "Flush Casement Windows",
+    summary: "Authentic cottage and period flush casements with traditional timber butt hinges and peg stays.",
+    image: "/Engineered Timber-Flush Casement Windows1.jpg",
+    images: ["/Engineered Timber-Flush Casement Windows1.jpg", "/Engineered Timber-Flush Casement Windows2.jpg", "/Engineered Timber-Flush Casement Windows3.jpg"],
+    features: ["Authentic flush sash lines", "Heritage ironmongery options", "High insulation multi-layer core"],
+  },
+  {
+    id: "tilt-and-turn",
+    name: "Tilt & Turn Windows",
+    summary: "Engineered timber strength combined with modern dual-opening convenience.",
+    image: "/Engineered Timber-Tilt & Turn Windows1.jpg",
+    images: ["/Engineered Timber-Tilt & Turn Windows1.jpg", "/Engineered Timber-Tilt & Turn Windows2.jpg", "/Engineered Timber-Tilt & Turn Windows3.jpg"],
+    features: ["Modern tilt & turn convenience", "Natural wood warmth", "Multipoint acoustic perimeter seal"],
+  },
+  {
+    id: "bay-bow",
+    name: "Bay Windows",
+    summary: "Hand-finished timber bay window frames that add timeless warmth and character.",
+    image: "/Engineered Timber-Bay Windows1.jpg",
+    images: ["/Engineered Timber-Bay Windows1.jpg", "/Engineered Timber-Bay Windows2.jpg", "/Engineered Timber-Bay Windows3.jpg"],
+    features: ["Handcrafted timber joints", "Panoramic architectural presence", "Full structural warranty"],
+  },
+  {
+    id: "sliding-sash",
+    name: "Sash Windows",
+    summary: "Traditional timber sliding sash windows with authentic cords, weights, or spiral balances.",
+    image: "/Engineered Timber-Sasha Windows1.jpg",
+    images: ["/Engineered Timber-Sasha Windows1.jpg", "/Engineered Timber-Sasha Windows2.jpg", "/Engineered Timber-Sasha Windows3.jpg"],
+    features: ["Authentic sash horns", "Conservation area approved styling", "Modern draught-proof seals"],
+  },
+];
+
+export const WINDOW_STYLES: ProductStyleItem[] = UPVC_WINDOW_STYLES;
+
 export const WINDOW_GLAZING: ProductGlazingItem[] = [
   {
-    id: "double-glazing",
-    name: "A++ Double Glazing",
-    summary: "28mm sealed units with low-emissivity coating, argon gas cavity and warm-edge spacer bar.",
+    id: "ultimate-window",
+    name: "Ultimate Window",
+    summary:
+      "High-quality PVC-U profile system incorporating state-of-the-art recycling technology.",
+    image: "ultimate",
+    features: ["Argon gas", "8mm in-line flipper gaskets", "Warm-edge spacer bar"],
+  },
+  {
+    id: "energy-efficient-window",
+    name: "Energy Efficient Window",
+    summary:
+      "Designed to reduce heat loss and save money on energy bills year-round.",
     image: "doubleGlazing",
-    rating: "A++ Energy Rated",
-    uValue: "1.2 W/m²K",
-    features: ["Argon gas fill for thermal retention", "Low-E coating reflects heat indoors", "Eliminates draughts & cold spots"],
+    features: [
+      "Peak thermal comfort in cold weather",
+      "Great U-value",
+      "Multiple chambers",
+    ],
   },
   {
-    id: "triple-glazing",
-    name: "Maximum Triple Glazing",
-    summary: "Three panes of glass and two argon cavities for the ultimate in energy savings and acoustic silence.",
-    image: "tripleGlazing",
-    rating: "Ultra A+++ Rated",
-    uValue: "0.8 W/m²K",
-    features: ["Dual insulating gas cavities", "Superior acoustic noise dampening", "Peak thermal comfort in cold weather"],
-  },
-  {
-    id: "acoustic-glass",
-    name: "Acoustic Silence Glass",
-    summary: "Specialist laminated glass interlayer designed to break sound waves and quieten busy roads.",
+    id: "noise-reduction",
+    name: "Noise Reduction",
+    summary:
+      "Engineered to block external noise so you enjoy complete peace in your home.",
     image: "interiorWindows",
-    rating: "Up to 40dB Reduction",
-    features: ["Laminated acoustic interlayer", "Blocks traffic and aircraft noise", "Enhanced forced-entry resistance"],
+    features: [
+      "Argon gas filled",
+      "Designed to keep noise out",
+      "Enjoy the peace of your home",
+    ],
   },
   {
-    id: "obscure-privacy",
-    name: "Privacy & Obscure Glass",
-    summary: "Textured obscurity patterns for bathrooms, cloakrooms, and entrance sidelights without losing natural light.",
+    id: "clear-obscure",
+    name: "Clear & Obscure Glass",
+    summary:
+      "Choose from our clear, obscure, or handcrafted specially designed patterns for bathrooms, living rooms, bedrooms or entrances without losing natural light.",
     image: "casementWindows",
-    rating: "Privacy Level 1 to 5",
-    features: ["Five levels of pattern density", "Maximises light transmission", "Toughened safety glass standard"],
+    features: [
+      "Maximises light transmission",
+      "Toughened safety glass standard",
+      "Crafted by highly trained people",
+    ],
   },
 ];
 
@@ -417,28 +456,32 @@ export const COMPOSITE_DOOR_STYLES: ProductStyleItem[] = [
     id: "front-entrance",
     name: "Front Entrance Doors",
     summary: "High-security composite entrance doors with reinforced insulating core and authentic woodgrain finish.",
-    image: "frontDoor",
+    image: "/composite-Front Entrance Doors1.jpg",
+    images: ["/composite-Front Entrance Doors1.jpg", "/composite-Front Entrance Doors2.jpg", "/composite-Front Entrance Doors3.jpg"],
     features: ["Ultion 3-star anti-snap cylinder", "Multi-point hook locking", "Low threshold mobility options"],
   },
   {
     id: "contemporary-urban",
     name: "Contemporary Urban Collection",
     summary: "Modern grooved panel designs, long brushed stainless steel bar handles and offset architectural glazing.",
-    image: "compositeDoors",
+    image: "/composite-Contemporary Urban Collection1.jpg",
+    images: ["/composite-Contemporary Urban Collection1.jpg", "/composite-Contemporary Urban Collection2.jpg", "/composite-Contemporary Urban Collection3.jpg"],
     features: ["Sleek modern grooves", "Designer bar handles & escutcheons", "Modern satin & sandblasted glass"],
   },
   {
     id: "traditional-cottage",
     name: "Classic Heritage & Cottage",
     summary: "Country cottage tongue-and-groove styles with decorative leaded glass and traditional ironmongery.",
-    image: "traditionalHome",
+    image: "/composite-Classic Heritage & Cottage1.jpg",
+    images: ["/composite-Classic Heritage & Cottage1.jpg", "/composite-Classic Heritage & Cottage2.jpg", "/composite-Classic Heritage & Cottage3.jpg"],
     features: ["Authentic tongue & groove boarding", "Heritage pewter or antique black handles", "Cottage diamond & Georgian glass"],
   },
   {
     id: "back-utility",
     name: "Back & Utility Security Doors",
     summary: "Sturdy, weather-tight security doors designed for kitchens, side passages and utility rooms.",
-    image: "backDoors",
+    image: "/composite-Back & Utility Security Doors1.jpg",
+    images: ["/composite-Back & Utility Security Doors1.jpg", "/composite-Back & Utility Security Doors2.jpg", "/composite-Back & Utility Security Doors3.jpg"],
     features: ["High thermal core", "Anti-tamper hinges", "Tough weather resistant skin"],
   },
 ];
@@ -475,21 +518,24 @@ export const UPVC_DOOR_STYLES: ProductStyleItem[] = [
     id: "french-doors",
     name: "French Doors",
     summary: "Double opening doors with slim sightlines, opening outward to unite home and patio.",
-    image: "frenchDoors",
+    image: "/upvc-French Doors1.jpg",
+    images: ["/upvc-French Doors1.jpg", "/upvc-French Doors2.jpg", "/upvc-French Doors3.jpg"],
     features: ["Both doors open wide", "Shootbolts on slave door", "Master handle multi-point lock"],
   },
   {
     id: "patio-sliding",
     name: "Patio Sliding Doors",
     summary: "Space-saving inline sliding panels on stainless steel tracks that effortlessly glide open.",
-    image: "patioDoors",
+    image: "/upvc-Patio Sliding Doors1.jpg",
+    images: ["/upvc-Patio Sliding Doors1.jpg", "/upvc-Patio Sliding Doors2.jpg", "/upvc-Patio Sliding Doors3.jpg"],
     features: ["Zero outward swing required", "Huge glass panes for natural light", "Anti-lift security blocks"],
   },
   {
     id: "front-back-upvc",
     name: "Residential Entrance Doors",
     summary: "Durable, low-maintenance front and back doors with reinforced multi-chamber profiles.",
-    image: "frontDoor",
+    image: "/upvc-Residential Entrance Doors1.jpg",
+    images: ["/upvc-Residential Entrance Doors1.jpg", "/upvc-Residential Entrance Doors2.jpg", "/upvc-Residential Entrance Doors3.jpg"],
     features: ["Never needs painting", "Excellent thermal performance", "High security locking points"],
   },
 ];
@@ -519,21 +565,24 @@ export const ALUMINIUM_DOOR_STYLES: ProductStyleItem[] = [
     id: "bifold-doors",
     name: "Bifolding Doors",
     summary: "Concertina folding doors that slide and fold neatly to one side, opening up 90% of the wall aperture.",
-    image: "bifoldDoors",
+    image: "/Aluminium-Bifolding Doors1.jpg",
+    images: ["/Aluminium-Bifolding Doors1.jpg", "/Aluminium-Bifolding Doors2.jpg", "/Aluminium-Bifolding Doors3.jpg"],
     features: ["Slim 120mm sightlines", "Heavy-duty stainless steel rollers", "Flush floor threshold options"],
   },
   {
     id: "sliding-doors",
     name: "Panoramic Sliding Doors",
     summary: "Expansive glass panes up to 3 metres wide per panel for uninterrupted garden and landscape views.",
-    image: "slidingDoors",
+    image: "/Aluminium-Panoramic Sliding Doors1.jpg",
+    images: ["/Aluminium-Panoramic Sliding Doors1.jpg", "/Aluminium-Panoramic Sliding Doors2.jpg", "/Aluminium-Panoramic Sliding Doors3.jpg"],
     features: ["Panes up to 3m wide", "Lift-and-slide or inline glide", "Ultra-slim central meeting stiles"],
   },
   {
     id: "grand-entrance",
     name: "Architectural Front Doors",
     summary: "Grand modern front doors with flush hidden hinges, integrated LED lighting and smart entry systems.",
-    image: "aluminiumDoors",
+    image: "/Aluminium-Architectural Front Doors1.jpg",
+    images: ["/Aluminium-Architectural Front Doors1.jpg", "/Aluminium-Architectural Front Doors2.jpg", "/Aluminium-Architectural Front Doors3.jpg"],
     features: ["Powder coated RAL finishes", "Flush leaf and frame design", "Motorised automatic locking available"],
   },
 ];
@@ -557,96 +606,107 @@ export const ALUMINIUM_DOOR_GLAZING: ProductGlazingItem[] = [
   },
 ];
 
-export const LIVING_SPACE_STYLES: ProductStyleItem[] = [
-  {
-    id: "victorian-edwardian",
-    name: "Victorian & Edwardian Conservatories",
-    summary: "Classic multi-faceted bay or flat-fronted rectangular designs with pitched ornate glass roofs.",
-    image: "conservatory",
-    features: ["Panoramic multi-facet views", "Pitched glass ridge & cresting", "Maximum interior light"],
-  },
-  {
-    id: "contemporary-studio",
-    name: "Contemporary Garden Studios",
-    summary: "Free-standing fully insulated garden rooms perfect for remote work, creative studios or home gyms.",
-    image: "gardenRoom",
-    features: ["Fully wired and insulated", "Year-round temperature control", "Installed in days with minimal disruption"],
-  },
-  {
-    id: "warm-roof-orangery",
-    name: "Solid Roof Orangeries",
-    summary: "Brick piers with insulated solid roof and central glass lantern combining room coziness with skylight brightness.",
-    image: "heroHome",
-    features: ["Plastered internal ceiling with spotlights", "Central glass lantern roof", "Year-round living room comfort"],
-  },
-];
-
-export const GARAGE_DOOR_STYLES: ProductStyleItem[] = [
-  {
-    id: "linear-ribbed",
-    name: "Linear Ribbed Panels",
-    summary: "Clean horizontal ribbed slats that create a crisp, contemporary aesthetic.",
-    image: "rollerGarageDoors",
-    features: ["Even horizontal spacing", "Matches modern architecture", "Available in all finishes"],
-  },
-  {
-    id: "georgian-cassette",
-    name: "Georgian Cassette Panels",
-    summary: "Classic raised rectangular cassettes that add depth and character to traditional homes.",
-    image: "sectionalGarageDoors",
-    features: ["Embossed panel detail", "Timeless period appeal", "Optional window inserts"],
-  },
-  {
-    id: "flush-architectural",
-    name: "Smooth Flush Architectural",
-    summary: "Completely smooth panel face for a minimalist luxury appearance.",
-    image: "garageDoor",
-    features: ["Seamless contemporary style", "Silkgrain smooth finish", "Matches modern entrance doors"],
-  },
-  {
-    id: "side-hinged-split",
-    name: "Classic 50/50 & Offset Split",
-    summary: "Traditional outward swinging doors for effortless daily pedestrian access without opening the full garage.",
-    image: "sideHingedGarageDoors",
-    features: ["Easy pedestrian access", "No ceiling tracks needed", "Robust shootbolt security"],
-  },
-];
-
-export const ROOFLINE_STYLES: ProductStyleItem[] = [
+export const FASCIAS_ROOFLINE_STYLES: ProductStyleItem[] = [
   {
     id: "fascias-soffits-system",
     name: "Fascias & Soffits Protection",
     summary: "Heavy-duty 18mm load-bearing fascia boards with hidden continuous ventilation soffit strips.",
-    image: "fascias",
+    image: "/Fascias-Fascias & Soffits Protection Roofline1.jpg",
+    images: ["/Fascias-Fascias & Soffits Protection Roofline1.jpg", "/Fascias-Fascias & Soffits Protection Roofline2.jpg", "/Fascias-Fascias & Soffits Protection Roofline3.jpg"],
     features: ["Supports full weight of gutters", "Built-in continuous ventilation", "Rot-proof and maintenance-free"],
   },
   {
     id: "high-flow-guttering",
     name: "Deep-Flow & High Capacity Guttering",
     summary: "Engineered rainwater drainage systems handling high water volumes even in torrential storms.",
-    image: "guttering",
+    image: "/Fascias-Deep-Flow & High Capacity Guttering Roofline1.jpg",
+    images: ["/Fascias-Deep-Flow & High Capacity Guttering Roofline1.jpg", "/Fascias-Deep-Flow & High Capacity Guttering Roofline2.jpg", "/Fascias-Deep-Flow & High Capacity Guttering Roofline3.jpg"],
     features: ["Deepflow & half-round profiles", "Watertight rubber gasket seals", "Available in black, white, grey, cast-effect"],
   },
   {
     id: "exterior-cladding-system",
     name: "Composite & Shiplap Cladding",
     summary: "Weatherproof exterior cladding boards that insulate external walls and never require painting.",
-    image: "cladding",
+    image: "/Fascias-Composite & Shiplap Cladding Roofline1.jpg",
+    images: ["/Fascias-Composite & Shiplap Cladding Roofline1.jpg", "/Fascias-Composite & Shiplap Cladding Roofline2.jpg", "/Fascias-Composite & Shiplap Cladding Roofline3.jpg"],
     features: ["Shiplap & V-groove options", "Realistic woodgrain embossing", "Superior exterior insulation"],
   },
 ];
 
+export const GUTTERING_ROOFLINE_STYLES: ProductStyleItem[] = [
+  {
+    id: "fascias-soffits-system",
+    name: "Fascias & Soffits Protection",
+    summary: "Heavy-duty 18mm load-bearing fascia boards with hidden continuous ventilation soffit strips.",
+    image: "/Guttering-Fascias & Soffits Protection Roofline1.jpg",
+    images: ["/Guttering-Fascias & Soffits Protection Roofline1.jpg", "/Guttering-Fascias & Soffits Protection Roofline2.jpg", "/Guttering-Fascias & Soffits Protection Roofline3.jpg"],
+    features: ["Supports full weight of gutters", "Built-in continuous ventilation", "Rot-proof and maintenance-free"],
+  },
+  {
+    id: "high-flow-guttering",
+    name: "Deep-Flow & High Capacity Guttering",
+    summary: "Engineered rainwater drainage systems handling high water volumes even in torrential storms.",
+    image: "/Guttering-Deep-Flow & High Capacity Guttering Roofline1.jpg",
+    images: ["/Guttering-Deep-Flow & High Capacity Guttering Roofline1.jpg", "/Guttering-Deep-Flow & High Capacity Guttering Roofline2.jpg", "/Guttering-Deep-Flow & High Capacity Guttering Roofline3.jpg"],
+    features: ["Deepflow & half-round profiles", "Watertight rubber gasket seals", "Available in black, white, grey, cast-effect"],
+  },
+  {
+    id: "exterior-cladding-system",
+    name: "Composite & Shiplap Cladding",
+    summary: "Weatherproof exterior cladding boards that insulate external walls and never require painting.",
+    image: "/Guttering-Composite & Shiplap Cladding Roofline1.jpg",
+    images: ["/Guttering-Composite & Shiplap Cladding Roofline1.jpg", "/Guttering-Composite & Shiplap Cladding Roofline2.jpg", "/Guttering-Composite & Shiplap Cladding Roofline3.jpg"],
+    features: ["Shiplap & V-groove options", "Realistic woodgrain embossing", "Superior exterior insulation"],
+  },
+];
+
+export const CLADDING_ROOFLINE_STYLES: ProductStyleItem[] = [
+  {
+    id: "fascias-soffits-system",
+    name: "Fascias & Soffits Protection",
+    summary: "Heavy-duty 18mm load-bearing fascia boards with hidden continuous ventilation soffit strips.",
+    image: "/Exterior Cladding-Fascias & Soffits Protection Roofline1.jpg",
+    images: ["/Exterior Cladding-Fascias & Soffits Protection Roofline1.jpg", "/Exterior Cladding-Fascias & Soffits Protection Roofline2.jpg", "/Exterior Cladding-Fascias & Soffits Protection Roofline3.jpg"],
+    features: ["Supports full weight of gutters", "Built-in continuous ventilation", "Rot-proof and maintenance-free"],
+  },
+  {
+    id: "high-flow-guttering",
+    name: "Deep-Flow & High Capacity Guttering",
+    summary: "Engineered rainwater drainage systems handling high water volumes even in torrential storms.",
+    image: "/Exterior Cladding- Deep-Flow & High Capacity Guttering Roofline1.jpg",
+    images: ["/Exterior Cladding- Deep-Flow & High Capacity Guttering Roofline1.jpg", "/Exterior Cladding- Deep-Flow & High Capacity Guttering Roofline2.jpg", "/Exterior Cladding- Deep-Flow & High Capacity Guttering Roofline3.jpg"],
+    features: ["Deepflow & half-round profiles", "Watertight rubber gasket seals", "Available in black, white, grey, cast-effect"],
+  },
+  {
+    id: "exterior-cladding-system",
+    name: "Composite & Shiplap Cladding",
+    summary: "Weatherproof exterior cladding boards that insulate external walls and never require painting.",
+    image: "/Exterior Cladding-Composite & Shiplap Cladding  Roofline1.jpg",
+    images: ["/Exterior Cladding-Composite & Shiplap Cladding  Roofline1.jpg", "/Exterior Cladding-Composite & Shiplap Cladding  Roofline2.jpg", "/Exterior Cladding-Composite & Shiplap Cladding  Roofline3.jpg"],
+    features: ["Shiplap & V-groove options", "Realistic woodgrain embossing", "Superior exterior insulation"],
+  },
+];
+
+export const ROOFLINE_STYLES: ProductStyleItem[] = FASCIAS_ROOFLINE_STYLES;
+
 function defaultStyleItems(category: CategorySlug, slug: string): ProductStyleItem[] {
-  if (category === "windows") return WINDOW_STYLES;
+  if (category === "windows") {
+    if (slug === "aluminium-windows" || slug === "triple-glazing") return ALUMINIUM_WINDOW_STYLES;
+    if (slug === "timber-windows") return TIMBER_WINDOW_STYLES;
+    return UPVC_WINDOW_STYLES;
+  }
   if (category === "doors") {
-    if (slug === "composite-doors") return COMPOSITE_DOOR_STYLES;
-    if (slug === "upvc-doors") return UPVC_DOOR_STYLES;
-    if (slug === "aluminium-doors") return ALUMINIUM_DOOR_STYLES;
+    if (slug === "composite-doors" || slug === "front-doors" || slug === "back-doors") return COMPOSITE_DOOR_STYLES;
+    if (slug === "upvc-doors" || slug === "french-doors" || slug === "patio-doors") return UPVC_DOOR_STYLES;
+    if (slug === "aluminium-doors" || slug === "bifold-doors" || slug === "sliding-doors") return ALUMINIUM_DOOR_STYLES;
     return COMPOSITE_DOOR_STYLES;
   }
-  if (category === "living-spaces") return LIVING_SPACE_STYLES;
-  if (category === "garage-doors") return GARAGE_DOOR_STYLES;
-  if (category === "roofline-cladding") return ROOFLINE_STYLES;
+  if (category === "roofline-cladding") {
+    if (slug === "fascias" || slug === "soffits" || slug === "roofline-accessories") return FASCIAS_ROOFLINE_STYLES;
+    if (slug === "guttering" || slug === "downpipes") return GUTTERING_ROOFLINE_STYLES;
+    if (slug === "exterior-cladding") return CLADDING_ROOFLINE_STYLES;
+    return FASCIAS_ROOFLINE_STYLES;
+  }
   return [];
 }
 
@@ -666,7 +726,7 @@ function defaultGlazingItems(category: CategorySlug, slug: string): ProductGlazi
 type ProductSeed = Pick<Product, "slug" | "name" | "summary" | "intro" | "image" | "styles" | "specs"> & {
   shortName?: string;
   benefits: [string, string][];
-  gallery?: ImageKey[];
+  gallery?: (ImageKey | string)[];
   popular?: boolean;
   extraFaqs?: Faq[];
   styleItems?: ProductStyleItem[];
@@ -674,12 +734,15 @@ type ProductSeed = Pick<Product, "slug" | "name" | "summary" | "intro" | "image"
 };
 
 function build(category: CategorySlug, base: typeof WINDOW_BASE, seed: ProductSeed): Product {
-  const fallbackGallery: Record<CategorySlug, ImageKey[]> = {
+  const fallbackGallery: Record<CategorySlug, (ImageKey | string)[]> = {
     windows: ["windows", "interiorWindows", "traditionalHome", "heroHome"],
     doors: ["frontDoor", "bifoldDoors", "heroHome", "afterHome"],
-    "living-spaces": ["conservatory", "gardenRoom", "bifoldDoors", "heroHome"],
-    "garage-doors": ["garageDoor", "heroHome", "cladding", "afterHome"],
-    "roofline-cladding": ["roofline", "cladding", "afterHome", "heroHome"],
+    "roofline-cladding": [
+      "/Fascias-Fascias & Soffits Protection Roofline1.jpg",
+      "/Exterior Cladding-Composite & Shiplap Cladding  Roofline1.jpg",
+      "/Guttering-Deep-Flow & High Capacity Guttering Roofline1.jpg",
+      "afterHome",
+    ],
   };
   const gallery = seed.gallery ?? fallbackGallery[category];
   return {
@@ -707,8 +770,6 @@ function build(category: CategorySlug, base: typeof WINDOW_BASE, seed: ProductSe
 
 const w = (s: ProductSeed) => build("windows", WINDOW_BASE, s);
 const d = (s: ProductSeed) => build("doors", DOOR_BASE, s);
-const l = (s: ProductSeed) => build("living-spaces", LIVING_BASE, s);
-const g = (s: ProductSeed) => build("garage-doors", GARAGE_BASE, s);
 const r = (s: ProductSeed) => build("roofline-cladding", ROOF_BASE, s);
 
 const windowSpecs = (u: string, extra: [string, string][] = []): Spec[] => {
@@ -747,7 +808,7 @@ export const PRODUCTS: Product[] = [
     intro:
       "Our uPVC windows combine multi-chambered profiles with high-performance glazing to keep heat in and noise out. They never need painting and come in finishes that range from classic white to realistic woodgrain.",
     image: "windows",
-    styles: ["Casement", "Flush casement", "Tilt & turn", "Bay & bow", "Sash-effect"],
+    styles: ["Casement", "Flush casement", "Tilt & turn", "Bay", "Sash"],
     specs: windowSpecs("From 1.2 W/m²K", [["Profile depth", "70 mm"]]),
     benefits: [
       ["Energy efficient", "Multi-chamber profiles and warm-edge spacers reduce heat loss."],
@@ -826,8 +887,8 @@ export const PRODUCTS: Product[] = [
   }),
   w({
     slug: "sliding-sash-windows",
-    name: "Sash-Effect Windows (Sliding Sash)",
-    shortName: "Sash-effect",
+    name: "Sash Windows (Sliding Sash)",
+    shortName: "Sash",
     summary: "Timeless vertical sliders, faithfully recreated for period homes.",
     intro:
       "Our sliding sash windows recreate the elegance of Georgian and Victorian styles with modern balances, slim meeting rails and tilt-in sashes for safe, easy cleaning.",
@@ -843,8 +904,8 @@ export const PRODUCTS: Product[] = [
   }),
   w({
     slug: "bay-windows",
-    name: "Bay & Bow Windows",
-    shortName: "Bay & bow",
+    name: "Bay Windows",
+    shortName: "Bay",
     summary: "Add space, light and kerb appeal with a projecting bay or bow.",
     intro:
       "Bay and bow windows extend your room outward, creating a bright seating nook and a striking feature on the outside of your home.",
@@ -1077,145 +1138,7 @@ export const PRODUCTS: Product[] = [
     ],
   }),
 
-  // LIVING SPACES
-  l({
-    slug: "conservatories",
-    name: "Conservatories",
-    shortName: "Conservatories",
-    summary: "Light-filled extra living space designed for year-round comfort.",
-    intro:
-      "From classic Victorian and Edwardian designs to modern lean-tos, our conservatories add valuable living space with insulated roofs and high-performance glazing.",
-    image: "conservatory",
-    styles: ["Victorian", "Edwardian", "Lean-to", "Gable-fronted", "P-shape"],
-    specs: specsOf([
-      ["Roof options", "Glass, solid tiled, hybrid"],
-      ["Base", "Insulated dwarf wall or full height glass"],
-      ["Glazing", "Solar control, self-cleaning"],
-      ["Project time", "3 – 6 weeks on site"],
-      ["Guarantee", "10 years (demo — confirm terms)"],
-    ]),
-    benefits: [
-      ["Extra space", "A dining room, lounge or playroom."],
-      ["All-year comfort", "Insulated roofs and solar-control glass."],
-      ["Adds value", "A desirable feature for buyers."],
-      ["Designed for you", "Fully bespoke shapes and sizes."],
-    ],
-  }),
-  l({
-    slug: "garden-rooms",
-    name: "Garden Rooms",
-    shortName: "Garden rooms",
-    summary: "A stylish, insulated room at the bottom of the garden.",
-    intro:
-      "Whether you need a home office, gym, studio or guest suite, our insulated garden rooms are designed for everyday use with power, lighting and premium glazing.",
-    image: "gardenRoom",
-    styles: ["Office", "Studio", "Gym", "Annexe"],
-    specs: specsOf([
-      ["Insulation", "Walls, floor and roof"],
-      ["Cladding", "Composite or timber"],
-      ["Doors", "Aluminium sliding or bifold"],
-      ["Electrics", "Lighting, sockets, data"],
-      ["Project time", "2 – 4 weeks"],
-    ]),
-    benefits: [
-      ["Work from home", "A quiet, separate space to focus."],
-      ["Fully insulated", "Comfortable all year."],
-      ["Often no planning", "Many builds fall under permitted development."],
-      ["Fast build", "Completed in weeks, not months."],
-    ],
-  }),
-
-  // GARAGE DOORS
-  g({
-    slug: "roller-garage-doors",
-    name: "Roller Garage Doors",
-    shortName: "Roller",
-    summary: "Space-saving doors that roll neatly into a compact box above the opening.",
-    intro:
-      "Roller garage doors open vertically so you can park right up to the door, with insulated aluminium slats and remote operation as standard.",
-    image: "rollerGarageDoors",
-    styles: ["55 mm slat", "77 mm slat", "Vision slats"],
-    specs: specsOf([
-      ["Slats", "Foam-insulated aluminium"],
-      ["Operation", "Remote control motor"],
-      ["Safety", "Safety edge and obstacle detection"],
-      ["Guarantee", "5 years (demo — confirm terms)"],
-    ]),
-    benefits: [
-      ["Space saving", "No swing-out or overhead tracks."],
-      ["Insulated", "Keeps the garage warmer."],
-      ["Convenient", "Open from your car."],
-      ["Secure", "Anti-lift locks."],
-    ],
-  }),
-  g({
-    slug: "sectional-garage-doors",
-    name: "Sectional Garage Doors",
-    shortName: "Sectional",
-    summary: "Insulated panels that lift vertically for maximum driveway space.",
-    intro:
-      "Sectional doors rise vertically and slide under the ceiling, providing excellent insulation, smooth operation and a premium look.",
-    image: "sectionalGarageDoors",
-    styles: ["Ribbed", "Panelled", "Smooth flush", "Woodgrain"],
-    specs: specsOf([
-      ["Panel thickness", "40 mm insulated"],
-      ["Operation", "Manual or motorised"],
-      ["Seals", "All-round weather seals"],
-      ["Guarantee", "10 years (demo — confirm terms)"],
-    ]),
-    benefits: [
-      ["Excellent insulation", "Thick foam-filled panels."],
-      ["Drive-up space", "Opens vertically."],
-      ["Quiet", "Smooth, quiet operation."],
-      ["Stylish", "Contemporary and traditional designs."],
-    ],
-  }),
-  g({
-    slug: "up-and-over-garage-doors",
-    name: "Up-and-Over Garage Doors",
-    shortName: "Up & over",
-    summary: "The classic, cost-effective garage door in a wide range of designs.",
-    intro:
-      "Up-and-over doors pivot outward and slide into the roof space — a reliable, affordable option with dozens of panel designs.",
-    image: "garageDoor",
-    styles: ["Canopy", "Retractable", "Ribbed", "Georgian"],
-    specs: specsOf([
-      ["Material", "Steel or GRP"],
-      ["Operation", "Manual, motor optional"],
-      ["Locking", "Multi-point"],
-      ["Guarantee", "5 years (demo — confirm terms)"],
-    ]),
-    benefits: [
-      ["Affordable", "Great value garage door."],
-      ["Many designs", "Styles to suit any home."],
-      ["Easy to use", "Counterbalanced for light operation."],
-      ["Upgradeable", "Add a motor later."],
-    ],
-  }),
-  g({
-    slug: "side-hinged-garage-doors",
-    name: "Side-Hinged Garage Doors",
-    shortName: "Side-hinged",
-    summary: "Traditional doors that open like a pair of gates for easy pedestrian access.",
-    intro:
-      "Side-hinged doors open outward like French doors, making it easy to walk in and out without opening the full width — ideal for workshops and storage.",
-    image: "sideHingedGarageDoors",
-    styles: ["Equal split", "Unequal split", "Panelled", "Ribbed"],
-    specs: specsOf([
-      ["Material", "Steel, GRP or timber"],
-      ["Locking", "Multi-point with shootbolts"],
-      ["Opening", "Outward"],
-      ["Guarantee", "5 years (demo — confirm terms)"],
-    ]),
-    benefits: [
-      ["Pedestrian access", "Open one leaf to walk through."],
-      ["No headroom needed", "Ideal for garages with low ceilings."],
-      ["Traditional look", "Perfect for period properties."],
-      ["Secure", "Robust multi-point locking."],
-    ],
-  }),
-
-  // ROOFLINE & CLADDING
+  // ROOFLINE
   r({
     slug: "fascias",
     name: "Fascias",
@@ -1223,7 +1146,12 @@ export const PRODUCTS: Product[] = [
     summary: "Durable boards that protect your rafters and support your guttering.",
     intro:
       "Fascia boards run along the base of your roof, protecting the timber and providing a strong mounting for gutters. Ours never rot, flake or need painting.",
-    image: "fascias",
+    image: "/Fascias-Fascias & Soffits Protection Roofline1.jpg",
+    gallery: [
+      "/Fascias-Fascias & Soffits Protection Roofline1.jpg",
+      "/Fascias-Fascias & Soffits Protection Roofline2.jpg",
+      "/Fascias-Fascias & Soffits Protection Roofline3.jpg",
+    ],
     styles: ["Square edge", "Ogee", "Bullnose"],
     specs: specsOf([
       ["Material", "Cellular uPVC"],
@@ -1333,8 +1261,13 @@ export const PRODUCTS: Product[] = [
     summary: "Transform your façade with low-maintenance timber-effect cladding.",
     intro:
       "Our composite and uPVC cladding gives your home a striking contemporary look while adding a protective, weatherproof layer that never needs staining.",
-    image: "cladding",
-    gallery: ["cladding", "gardenRoom", "heroHome", "afterHome"],
+    image: "/Exterior Cladding-Composite & Shiplap Cladding  Roofline1.jpg",
+    gallery: [
+      "/Exterior Cladding-Composite & Shiplap Cladding  Roofline1.jpg",
+      "/Exterior Cladding-Composite & Shiplap Cladding  Roofline2.jpg",
+      "/Exterior Cladding-Composite & Shiplap Cladding  Roofline3.jpg",
+      "afterHome",
+    ],
     styles: ["Shiplap", "Tongue & groove", "Board & batten", "Vertical"],
     specs: specsOf([
       ["Material", "Composite or uPVC"],
@@ -1368,7 +1301,7 @@ export type CategoryGroup = {
   id: string;
   name: string;
   description: string;
-  image: ImageKey;
+  image: ImageKey | string;
   productSlugs: string[];
 };
 
@@ -1391,35 +1324,12 @@ export const CATEGORY_GROUPS: Record<CategorySlug, CategoryGroup[]> = {
       productSlugs: ["composite-doors", "upvc-doors", "aluminium-doors"],
     },
   ],
-  "living-spaces": [
-    {
-      id: "living-spaces",
-      name: "Living Space Types",
-      description: "Bespoke conservatories and fully insulated standalone garden rooms.",
-      image: "conservatory",
-      productSlugs: ["conservatories", "garden-rooms"],
-    },
-  ],
-  "garage-doors": [
-    {
-      id: "garage-doors",
-      name: "Garage Door Types",
-      description: "Insulated roller, sectional, up-and-over and side-hinged garage doors.",
-      image: "rollerGarageDoors",
-      productSlugs: [
-        "roller-garage-doors",
-        "sectional-garage-doors",
-        "up-and-over-garage-doors",
-        "side-hinged-garage-doors",
-      ],
-    },
-  ],
   "roofline-cladding": [
     {
       id: "roofline-cladding",
-      name: "Roofline & Cladding Types",
+      name: "Roofline Types",
       description: "Maintenance-free fascias & soffits, guttering systems and exterior cladding.",
-      image: "fascias",
+      image: "/Fascias-Fascias & Soffits Protection Roofline1.jpg",
       productSlugs: ["fascias", "guttering", "exterior-cladding"],
     },
   ],
@@ -1429,7 +1339,7 @@ export function getCategoryGroups(categorySlug: CategorySlug): {
   id: string;
   name: string;
   description: string;
-  image: ImageKey;
+  image: ImageKey | string;
   products: Product[];
 }[] {
   const groups = CATEGORY_GROUPS[categorySlug] ?? [];
@@ -1476,14 +1386,6 @@ export const HOME_CATEGORY_TILES: { label: string; category: CategorySlug; produ
   { label: "Composite Doors", category: "doors", product: "composite-doors", image: "compositeDoors" },
   { label: "uPVC Doors", category: "doors", product: "upvc-doors", image: "upvcDoors" },
   { label: "Aluminium Doors", category: "doors", product: "aluminium-doors", image: "aluminiumDoors" },
-
-  // Living spaces
-  { label: "Conservatories", category: "living-spaces", product: "conservatories", image: "conservatory" },
-  { label: "Garden Rooms", category: "living-spaces", product: "garden-rooms", image: "gardenRoom" },
-
-  // Garage doors
-  { label: "Roller Garage Doors", category: "garage-doors", product: "roller-garage-doors", image: "rollerGarageDoors" },
-  { label: "Sectional Garage Doors", category: "garage-doors", product: "sectional-garage-doors", image: "sectionalGarageDoors" },
 
   // Roofline
   { label: "Fascias & Soffits", category: "roofline-cladding", product: "fascias", image: "fascias" },

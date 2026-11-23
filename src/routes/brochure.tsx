@@ -9,7 +9,7 @@ export const Route = createFileRoute("/brochure")({
   head: () => ({
     meta: seo({
       title: "Request a free brochure",
-      description: "Order your free BERI Home Improvement brochure — browse our full range of windows, doors, conservatories, garden rooms, garage doors and roofline at home.",
+      description: "Order your free BERI Home Improvement brochure — browse our full range of windows, doors and roofline at home.",
     }),
   }),
   component: BrochurePage,
@@ -28,7 +28,7 @@ function BrochurePage() {
       <PageHero
         eyebrow="Free brochure"
         title="Ideas worth holding on to"
-        description="Tell us where to send your free brochure and we’ll pop it in the post — no obligation, no pushy follow-up."
+        description="Tell us where to send your free brochure, no obligation, no pushy follow-up."
         crumbs={[{ label: "Brochure" }]}
       />
 

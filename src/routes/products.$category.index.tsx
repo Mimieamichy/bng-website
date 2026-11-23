@@ -28,8 +28,6 @@ export const Route = createFileRoute("/products/$category/")({
 const TAG_FOR: Record<string, string> = {
   windows: "windows",
   doors: "doors",
-  "living-spaces": "conservatories",
-  "garage-doors": "exterior",
   "roofline-cladding": "exterior",
 };
 

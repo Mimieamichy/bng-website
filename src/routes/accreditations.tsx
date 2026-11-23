@@ -81,13 +81,6 @@ function AccreditationsPage() {
               </Reveal>
             ))}
           </div>
-
-          <div className="mt-12 rounded-md bg-secondary p-8">
-            <h2 className="text-xl font-extrabold">Ask to see our certificates</h2>
-            <p className="mt-2 max-w-2xl text-muted-foreground">
-              Your design consultant will bring copies of current certificates and insurance details to your free home survey — or ask us to email them before you book.
-            </p>
-          </div>
         </div>
       </section>
 

@@ -19,7 +19,7 @@ export const Route = createFileRoute("/quote")({
   head: () => ({
     meta: seo({
       title: "Get a Free Quote",
-      description: "Request a free, no-obligation quote for windows, doors, conservatories, garage doors or roofline in seven quick steps.",
+      description: "Request a free, no-obligation quote for windows, doors or roofline in seven quick steps.",
     }),
   }),
   component: QuotePage,

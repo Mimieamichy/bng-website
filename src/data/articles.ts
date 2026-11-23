@@ -4,8 +4,6 @@ export const ARTICLE_CATEGORIES = [
   "Home improvement",
   "Windows",
   "Doors",
-  "Conservatories",
-  "Living spaces",
   "Energy efficiency",
   "Interior design",
   "Exterior design",
@@ -103,64 +101,6 @@ export const ARTICLES: Article[] = [
     ],
   },
   {
-    slug: "conservatory-vs-garden-room",
-    title: "Conservatory or garden room? The key differences explained",
-    excerpt: "Understand the design, comfort and lifestyle differences between a conservatory and an insulated garden room.",
-    category: "Living spaces",
-    author: "Amara Nyuy",
-    date: "2026-09-02",
-    readingTime: 7,
-    image: "conservatory",
-    relatedCategory: "living-spaces",
-    body: [
-      {
-        paragraphs: [
-          "Both conservatories and garden rooms add light-filled space to your property, but they serve different lifestyles.",
-        ],
-      },
-      {
-        heading: "Conservatories",
-        paragraphs: ["Predominantly glazed walls and roof deliver maximum natural light and panoramic garden views attached directly to your home."],
-      },
-      {
-        heading: "Garden Rooms",
-        paragraphs: [
-          "A freestanding, insulated retreat ideal for a home office, gym, studio or entertaining space separate from the main house.",
-        ],
-      },
-      {
-        heading: "Which should you choose?",
-        paragraphs: [
-          "If you want seamless flow from your main living area bathed in light, a conservatory is ideal. If you want a quiet, dedicated space away from household noise, choose a garden room.",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "garage-door-buying-guide",
-    title: "Garage door buying guide: roller, sectional or up-and-over?",
-    excerpt: "Compare the four main garage door types and find the right fit for your driveway and budget.",
-    category: "Home improvement",
-    author: "Samuel Fon",
-    date: "2026-08-19",
-    readingTime: 6,
-    image: "garageDoor",
-    relatedCategory: "garage-doors",
-    body: [
-      { paragraphs: ["The right garage door depends on your headroom, driveway length and how you use your garage."] },
-      {
-        heading: "Quick comparison",
-        paragraphs: ["A simple way to think about each type:"],
-        list: [
-          "Roller — best for short driveways and limited headroom",
-          "Sectional — best insulation and a premium look",
-          "Up-and-over — the most affordable, with many designs",
-          "Side-hinged — ideal for pedestrian access and workshops",
-        ],
-      },
-    ],
-  },
-  {
     slug: "roofline-maintenance-checklist",
     title: "Your seasonal roofline maintenance checklist",
     excerpt: "Simple checks that keep gutters flowing and protect your home from damp.",
@@ -203,7 +143,6 @@ export const ARTICLES: Article[] = [
           "Dark-framed replacement windows",
           "Fresh fascias, soffits and guttering",
           "Contemporary cladding on a feature wall",
-          "A coordinated garage door",
           "Exterior lighting",
           "Tidy, planted entrance",
         ],

@@ -25,6 +25,7 @@ import bayWindows from "@/assets/bay-windows.jpg";
 import tiltAndTurnWindows from "@/assets/tilt-and-turn-windows.jpg";
 import doubleGlazing from "@/assets/double-glazing.jpg";
 import tripleGlazing from "@/assets/triple-glazing.jpg";
+import ultimate from "@/assets/ultimate.png";
 
 import compositeDoors from "@/assets/composite-doors.jpg";
 import upvcDoors from "@/assets/upvc-doors.jpg";
@@ -71,6 +72,7 @@ export const IMAGES = {
   tiltAndTurnWindows,
   doubleGlazing,
   tripleGlazing,
+  ultimate,
 
   // Doors
   compositeDoors,
@@ -96,8 +98,15 @@ export const IMAGES = {
 
 export type ImageKey = keyof typeof IMAGES;
 
-export const LOGO_URL = "/bng-logo.PNG";
+export const LOGO_URL = bngLogo;
 
-export function img(key: ImageKey) {
-  return IMAGES[key];
+export function img(key?: ImageKey | string | null): string {
+  if (!key) return "";
+  if (typeof key === "string" && key in IMAGES) {
+    return IMAGES[key as ImageKey];
+  }
+  if (typeof key === "string" && key.startsWith("/")) {
+    return encodeURI(key);
+  }
+  return (key as string) ?? "";
 }

@@ -47,7 +47,6 @@ export function ProductPreview({ config, compact = false }: { config: Visualiser
 
       {category === "doors" && <Door style={style} col={col} frameCol={frameCol} hw={hw} glass={glass} bars={bars} />}
       {category === "windows" && <Window style={style} col={col} frameCol={frameCol} hw={hw} glass={glass} bars={bars} />}
-      {category === "garage-doors" && <Garage style={style} col={col} frameCol={frameCol} hw={hw} glass={glass} />}
 
       {!compact && <rect x="0" y="470" width="400" height="30" fill="#A79B8E" />}
     </svg>
@@ -166,36 +165,6 @@ function Window({ style, col, frameCol, hw, glass, bars }: P) {
         </>
       )}
       <rect x="50" y="410" width="300" height="14" fill={shade(frameCol, -10)} />
-    </g>
-  );
-}
-
-function Garage({ style, col, frameCol, hw, glass }: P) {
-  const g = glassFill(glass);
-  return (
-    <g>
-      <rect x="30" y="140" width="340" height="330" fill={shade(frameCol, -30)} />
-      <rect x="44" y="154" width="312" height="316" fill={col} />
-      {style === "Ribbed sectional" &&
-        Array.from({ length: 13 }).map((_, i) => <line key={i} x1="44" x2="356" y1={170 + i * 24} y2={170 + i * 24} stroke={shade(col, -22)} strokeWidth="2" />)}
-      {style === "Smooth sectional" &&
-        [233, 312, 391].map((y) => <line key={y} x1="44" x2="356" y1={y} y2={y} stroke={shade(col, -22)} strokeWidth="2" />)}
-      {style === "Roller" &&
-        Array.from({ length: 40 }).map((_, i) => <line key={i} x1="44" x2="356" y1={158 + i * 8} y2={158 + i * 8} stroke={shade(col, -14)} strokeWidth="1.5" />)}
-      {style === "Panelled up-and-over" &&
-        [0, 1].map((r) =>
-          [0, 1, 2, 3].map((c) => (
-            <rect key={`${r}${c}`} x={58 + c * 74} y={172 + r * 146} width="64" height="132" fill={shade(col, 10)} stroke={shade(col, -26)} strokeWidth="3" />
-          )),
-        )}
-      {style !== "Roller" && glass !== "Clear" && (
-        <g>
-          {[0, 1, 2, 3].map((i) => (
-            <rect key={i} x={70 + i * 72} y="176" width="56" height="18" fill={g} />
-          ))}
-        </g>
-      )}
-      <rect x="185" y="440" width="30" height="8" rx="3" fill={hw} />
     </g>
   );
 }

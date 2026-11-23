@@ -10,7 +10,7 @@ export const Route = createFileRoute("/support/product-care")({
   head: () => ({
     meta: seo({
       title: "Product care guides",
-      description: "Simple care and maintenance guides for your BERI Home Improvement windows, doors, conservatories, garage doors and roofline.",
+      description: "Simple care and maintenance guides for your BERI Home Improvement windows, doors and roofline.",
     }),
   }),
   component: ProductCarePage,
