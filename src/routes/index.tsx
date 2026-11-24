@@ -33,7 +33,7 @@ const FEATURED_ALL_SLUGS = [
   "composite-doors",
   "aluminium-doors",
   "fascias",
-  "exterior-cladding",
+  "cladding",
 ];
 
 function HomePage() {

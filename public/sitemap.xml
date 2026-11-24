@@ -181,11 +181,23 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://berinyuygroup.com/products/doors/timber-doors</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 
   <!-- Roofline -->
   <url>
     <loc>https://berinyuygroup.com/products/roofline-cladding/fascias</loc>
     <lastmod>2026-11-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://berinyuygroup.com/products/roofline-cladding/soffits</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -196,8 +208,14 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://berinyuygroup.com/products/roofline-cladding/exterior-cladding</loc>
-    <lastmod>2026-11-21</lastmod>
+    <loc>https://berinyuygroup.com/products/roofline-cladding/bargeboard</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://berinyuygroup.com/products/roofline-cladding/cladding</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

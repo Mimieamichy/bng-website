@@ -108,7 +108,7 @@ export const PROJECTS: Project[] = [
     image: "cladding",
     gallery: ["cladding", "windows", "heroHome"],
     products: [
-      { label: "Exterior Cladding", category: "roofline-cladding", product: "exterior-cladding" },
+      { label: "Cladding", category: "roofline-cladding", product: "cladding" },
       { label: "Aluminium Windows", category: "windows", product: "aluminium-windows" },
     ],
     duration: "2 weeks",

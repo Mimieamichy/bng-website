@@ -31,10 +31,11 @@ const LEGACY_REDIRECTS: Record<string, { category: string; product: string }> = 
   "french-doors": { category: "doors", product: "upvc-doors" },
   "patio-doors": { category: "doors", product: "upvc-doors" },
   "sliding-doors": { category: "doors", product: "aluminium-doors" },
+  "timber-door": { category: "doors", product: "timber-doors" },
   // Roofline legacy pages
-  soffits: { category: "roofline-cladding", product: "fascias" },
   downpipes: { category: "roofline-cladding", product: "guttering" },
-  "roofline-accessories": { category: "roofline-cladding", product: "fascias" },
+  "roofline-accessories": { category: "roofline-cladding", product: "bargeboard" },
+  "exterior-cladding": { category: "roofline-cladding", product: "cladding" },
 };
 
 export const Route = createFileRoute("/products/$category/$product")({
@@ -201,9 +202,8 @@ function ProductPage() {
   const [colour, setColour] = useState<Colour>(product.colours[0] ?? COLOURS.white);
   const related = getRelatedProducts(product);
   const siblingMaterials = getProductsByCategory(category.slug).filter((p) => p.slug !== product.slug);
-  const isRoofline = category.slug === "roofline-cladding" || category.name.toLowerCase() === "roofline";
-  const reviews = isRoofline ? [] : REVIEWS.filter((r) => r.category === category.name).slice(0, 3);
-  const showReviews = !isRoofline && reviews.length > 0;
+  const reviews: typeof REVIEWS = [];
+  const showReviews = false;
 
   // Filter sticky nav items based on product content availability
   const sectionNav = ALL_SECTION_NAV.filter(([id]) => {
@@ -341,7 +341,7 @@ function ProductPage() {
                       loading="lazy"
                       className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
                     />
-                    {glazing.rating && (
+                    {glazing.rating && category.slug !== "doors" && (
                       <span className="absolute left-2.5 top-2.5 rounded-md bg-primary px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-wider text-primary-foreground shadow-xs">
                         {glazing.rating}
                       </span>
@@ -353,7 +353,7 @@ function ProductPage() {
                         <h3 className="font-display text-base font-bold text-foreground">
                           {glazing.name}
                         </h3>
-                        {glazing.uValue && (
+                        {glazing.uValue && category.slug !== "doors" && (
                           <span className="text-[0.72rem] font-semibold text-primary">
                             {glazing.uValue}
                           </span>

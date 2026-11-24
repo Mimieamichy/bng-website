@@ -25,7 +25,7 @@ function ProductsPage() {
         eyebrow="Our products"
         title="Products made for the way you live"
         description="From a single front door to a complete home transformation, every product is made to measure and fitted by our own team."
-        image={img("cladding")}
+        image={img("/Exterior Cladding-Composite & Shiplap Cladding  Roofline1.jpg")}
         crumbs={[{ label: "Products" }]}
       />
       {CATEGORIES.map((c, i) => {
