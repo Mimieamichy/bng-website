@@ -27,7 +27,6 @@ const SUPPORT_LINKS = [
   { label: "Support centre", to: "/support" },
   { label: "Product care", to: "/support/product-care" },
   { label: "Guarantees", to: "/guarantees" },
-  { label: "Finance", to: "/finance" },
   { label: "Request a brochure", to: "/brochure" },
   { label: "Get a quote", to: "/quote" },
 ] as const;

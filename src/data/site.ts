@@ -30,6 +30,6 @@ export const SITE = {
 
 export const ANNOUNCEMENTS = [
   "Free, no-obligation design consultation on every project",
-  "Ask about flexible finance options when you request a quote",
+  "Clear, transparent written quotes with no hidden fees",
   "Try our product visualiser — design your door in minutes",
 ];

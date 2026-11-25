@@ -1,4 +1,4 @@
-export type FaqTopic = "Quotes & surveys" | "Installation" | "Products" | "Warranty & aftercare" | "Finance & payment";
+export type FaqTopic = "Quotes & surveys" | "Installation" | "Products" | "Warranty & aftercare" | "Payment";
 
 export type SupportFaq = { id: string; topic: FaqTopic; q: string; a: string };
 
@@ -7,7 +7,7 @@ export const FAQ_TOPICS: FaqTopic[] = [
   "Installation",
   "Products",
   "Warranty & aftercare",
-  "Finance & payment",
+  "Payment",
 ];
 
 export const SUPPORT_FAQS: SupportFaq[] = [
@@ -27,7 +27,6 @@ export const SUPPORT_FAQS: SupportFaq[] = [
   { id: "warranty-claim", topic: "Warranty & aftercare", q: "How do I make a guarantee claim?", a: "Use the Report an issue form on our Support page, or call our customer care team. Have your order number ready if possible." },
   { id: "warranty-service", topic: "Warranty & aftercare", q: "Can you service products you didn't install?", a: "In many cases yes. Request a service visit and tell us about the product and its age." },
   { id: "warranty-parts", topic: "Warranty & aftercare", q: "Can I order replacement parts?", a: "Yes — handles, keys, cylinders, hinges and seals can be ordered using the Replacement parts form." },
-  { id: "finance-options", topic: "Finance & payment", q: "Do you offer finance?", a: "Flexible payment options may be available subject to status. Ask about finance when you request your quote." },
-  { id: "finance-deposit", topic: "Finance & payment", q: "Do I need to pay a deposit?", a: "Payment terms are explained clearly in your written quotation before you commit to anything." },
-  { id: "finance-methods", topic: "Finance & payment", q: "Which payment methods do you accept?", a: "Bank transfer and card payments are accepted. Your consultant will confirm the options available for your order." },
+  { id: "payment-deposit", topic: "Payment", q: "Do I need to pay a deposit?", a: "Payment terms are explained clearly in your written quotation before you commit to anything." },
+  { id: "payment-methods", topic: "Payment", q: "Which payment methods do you accept?", a: "Bank transfer and card payments are accepted. Your consultant will confirm the options available for your order." },
 ];

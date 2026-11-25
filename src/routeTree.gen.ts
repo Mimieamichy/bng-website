@@ -16,7 +16,6 @@ import { Route as BrochureRouteImport } from './routes/brochure'
 import { Route as CareersRouteImport } from './routes/careers'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CookiesRouteImport } from './routes/cookies'
-import { Route as FinanceRouteImport } from './routes/finance'
 import { Route as GuaranteesRouteImport } from './routes/guarantees'
 import { Route as LocationsRouteImport } from './routes/locations'
 import { Route as PrivacyRouteImport } from './routes/privacy'
@@ -68,11 +67,6 @@ const ContactRoute = ContactRouteImport.update({
 const CookiesRoute = CookiesRouteImport.update({
   id: '/cookies',
   path: '/cookies',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FinanceRoute = FinanceRouteImport.update({
-  id: '/finance',
-  path: '/finance',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GuaranteesRoute = GuaranteesRouteImport.update({
@@ -169,7 +163,6 @@ export interface FileRoutesByFullPath {
   '/careers': typeof CareersRoute
   '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
-  '/finance': typeof FinanceRoute
   '/guarantees': typeof GuaranteesRoute
   '/locations': typeof LocationsRoute
   '/privacy': typeof PrivacyRoute
@@ -196,7 +189,6 @@ export interface FileRoutesByTo {
   '/careers': typeof CareersRoute
   '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
-  '/finance': typeof FinanceRoute
   '/guarantees': typeof GuaranteesRoute
   '/locations': typeof LocationsRoute
   '/privacy': typeof PrivacyRoute
@@ -224,7 +216,6 @@ export interface FileRoutesById {
   '/careers': typeof CareersRoute
   '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
-  '/finance': typeof FinanceRoute
   '/guarantees': typeof GuaranteesRoute
   '/locations': typeof LocationsRoute
   '/privacy': typeof PrivacyRoute
@@ -253,7 +244,6 @@ export interface FileRouteTypes {
     | '/careers'
     | '/contact'
     | '/cookies'
-    | '/finance'
     | '/guarantees'
     | '/locations'
     | '/privacy'
@@ -280,7 +270,6 @@ export interface FileRouteTypes {
     | '/careers'
     | '/contact'
     | '/cookies'
-    | '/finance'
     | '/guarantees'
     | '/locations'
     | '/privacy'
@@ -307,7 +296,6 @@ export interface FileRouteTypes {
     | '/careers'
     | '/contact'
     | '/cookies'
-    | '/finance'
     | '/guarantees'
     | '/locations'
     | '/privacy'
@@ -335,7 +323,6 @@ export interface RootRouteChildren {
   CareersRoute: typeof CareersRoute
   ContactRoute: typeof ContactRoute
   CookiesRoute: typeof CookiesRoute
-  FinanceRoute: typeof FinanceRoute
   GuaranteesRoute: typeof GuaranteesRoute
   LocationsRoute: typeof LocationsRoute
   PrivacyRoute: typeof PrivacyRoute
@@ -404,13 +391,6 @@ declare module '@tanstack/react-router' {
       path: '/cookies'
       fullPath: '/cookies'
       preLoaderRoute: typeof CookiesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/finance': {
-      id: '/finance'
-      path: '/finance'
-      fullPath: '/finance'
-      preLoaderRoute: typeof FinanceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/guarantees': {
@@ -543,7 +523,6 @@ const rootRouteChildren: RootRouteChildren = {
   CareersRoute: CareersRoute,
   ContactRoute: ContactRoute,
   CookiesRoute: CookiesRoute,
-  FinanceRoute: FinanceRoute,
   GuaranteesRoute: GuaranteesRoute,
   LocationsRoute: LocationsRoute,
   PrivacyRoute: PrivacyRoute,
